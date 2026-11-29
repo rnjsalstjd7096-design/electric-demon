@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>당기지 마!: 단자 보고 푸는 법 고르기 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#15191d;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:8px 10px 10px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}
+#hearts{font-size:22px;letter-spacing:2px}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:0 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.3}
+#bkRow{display:flex;align-items:center;gap:10px;background:#cfd4d8;color:#111;border-radius:12px;padding:4px 10px;font-size:19px;font-weight:800}
+#bkBtn{flex:none;width:120px;height:56px;border-radius:10px;border:3px solid #333;background:#d33;color:#fff;font-size:20px;font-weight:900}
+#bkBtn.off{background:#555;color:#ddd}
+#bkBtn.pulse{animation:pu 1s infinite}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 #ffd84a}50%{box-shadow:0 0 0 8px #ffd84a}}
+#cardBox{margin-top:8px;background:#f2efe6;color:#111;border-radius:16px;border:4px solid #fff;padding:6px;text-align:center;position:relative;min-height:170px}
+#cardBox.dim{opacity:.35}
+#cardBox.ok{animation:fl .5s}
+#cardBox.bad{animation:sh .4s;border-color:#e33}
+@keyframes fl{0%{box-shadow:0 0 0 0 #7bff9a}50%{box-shadow:0 0 0 10px #7bff9a}100%{box-shadow:0 0 0 0 #7bff9a}}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#pic svg{width:100%;max-width:300px;height:112px;display:block;margin:0 auto}
+#label{font-size:22px;font-weight:900;line-height:1.3;min-height:52px;display:flex;align-items:center;justify-content:center}
+#count{position:absolute;right:10px;top:6px;font-size:17px;color:#555;font-weight:800}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btns button{height:60px;border-radius:14px;border:3px solid #fff;font-size:20px;font-weight:900;line-height:1.15;color:#111}
+#bScrew{background:#9fd3ff}#bHole{background:#a8f0b8}#bAsk{background:#ffd84a}#bPull{background:#ff8a7a}
+.msg{min-height:48px;text-align:center;font-size:20px;font-weight:800;margin-top:6px;line-height:1.35}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+.rec{text-align:center;font-size:18px;color:#a8b0b8;margin-top:auto;padding-top:2px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:32px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .box{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:18px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="스위치마다 차단기를 먼저 내리고, 단자 그림을 보고 나사 풀기·풀기 구멍 누르기·설명서·업체 중 고르는 퍼즐. 힘껏 당기기는 함정."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/terminal-pull/"><meta property="og:title" content="당기지 마!: 단자 보고 푸는 법 고르기"><meta property="og:description" content="스위치마다 차단기를 먼저 내리고, 단자 그림을 보고 나사 풀기·풀기 구멍 누르기·설명서·업체 중 고르는 퍼즐. 힘껏 당기기는 함정."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="당기지 마!: 단자 보고 푸는 법 고르기",D="스위치마다 차단기를 먼저 내리고, 단자 그림을 보고 나사 풀기·풀기 구멍 누르기·설명서·업체 중 고르는 퍼즐. 힘껏 당기기는 함정.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/terminal-pull/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="stage">1번 스위치</span><span id="hearts">❤️❤️❤️</span><span class="sp"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">단자 보고 푸는 법 고르기 · 당기기는 금지</div>
+  <div id="bkRow"><button id="bkBtn" class="pulse">차단기 ON</button><span id="bkTxt">먼저 차단기를 눌러 내리세요</span></div>
+  <div id="cardBox" class="dim"><div id="count"></div><div id="pic"></div><div id="label"></div></div>
+  <div class="btns">
+    <button id="bScrew">🪛 나사 풀기</button>
+    <button id="bHole">👆 풀기 구멍 누르기</button>
+    <button id="bAsk">📘 설명서 · 업체</button>
+    <button id="bPull">💪 힘껏 당기기</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="over"><div class="box">
+  <h2>선 끝이 상했어요!</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='terminal-pull.save.v1';
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+// FACTS.md 1~5
+var TIPS=[
+ '스위치 단자는 크게 두 가지예요. 나사로 조여 잡는 나사 단자, 구멍에 꽂아 두는 꽂는 단자.',
+ '안 빠진다고 힘껏 당기면 전선 끝 구리선이 끊어지거나 피복이 벗겨질 수 있어요.',
+ '꽂는 단자를 억지로 당기면 안쪽 물림이 망가져요. 그 뒤엔 헐거워서 열이 날 수 있어요.',
+ '스위치만 끄면 안 돼요. 분전반 뿌레카(차단기)를 내리고, 검전기로 한 번 더 확인!',
+ '제품마다 빼는 법이 달라요. 설명서 먼저, 단자가 검게 변했거나 모르겠으면 업체에.'
+];
+// 그림 (나사 단자 / 풀기 구멍 있는 꽂는 단자 / 구멍 안 보이는 꽂는 단자 / 검게 변한 단자 / 피복 벗겨진 선)
+var BODY='<rect x="70" y="10" width="160" height="120" rx="12" fill="#fbfbf7" stroke="#333" stroke-width="4"/>';
+function wire(y,col,bare){return '<rect x="0" y="'+(y-9)+'" width="'+(bare?60:110)+'" height="18" rx="9" fill="'+col+'"/>'+(bare?'<rect x="60" y="'+(y-5)+'" width="50" height="10" fill="#d08a3a"/>':'')+'<rect x="108" y="'+(y-5)+'" width="20" height="10" fill="#d08a3a"/>';}
+var SVG={
+ screw:function(){return '<svg viewBox="0 0 300 140">'+BODY+wire(70,'#1b4fd8')+'<circle cx="160" cy="70" r="30" fill="#c9c9c9" stroke="#333" stroke-width="4"/><rect x="134" y="65" width="52" height="10" rx="3" fill="#333"/><rect x="155" y="44" width="10" height="52" rx="3" fill="#333"/><text x="215" y="125" font-size="18" font-weight="900" fill="#333">나사</text></svg>';},
+ hole:function(){return '<svg viewBox="0 0 300 140">'+BODY+wire(55,'#1b4fd8')+'<circle cx="135" cy="55" r="14" fill="#222"/><rect x="125" y="88" width="34" height="18" rx="4" fill="#ff7a00" stroke="#333" stroke-width="3"/><text x="168" y="104" font-size="18" font-weight="900" fill="#d14a00">풀기 구멍</text></svg>';},
+ nohole:function(){return '<svg viewBox="0 0 300 140">'+BODY+wire(55,'#1b4fd8')+wire(95,'#8b4a1f')+'<circle cx="135" cy="55" r="14" fill="#222"/><circle cx="135" cy="95" r="14" fill="#222"/><text x="165" y="80" font-size="34" font-weight="900" fill="#888">?</text></svg>';},
+ black:function(){return '<svg viewBox="0 0 300 140">'+BODY+wire(70,'#1b4fd8')+'<ellipse cx="150" cy="70" rx="46" ry="36" fill="#2a2420" opacity=".85"/><circle cx="150" cy="70" r="14" fill="#000"/><text x="200" y="125" font-size="18" font-weight="900" fill="#333">검게 변함</text></svg>';},
+ bare:function(){return '<svg viewBox="0 0 300 140">'+BODY+wire(70,'#1b4fd8',true)+'<circle cx="150" cy="70" r="14" fill="#222"/><text x="20" y="110" font-size="18" font-weight="900" fill="#c00">피복 벗겨짐</text></svg>';},
+ hurt:function(){return '<svg viewBox="0 0 300 140">'+BODY+'<rect x="0" y="61" width="80" height="18" rx="9" fill="#1b4fd8"/><path d="M80 66 l12 -8 M80 70 l14 2 M80 74 l10 10" stroke="#d08a3a" stroke-width="4"/><circle cx="160" cy="70" r="22" fill="#e22"/><text x="120" y="122" font-size="20" font-weight="900" fill="#c00">선 끝 상함!</text></svg>';}
+};
+// ans: screw / hole / ask
+var CARDS=[
+ {p:'screw',t:'나사 머리가 보이는 단자',a:'screw',lv:1},
+ {p:'screw',t:'전선이 나사 밑에 물린 단자',a:'screw',lv:1},
+ {p:'hole',t:'꽂는 구멍 옆에 작은 풀기 구멍',a:'hole',lv:1},
+ {p:'hole',t:'구멍 아래 주황 풀기 버튼이 있어요',a:'hole',lv:1},
+ {p:'nohole',t:'꽂는 단자인데 푸는 곳이 안 보여요',a:'ask',lv:2},
+ {p:'black',t:'단자 둘레가 검게 변해 있어요',a:'ask',lv:2},
+ {p:'bare',t:'전선 피복이 벗겨져 있어요',a:'ask',lv:3}
+];
+var WHY={screw:'나사 단자는 나사를 풀면 빠져요',hole:'풀기 구멍이 있으면 눌러서 풀어요',ask:'모르거나 이상하면 설명서 · 업체'};
+var AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,v,delay){if(muted)return;var a=ac();if(!a)return;var t=a.currentTime+(delay||0);var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
+function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function $(id){return document.getElementById(id);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fx(txt,el,col){var d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;var r=el?el.getBoundingClientRect():{left:window.innerWidth/2-80,top:window.innerHeight/2};var x=Math.max(4,Math.min(window.innerWidth-220,r.left+20)),y=r.top+20;d.style.transform='translate('+x+'px,'+y+'px)';document.body.appendChild(d);requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(y-80)+'px)';d.style.opacity='0';});setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},1000);}
+var S={};
+function setMsg(t,c){$('msg').className='msg'+(c?' '+c:'');$('msg').textContent=t;}
+function newRun(){S={stage:1,hearts:3,right:0,tipI:rnd(TIPS.length),busy:false};newStage();}
+function newStage(){
+  var st=S.stage,n=Math.min(8,3+st),lv=st>=3?3:st;
+  var pool=CARDS.filter(function(c){return c.lv<=lv;});
+  var q=[];
+  // 새로 열린 종류는 그 판에 꼭 한 장
+  if(st===2)q.push(CARDS[4+rnd(2)]);
+  if(st===3)q.push(CARDS[6]);
+  while(q.length<n)q.push(pool[rnd(pool.length)]);
+  S.queue=shuffle(q);S.done=0;S.need=n;S.on=true;S.busy=false;
+  setMsg(st===1?'뿌레카(차단기)부터 내리고 시작해요':st+'번째 스위치 — 다시 차단기부터!');
+  render();
+}
+function render(){
+  $('stage').textContent=S.stage+'번 스위치';
+  $('hearts').textContent='❤️'.repeat(Math.max(0,S.hearts))+'🖤'.repeat(3-Math.max(0,S.hearts));
+  var b=$('bkBtn');b.textContent=S.on?'차단기 ON':'차단기 OFF';b.className=S.on?'pulse':'off';
+  $('bkTxt').textContent=S.on?'먼저 차단기를 눌러 내리세요':'내렸어요 · 이제 단자를 보세요';
+  var c=S.queue[0];
+  $('cardBox').className=S.on?'dim':'';
+  $('pic').innerHTML=c?SVG[c.p]():'';
+  $('label').textContent=c?c.t:'';
+  $('count').textContent=(S.done+1>S.need?S.need:S.done+1)+'/'+S.need;
+  $('rec').textContent='최고 '+save.best+'번 스위치 · 지금까지 바로 푼 단자 '+save.total+'개';
+}
+function breaker(){
+  if(!S.on||S.hearts<=0)return;
+  S.on=false;tone(300,.08,'square',.14);tone(180,.15,'square',.12,.07);vib(30);
+  fx('딸깍! 차단기 OFF',$('bkRow'));
+  setMsg('좋아요! 이 단자, 어떻게 풀까요?','good');render();
+}
+function answer(k,btn){
+  if(S.hearts<=0||S.busy||!S.queue.length)return;
+  if(S.on){setMsg('⚡ 차단기부터 내려요! (위 빨간 버튼)','warn');tone(220,.15,'triangle',.12);$('bkBtn').classList.add('pulse');return;}
+  var c=S.queue[0];
+  if(k===c.a){
+    S.queue.shift();S.done++;S.right++;save.total++;store();
+    tone(660,.1,'square',.12);tone(990,.18,'sine',.14,.08);vib(30);
+    $('cardBox').className='ok';fx(k==='ask'?'안전하게! 👍':'쏙! 빠졌어요',$('cardBox'));
+    setMsg('맞아요 · '+WHY[c.a],'good');
+    S.busy=true;
+    setTimeout(function(){S.busy=false;if(!S.queue.length)stageClear();else render();},550);
+    return;
+  }
+  S.hearts--;S.busy=true;tone(160,.35,'sawtooth',.18);vib(200);
+  $('cardBox').className='bad';
+  if(k==='pull'){$('pic').innerHTML=SVG.hurt();setMsg('힘으로 당기면 선 끝이 상해요! '+WHY[c.a],'warn');fx('찌직!',$('cardBox'),'#ff6a5a');}
+  else{setMsg('아니에요 · '+WHY[c.a],'warn');fx('삐-',$('cardBox'),'#ff6a5a');}
+  render();$('cardBox').className='bad';if(k==='pull')$('pic').innerHTML=SVG.hurt();
+  var last=k==='pull'?'힘으로 당기기':'다른 방법';
+  setTimeout(function(){
+    S.busy=false;
+    if(S.hearts<=0){gameOver();return;}
+    S.queue.shift();S.done++;
+    if(!S.queue.length)stageClear();else render();
+  },1100);
+}
+function stageClear(){
+  [523,659,784,1046].forEach(function(f,k){tone(f,.18,'triangle',.14,k*.09);});vib([40,40,80]);
+  fx(S.stage+'번 스위치 교체 끝!',$('cardBox'));
+  if(S.stage>save.best){save.best=S.stage;store();}
+  S.stage++;S.busy=true;
+  setTimeout(newStage,900);
+}
+function gameOver(){
+  var cleared=S.stage-1;
+  $('oScore').textContent=cleared+'개 스위치 끝냄 · 이번 스위치 '+S.done+'/'+S.need;
+  var gap=save.best-cleared;
+  $('oNear').textContent=gap>0?'최고 기록('+save.best+'개)까지 '+gap+'개!':'최고 기록 '+save.best+'개와 같거나 넘었어요!';
+  $('oTip').textContent='💡 '+TIPS[S.tipI%TIPS.length];S.tipI++;
+  $('over').style.display='flex';
+}
+$('bkBtn').addEventListener('click',breaker);
+$('bScrew').addEventListener('click',function(){answer('screw',this);});
+$('bHole').addEventListener('click',function(){answer('hole',this);});
+$('bAsk').addEventListener('click',function(){answer('ask',this);});
+$('bPull').addEventListener('click',function(){answer('pull',this);});
+$('again').addEventListener('click',function(){$('over').style.display='none';newRun();});
+$('mute').addEventListener('click',function(){muted=!muted;$('mute').textContent=muted?'🔇':'🔊';});
+window.__game={state:function(){return S;},save:function(){return save;},answerKey:function(){return S.queue[0]&&S.queue[0].a;}};
+newRun();
+})();
+</script>
+</body>
+</html>
