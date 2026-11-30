@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>위에서부터!: 단자 맞춰 전선 빼기 퍼즐 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#15191d;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:6px 10px 8px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}
+#hearts{font-size:22px;letter-spacing:2px}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:0 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+#wrap{position:relative}
+#cv{width:100%;aspect-ratio:1/1;display:block;background:#e9e5da;border-radius:14px;border:4px solid #8a949c;touch-action:manipulation}
+#bk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,24,28,.72);border-radius:14px}
+#bk button{width:220px;height:80px;border-radius:16px;border:4px solid #fff;background:#d33;color:#fff;font-size:26px;font-weight:900;animation:pu 1s infinite}
+#bk div{font-size:20px;font-weight:800;text-align:center}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 #ffd84a}50%{box-shadow:0 0 0 10px #ffd84a}}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tools button{height:62px;border-radius:14px;border:4px solid #3c4650;background:#1e252c;color:#fff;font-size:21px;font-weight:900}
+.tools button.sel{border-color:#ffd84a;background:#ffd84a;color:#111}
+.msg{min-height:48px;text-align:center;font-size:20px;font-weight:800;margin-top:6px;line-height:1.3}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+.rec{text-align:center;font-size:18px;color:#a8b0b8;margin-top:auto}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:18px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="겹쳐 깔린 전선을 위에 것부터, 끝 단자(나사·풀기 구멍)에 맞는 방법을 골라 빼는 퍼즐. 틀린 방법이면 선 끝이 상해 하트 -1."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-unpick/"><meta property="og:title" content="위에서부터!: 단자 맞춰 전선 빼기 퍼즐"><meta property="og:description" content="겹쳐 깔린 전선을 위에 것부터, 끝 단자(나사·풀기 구멍)에 맞는 방법을 골라 빼는 퍼즐. 틀린 방법이면 선 끝이 상해 하트 -1."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="위에서부터!: 단자 맞춰 전선 빼기 퍼즐",D="겹쳐 깔린 전선을 위에 것부터, 끝 단자(나사·풀기 구멍)에 맞는 방법을 골라 빼는 퍼즐. 틀린 방법이면 선 끝이 상해 하트 -1.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-unpick/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="stage">1번 상자</span><span id="hearts">❤️❤️❤️</span><span class="sp"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">위에 깔린 선부터, 단자에 맞는 방법으로</div>
+  <div id="wrap"><canvas id="cv" width="660" height="660"></canvas>
+    <div id="bk"><button id="bkBtn">차단기 내리기</button><div>먼저 뿌레카(차단기)부터!</div></div></div>
+  <div class="tools"><button id="tScrew" class="sel">🪛 나사 풀기</button><button id="tHole">👆 풀기 구멍 누르기</button></div>
+  <div class="msg" id="msg"></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="over"><div class="bx">
+  <h2>선 끝이 상했어요!</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='wire-unpick.save.v1';
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+// FACTS.md 1~4
+var TIPS=[
+ '나사 단자는 나사를 풀면, 꽂는 단자는 제품에 따라 작은 구멍을 눌러 풀어요. 같은 스위치처럼 보여도 방법이 달라요.',
+ '안 빠진다고 힘껏 당기면 구리선이 끊어지거나 피복이 벗겨질 수 있어요.',
+ '어떤 전선이 어디 물렸는지 모르겠으면, 빼기 전에 사진부터 찍어 두세요.',
+ '스위치만 끄면 안 돼요. 분전반 뿌레카(차단기)를 내리고 검전기로 한 번 더 확인!'
+];
+var N=6,L=330,CS=L/N,WCOL=['#1b4fd8','#8b4a1f','#555c63','#222','#c03030','#7a3fb0','#0f8a8a'];
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');cx.scale(2,2);
+var AC=null,muted=false;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,v,delay){if(muted)return;var a=ac();if(!a)return;var t=a.currentTime+(delay||0);var o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);}
+function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function $(id){return document.getElementById(id);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function fx(txt,x,y,col){var d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;x=Math.max(4,Math.min(window.innerWidth-210,x));d.style.transform='translate('+x+'px,'+y+'px)';document.body.appendChild(d);requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(y-70)+'px)';d.style.opacity='0';});setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},1000);}
+function setMsg(t,c){$('msg').className='msg'+(c?' '+c:'');$('msg').textContent=t;}
+var S={},tool='screw';
+function key(c,r){return c+','+r;}
+function newRun(){S={stage:1,hearts:3,tipI:rnd(TIPS.length),over:false};newStage();}
+function newStage(){
+  var st=S.stage,want=Math.min(10,2+st),wires=[],tries=0;
+  while(wires.length<want&&tries++<600){
+    var hz=Math.random()<.5,len=2+rnd(3),c=rnd(N),r=rnd(N);
+    var cells=[];for(var i=0;i<len;i++){var cc=hz?c+i:c,rr=hz?r:r+i;if(cc>=N||rr>=N){cells=null;break;}cells.push([cc,rr]);}
+    if(!cells)continue;
+    if(Math.random()<.5)cells.reverse(); // 마지막 칸 = 단자
+    var term=cells[cells.length-1],ok=true;
+    for(var w=0;w<wires.length&&ok;w++){
+      var o=wires[w],share=0;
+      cells.forEach(function(a){o.cells.forEach(function(b){if(a[0]===b[0]&&a[1]===b[1])share++;});});
+      if(share>1)ok=false;
+      var ot=o.cells[o.cells.length-1];
+      cells.forEach(function(a){if(a[0]===ot[0]&&a[1]===ot[1])ok=false;});
+      o.cells.forEach(function(b){if(b[0]===term[0]&&b[1]===term[1])ok=false;});
+    }
+    // 새 선은 위에 깔리니, 앞 판에서는 겹침을 조금 줄인다
+    if(!ok)continue;
+    wires.push({cells:cells,z:wires.length,t:Math.random()<.5?'screw':'hole',col:WCOL[wires.length%WCOL.length],gone:false,a:1});
+  }
+  S.wires=wires;S.done=0;S.need=wires.length;S.on=true;
+  $('bk').style.display='flex';
+  setMsg(st===1?'선 끝 단자를 보고 맞는 방법을 골라 눌러요':st+'번째 상자 — 다시 차단기부터!');
+  render();
+}
+function covered(w){
+  return S.wires.some(function(o){if(o.gone||o.z<=w.z)return false;return o.cells.some(function(b){return w.cells.some(function(a){return a[0]===b[0]&&a[1]===b[1];});});});
+}
+function render(){
+  $('stage').textContent=S.stage+'번 상자';
+  $('hearts').textContent='❤️'.repeat(Math.max(0,S.hearts))+'🖤'.repeat(3-Math.max(0,S.hearts));
+  $('tScrew').className=tool==='screw'?'sel':'';$('tHole').className=tool==='hole'?'sel':'';
+  $('rec').textContent='최고 '+save.best+'번 상자 · 지금까지 바로 뺀 전선 '+save.total+'가닥';
+}
+function cxy(c){return [c[0]*CS+CS/2,c[1]*CS+CS/2];}
+function draw(){
+  cx.clearRect(0,0,L,L);
+  cx.strokeStyle='#cfc9ba';cx.lineWidth=1;
+  for(var i=1;i<N;i++){cx.beginPath();cx.moveTo(i*CS,0);cx.lineTo(i*CS,L);cx.stroke();cx.beginPath();cx.moveTo(0,i*CS);cx.lineTo(L,i*CS);cx.stroke();}
+  (S.wires||[]).slice().sort(function(a,b){return a.z-b.z;}).forEach(function(w){
+    if(w.gone){w.a-=.06;if(w.a<=0)return;}
+    cx.globalAlpha=Math.max(0,w.a);
+    var p0=cxy(w.cells[0]),p1=cxy(w.cells[w.cells.length-1]);
+    var dx=Math.sign(p1[0]-p0[0]),dy=Math.sign(p1[1]-p0[1]);
+    var s0=[p0[0]-dx*CS*.45,p0[1]-dy*CS*.45];
+    cx.lineCap='round';
+    cx.strokeStyle='rgba(0,0,0,.3)';cx.lineWidth=22;cx.beginPath();cx.moveTo(s0[0]+3,s0[1]+4);cx.lineTo(p1[0]+3,p1[1]+4);cx.stroke();
+    cx.strokeStyle=w.col;cx.lineWidth=18;cx.beginPath();cx.moveTo(s0[0],s0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();
+    cx.strokeStyle='#d08a3a';cx.lineWidth=8;cx.beginPath();cx.moveTo(p1[0]-dx*CS*.3,p1[1]-dy*CS*.3);cx.lineTo(p1[0],p1[1]);cx.stroke();
+    // 단자
+    var x=p1[0],y=p1[1];
+    cx.fillStyle='#fbfbf7';cx.strokeStyle='#333';cx.lineWidth=3;cx.beginPath();cx.rect(x-22,y-22,44,44);cx.fill();cx.stroke();
+    if(w.t==='screw'){cx.fillStyle='#c9c9c9';cx.beginPath();cx.arc(x,y,15,0,7);cx.fill();cx.stroke();cx.fillStyle='#333';cx.fillRect(x-11,y-3,22,6);cx.fillRect(x-3,y-11,6,22);}
+    else{cx.fillStyle='#222';cx.beginPath();cx.arc(x,y-6,8,0,7);cx.fill();cx.fillStyle='#ff7a00';cx.fillRect(x-10,y+6,20,10);cx.strokeRect(x-10,y+6,20,10);}
+    cx.globalAlpha=1;
+  });
+  requestAnimationFrame(draw);
+}
+function tapCell(c,r,px,py){
+  if(S.over||S.on||S.busy)return;
+  var top=null;
+  S.wires.forEach(function(w){if(w.gone)return;if(w.cells.some(function(a){return a[0]===c&&a[1]===r;})&&(!top||w.z>top.z))top=w;});
+  if(!top)return;
+  if(covered(top)){setMsg('그 선은 다른 선 밑에 깔렸어요. 위에 것부터!','warn');tone(200,.12,'triangle',.1);return;}
+  if(tool===top.t){
+    top.gone=true;S.done++;save.total++;store();
+    tone(560,.08,'square',.11);tone(940,.16,'sine',.13,.07);vib(25);
+    fx(top.t==='screw'?'드르륵, 쏙!':'꾹, 쏙!',px-50,py-30);
+    setMsg(top.t==='screw'?'맞아요 · 나사 단자는 나사를 풀어요':'맞아요 · 풀기 구멍을 눌러서 빼요','good');
+    if(S.done>=S.need)stageClear();
+    render();return;
+  }
+  S.hearts--;tone(160,.35,'sawtooth',.18);vib(200);
+  fx('찌직!',px-30,py-30,'#ff6a5a');
+  setMsg('방법이 틀려서 선 끝이 상했어요! '+(top.t==='screw'?'이건 나사 단자':'이건 풀기 구멍이 있는 꽂는 단자'),'warn');
+  render();
+  if(S.hearts<=0){S.over=true;setTimeout(gameOver,600);}
+}
+function stageClear(){
+  [523,659,784,1046].forEach(function(f,k){tone(f,.18,'triangle',.14,k*.09);});vib([40,40,80]);
+  var r=cv.getBoundingClientRect();fx(S.stage+'번 상자 정리 끝!',r.left+50,r.top+r.height/2);
+  if(S.stage>save.best){save.best=S.stage;store();}
+  S.stage++;S.busy=true;setTimeout(function(){S.busy=false;newStage();},1000);
+}
+function gameOver(){
+  var cleared=S.stage-1;
+  $('oScore').textContent=cleared+'개 상자 끝냄 · 이 상자 '+S.done+'/'+S.need+'가닥 뺌';
+  var gap=save.best-cleared;
+  $('oNear').textContent=(S.need-S.done)+'가닥만 더 뺐으면 상자 끝! '+(gap>0?'· 최고('+save.best+'개)까지 '+gap+'개':'· 최고 기록 '+save.best+'개');
+  $('oTip').textContent='💡 '+TIPS[S.tipI%TIPS.length];S.tipI++;
+  $('over').style.display='flex';
+}
+cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect(),k=L/r.width;var x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;tapCell(Math.floor(x/CS),Math.floor(y/CS),e.clientX,e.clientY);});
+$('bkBtn').addEventListener('click',function(){S.on=false;$('bk').style.display='none';tone(300,.08,'square',.14);tone(180,.15,'square',.12,.07);vib(30);var r=cv.getBoundingClientRect();fx('딸깍! 차단기 OFF',r.left+40,r.top+60);setMsg(S.stage===1?'맨 위 선의 단자를 보고 방법을 고른 뒤 선을 눌러요':'좋아요! 위에 깔린 선부터','good');});
+$('tScrew').addEventListener('click',function(){tool='screw';tone(440,.05,'square',.08);render();});
+$('tHole').addEventListener('click',function(){tool='hole';tone(440,.05,'square',.08);render();});
+$('again').addEventListener('click',function(){$('over').style.display='none';newRun();});
+$('mute').addEventListener('click',function(){muted=!muted;$('mute').textContent=muted?'🔇':'🔊';});
+window.__game={state:function(){return S;},save:function(){return save;},
+  freeWires:function(){return S.wires.filter(function(w){return !w.gone&&!covered(w);}).map(function(w){
+    // 그 선만 맨 위인 칸 하나
+    var cell=w.cells.find(function(a){return !S.wires.some(function(o){return !o.gone&&o!==w&&o.z>w.z&&o.cells.some(function(b){return b[0]===a[0]&&b[1]===a[1];});});})||w.cells[0];
+    var r=cv.getBoundingClientRect(),k=r.width/L;return {t:w.t,x:r.left+(cell[0]+.5)*CS*k,y:r.top+(cell[1]+.5)*CS*k};});}};
+newRun();draw();
+})();
+</script>
+</body>
+</html>
