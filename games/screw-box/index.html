@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>드르륵!: 나사 빼서 색 상자 채우기 퍼즐 v0.1</title>
+<title>드르륵!: 나사 빼서 색 상자 채우기 퍼즐 v0.2</title>
 <style>
 *{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#15191d;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
@@ -64,10 +64,10 @@ try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof
 function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 // FACTS.md 1~4
 var TIPS=[
- '스위치의 나사 단자는 나사를 충분히 풀면 전선이 빠져요. 안 빠진다고 힘으로 당기지 마세요.',
+ '스위치의 나사 단자는 차단기를 내리고 전기가 없는지 확인한 뒤, 나사를 충분히 풀면 전선이 빠져요. 힘으로 당기지 마세요.',
  '나사 풀기 전에 분전반 뿌레카(차단기)부터 내리고, 검전기로 전기 없는지 한 번 더 확인!',
  '어떤 선이 어디 물렸는지 헷갈리면 풀기 전에 사진부터 찍어 두세요.',
- '단자가 검게 변해 있거나 피복이 벗겨졌으면 직접 하지 말고 업체에 맡기세요.'
+ '단자가 검게 변했거나 피복이 벗겨졌으면 손대지 말고 업체에. 멀쩡해 보여도 실제 전기 일은 전문가에게 맡기세요.'
 ];
 var COL=[{c:'#e8473b',m:'●',n:'빨강'},{c:'#2f7de1',m:'▲',n:'파랑'},{c:'#f5c400',m:'■',n:'노랑'},{c:'#2fb455',m:'★',n:'초록'},{c:'#f08cd0',m:'◆',n:'분홍'}];
 var PLATE=['#9aa3ab','#b7a58a','#8fa0b4','#a9b48f','#b49aa8','#c0b8a8','#8f9a9a','#aab0c0'];
