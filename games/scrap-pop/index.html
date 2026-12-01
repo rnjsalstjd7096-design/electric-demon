@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>우르르!: 붙은 자재 치우기 퍼즐 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#15191d;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:6px 10px 8px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:2px 0 4px;font-size:21px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+#goal{font-size:20px;font-weight:800;text-align:center;margin-bottom:4px}
+#goal b{color:#7bff9a;font-size:23px}
+#goal.bad b{color:#ff9a8a}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#grid{display:grid;gap:3px;background:#2a3036;border-radius:14px;padding:5px;touch-action:manipulation}
+.t{border:0;border-radius:9px;font-size:24px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+.t.e{background:transparent;visibility:hidden}
+.t.pop{animation:pp .22s forwards}
+.t.no{animation:sh .3s}
+.t.drop{animation:dr .22s}
+@keyframes pp{to{transform:scale(.2);opacity:0}}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes dr{from{transform:translateY(-14px)}}
+.row{display:flex;gap:10px;align-items:center;margin-top:6px;flex:none}
+#broom{height:58px;padding:0 16px;border-radius:16px;border:3px solid #56626e;background:#232b33;color:#fff;font-size:21px;font-weight:900;white-space:nowrap}
+#broom.on{border-color:#ffd84a;background:#4a4016}
+#broom:disabled{opacity:.45}
+.msg{flex:1;font-size:19px;font-weight:800;line-height:1.3;min-height:50px;display:flex;align-items:center}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+.rec{text-align:center;font-size:17px;color:#a8b0b8;flex:none;margin-top:2px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#flash{position:fixed;inset:0;background:#7bff9a;opacity:0;pointer-events:none;z-index:8}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:16px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="같은 자재가 2개 이상 붙은 덩어리를 눌러 한 번에 치우는 퍼즐. 위에서 떨어지고 빈 줄은 당겨짐, 남은 수가 통과선 이하면 다음 판."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/scrap-pop/"><meta property="og:title" content="우르르!: 붙은 자재 치우기 퍼즐"><meta property="og:description" content="같은 자재가 2개 이상 붙은 덩어리를 눌러 한 번에 치우는 퍼즐. 위에서 떨어지고 빈 줄은 당겨짐, 남은 수가 통과선 이하면 다음 판."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="우르르!: 붙은 자재 치우기 퍼즐",D="같은 자재가 2개 이상 붙은 덩어리를 눌러 한 번에 치우는 퍼즐. 위에서 떨어지고 빈 줄은 당겨짐, 남은 수가 통과선 이하면 다음 판.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/scrap-pop/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="stage">1판</span><span class="sp"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">같은 자재가 2개 이상 붙은 덩어리를 누르기</div>
+  <div id="goal"></div>
+  <div id="wrap"><div id="grid"></div></div>
+  <div class="row"><button id="broom">🧹 빗자루 2</button><div class="msg" id="msg"></div></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><div class="bx">
+  <h2>더 붙은 자재가 없어요</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='scrap-pop.save.v1',W=7,H=8;
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var muted=false,ac=null;
+function beep(fs,d){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  fs.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d||0.08);o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.18);});}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fx(txt,el,col){var r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;
+  var x=Math.max(8,Math.min(window.innerWidth-190,r.left+r.width/2-60));d.style.transform='translate('+x+'px,'+(r.top-6)+'px)';document.body.appendChild(d);
+  requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(r.top-64)+'px)';d.style.opacity='0';});setTimeout(function(){d.remove();},950);}
+function flash(){var f=$('flash');f.style.transition='none';f.style.opacity='.35';requestAnimationFrame(function(){f.style.transition='opacity .4s';f.style.opacity='0';});}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+// 자재 5가지: 색 + 그림을 같이 써서 색만으로 가리지 않게
+var KIND=[{c:'#ff8a7a',e:'🧵'},{c:'#8fc4ff',e:'🔩'},{c:'#ffe066',e:'📦'},{c:'#8ee6a0',e:'🧤'},{c:'#d7a6ff',e:'🪛'}];
+var TIPS=[
+ '전기 일은 손대기 전에 분전반 뿌레카(차단기)부터 내리고, 검전기로 전기가 없는지 한 번 더 확인!',
+ '어떤 선이 어디 물렸는지 헷갈리면 풀기 전에 사진부터 찍어 두세요.',
+ '단자가 검게 변했거나 전선 피복이 벗겨졌으면 손대지 말고 업체에 맡기세요.',
+ '멀티탭 이름표에 적힌 최대 A(또는 W)를 보고, 꽂은 가전을 다 더해 넘기지 마세요.'
+];
+var S={};
+function cfg(st){var kinds=st<=2?3:(st<=5?4:5);var allow=kinds===3?(st===1?5:3):(kinds===4?Math.max(4,7-(st-3)):Math.max(5,9-(st-6)));return {kinds:kinds,allow:allow};}
+function newStage(){
+  var c=cfg(S.stage);S.kinds=c.kinds;S.allow=c.allow;S.brooms=2;S.mode=false;S.lock=false;
+  S.g=[];for(var x=0;x<W;x++){S.g.push([]);for(var y=0;y<H;y++)S.g[x].push(ri(0,c.kinds-1));} // g[x][y], y=0 맨 아래
+  draw();say(S.stage===1?'붙어 있는 같은 그림을 눌러 보세요':'남는 자재를 '+S.allow+'개 이하로!','');
+}
+function at(x,y){return (x<0||y<0||x>=W||y>=S.g[x].length)?-1:S.g[x][y];}
+function group(x,y){var k=at(x,y);if(k<0)return [];var seen={},out=[],st=[[x,y]];seen[x+','+y]=1;
+  while(st.length){var p=st.pop();out.push(p);[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var nx=p[0]+d[0],ny=p[1]+d[1],key=nx+','+ny;if(!seen[key]&&at(nx,ny)===k){seen[key]=1;st.push([nx,ny]);}});}
+  return out;}
+function left(){var n=0;S.g.forEach(function(c){n+=c.length;});return n;}
+function hasMove(){for(var x=0;x<S.g.length;x++)for(var y=0;y<S.g[x].length;y++){var k=S.g[x][y];if(at(x+1,y)===k||at(x,y+1)===k)return true;}return false;}
+function removeCells(cells){cells.sort(function(a,b){return b[1]-a[1];});cells.forEach(function(p){S.g[p[0]].splice(p[1],1);});
+  S.g=S.g.filter(function(c){return c.length;});while(S.g.length<W)S.g.push([]);}
+function say(t,c){var m=$('msg');m.textContent=t;m.className='msg'+(c?' '+c:'');}
+function cellEl(x,y){return $('grid').querySelector('[data-x="'+x+'"][data-y="'+y+'"]');}
+function draw(drop){
+  $('stage').textContent=S.stage+'판';
+  var n=left(),g=$('goal');g.className=n<=S.allow?'':'bad';
+  g.innerHTML='남은 자재 <b>'+n+'개</b> · '+S.allow+'개 이하면 통과';
+  $('rec').textContent='최고 '+save.best+'판 · 지금까지 치운 자재 '+save.total+'개';
+  var b=$('broom');b.textContent='🧹 빗자루 '+S.brooms;b.disabled=S.brooms<=0;b.className=S.mode?'on':'';
+  var wr=$('wrap'),sz=Math.floor(Math.min((wr.clientWidth-10-3*(W-1))/W,(wr.clientHeight-10-3*(H-1))/H));if(sz<30)sz=30;
+  var gr=$('grid');gr.style.gridTemplateColumns='repeat('+W+','+sz+'px)';gr.style.gridAutoRows=sz+'px';gr.innerHTML='';
+  for(var y=H-1;y>=0;y--)for(var x=0;x<W;x++){var k=at(x,y),t=document.createElement('button');
+    if(k<0){t.className='t e';t.disabled=true;}else{t.className='t'+(drop?' drop':'');t.style.background=KIND[k].c;t.textContent=KIND[k].e;t.style.fontSize=Math.floor(sz*0.56)+'px';}
+    t.setAttribute('data-x',x);t.setAttribute('data-y',y);gr.appendChild(t);}
+}
+function tap(x,y,el){
+  if(S.lock||S.phase==='over'||at(x,y)<0)return;
+  var cells;
+  if(S.mode){cells=[[x,y]];S.brooms--;S.mode=false;beep([500,700]);fx('쓱! 빗자루',el,'#ffd84a');}
+  else{cells=group(x,y);
+    if(cells.length<2){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');beep([170]);say('혼자 있는 건 못 치워요. 빗자루를 써 보세요.','warn');return;}
+    var n=cells.length;beep(n>=8?[523,659,784,1047]:(n>=4?[523,659,784]:[587,784]));buzz(n>=8?[30,30,30]:25);if(n>=8)flash();
+    fx((n>=8?'우르르! ':(n>=4?'와르르 ':'착! '))+n+'개',el);}
+  S.lock=true;save.total+=cells.length;S.cleared+=cells.length;
+  cells.forEach(function(p){var e=cellEl(p[0],p[1]);if(e)e.classList.add('pop');});
+  setTimeout(function(){removeCells(cells);S.lock=false;draw(true);check();},210);
+}
+function check(){
+  var n=left();
+  if(n===0||(!hasMove()&&n<=S.allow)){S.lock=true;S.done++;if(S.done>save.best)save.best=S.done;store();beep([523,659,784,1047,1319]);buzz([40,40,40]);flash();
+    say(n===0?'싹 비웠어요! '+S.stage+'판 통과':'남은 '+n+'개, '+S.stage+'판 통과!','good');fx(n===0?'싹 비움!':'통과!',$('goal'));
+    setTimeout(function(){S.stage++;newStage();},1300);return;}
+  store();
+  if(!hasMove()){if(S.brooms>0){say('붙은 게 없어요. 빗자루로 하나 치워 길을 내 보세요.','warn');}else end();return;}
+  say(n<=S.allow?'통과선 안! 끝까지 치워 봐요':'통과까지 '+(n-S.allow)+'개 더','');
+}
+function end(){S.phase='over';var n=left(),gap=save.best-S.done;
+  $('oScore').textContent=S.done+'판 통과 · '+(S.done+1)+'판에서 '+n+'개 남음';
+  $('oNear').textContent=(n-S.allow)+'개만 더 치웠으면 통과였어요'+(gap>0?' · 최고 기록까지 '+gap+'판':' · 최고 기록!');
+  $('oTip').textContent='💡 '+TIPS[ri(0,TIPS.length-1)];$('over').style.display='flex';beep([220,180,150],0.14);}
+function start(){S={stage:1,done:0,cleared:0,phase:'play'};$('over').style.display='none';newStage();}
+$('grid').addEventListener('click',function(ev){var t=ev.target.closest('.t');if(!t||t.classList.contains('e'))return;tap(+t.getAttribute('data-x'),+t.getAttribute('data-y'),t);});
+$('broom').addEventListener('click',function(){if(S.brooms<=0||S.lock)return;S.mode=!S.mode;this.className=S.mode?'on':'';say(S.mode?'치울 자재 하나를 누르세요':'빗자루 내려놓음','');});
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.addEventListener('resize',function(){if(S.g)draw();});
+window.__game={state:function(){return S;},save:function(){return save;},start:start,group:group,left:left,hasMove:hasMove,cfg:cfg};
+start();
+})();
+</script>
+</body>
+</html>
