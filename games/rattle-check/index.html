@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>덜그럭?: 멀티탭 살펴 가르기 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#12171c;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:6px 10px 8px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}
+.top .sp{flex:1}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:2px 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+#card{flex:1;min-height:0;background:#1e252c;border:3px solid #3c4650;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;color:#fff;font:inherit;width:100%}
+#card.todo{border-color:#ffd84a;animation:glow 1.2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px rgba(255,216,74,.35)}}
+#tab{position:relative;width:250px;height:74px;background:#f1efe6;border:3px solid #9aa0a6;border-radius:16px;display:flex;align-items:center;justify-content:space-around;padding:0 12px;flex:none}
+#tab:before{content:"";position:absolute;left:-34px;top:30px;width:34px;height:10px;background:#555;border-radius:5px 0 0 5px}
+#tab .h{width:44px;height:44px;border-radius:50%;background:#d9d6cb;border:2px solid #8b8f94;position:relative}
+#tab .h:before,#tab .h:after{content:"";position:absolute;top:17px;width:7px;height:7px;border-radius:50%;background:#333}
+#tab .h:before{left:9px}#tab .h:after{right:9px}
+#tab .h.burn{background:radial-gradient(circle,#2a1a10 30%,#6b4a2a 70%,#d9d6cb)}
+#tab .h.tan{background:#c9a24a;border-color:#8a6a1e}
+#tab.dust:after{content:"∴ ∵ ∴";position:absolute;right:14px;top:-2px;color:#8b8f94;font-size:18px;font-weight:900}
+#tab.shake{animation:shk .5s}
+@keyframes shk{15%{transform:translateX(-12px) rotate(-5deg)}35%{transform:translateX(12px) rotate(5deg)}55%{transform:translateX(-9px) rotate(-3deg)}75%{transform:translateX(9px) rotate(3deg)}}
+#hint{font-size:22px;font-weight:900;color:#ffd84a}
+#signs{width:100%;display:flex;flex-direction:column;gap:5px}
+.sg{display:flex;align-items:center;gap:8px;background:#14181c;border-radius:12px;padding:6px 10px;font-size:20px;font-weight:800;text-align:left;min-height:42px}
+.sg span{color:#a8b0b8;font-size:18px;flex:none;width:100px}
+.sg b.bad{color:#ff9a8a}.sg b.mid{color:#ffd84a}.sg b.ok{color:#9be8ab}
+.msg{min-height:58px;text-align:center;font-size:20px;font-weight:800;margin-top:4px;line-height:1.3;flex:none;display:flex;align-items:center;justify-content:center}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+#bins{display:flex;gap:6px;flex:none}
+#bins button{flex:1;height:76px;border-radius:16px;border:0;font-size:21px;font-weight:900;color:#111;line-height:1.15;padding:0 2px}
+#bins button:disabled{opacity:.3}
+#b0{background:#ff9a8a}#b1{background:#ffd84a}#b2{background:#9be8ab}
+#next{display:none;width:100%;height:76px;border-radius:16px;border:0;background:#9ccbff;color:#111;font-size:24px;font-weight:900;flex:none}
+.rec{text-align:center;font-size:17px;color:#a8b0b8;flex:none;margin-top:4px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#flash{position:fixed;inset:0;background:#7bff9a;opacity:0;pointer-events:none;z-index:8}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:16px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="멀티탭을 흔들어 보고 그만 쓰기·더 살펴보기·계속 쓰기 세 칸으로 가르는 카드 게임. 탄 자국·열은 그만, 소리·헐거움은 살펴보기."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/rattle-check/"><meta property="og:title" content="덜그럭?: 멀티탭 살펴 가르기"><meta property="og:description" content="멀티탭을 흔들어 보고 그만 쓰기·더 살펴보기·계속 쓰기 세 칸으로 가르는 카드 게임. 탄 자국·열은 그만, 소리·헐거움은 살펴보기."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="덜그럭?: 멀티탭 살펴 가르기",D="멀티탭을 흔들어 보고 그만 쓰기·더 살펴보기·계속 쓰기 세 칸으로 가르는 카드 게임. 탄 자국·열은 그만, 소리·헐거움은 살펴보기.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/rattle-check/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="prog">1 / 20</span><span class="sp"></span><span id="hearts"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">탄 자국·열은 그만, 소리·헐거움은 살펴보기</div>
+  <button id="card">
+    <div id="tab"><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div>
+    <div id="hint">👆 눌러서 흔들어 보기</div>
+    <div id="signs"></div>
+  </button>
+  <div class="msg" id="msg"></div>
+  <div id="bins"><button id="b0">그만<br>쓰기</button><button id="b1">더<br>살펴보기</button><button id="b2">계속<br>쓰기</button></div>
+  <button id="next">알겠어요 → 다음</button>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><div class="bx">
+  <h2 id="oH"></h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='rattle-check.save.v1',N=20;
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var muted=false,ac=null;
+function tone(f,t,d,type,v){var o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(v||0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.02);}
+function beep(fs,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  fs.forEach(function(f,i){tone(f,ac.currentTime+i*(d||0.08),0.16,type);});}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fx(txt,el,col){var r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;
+  var x=Math.max(8,Math.min(window.innerWidth-150,r.left+r.width/2-50));d.style.transform='translate('+x+'px,'+(r.top-6)+'px)';document.body.appendChild(d);
+  requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(r.top-64)+'px)';d.style.opacity='0';});setTimeout(function(){d.remove();},950);}
+function flash(){var f=$('flash');f.style.transition='none';f.style.opacity='.3';requestAnimationFrame(function(){f.style.transition='opacity .4s';f.style.opacity='0';});}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[ri(0,a.length-1)];}
+var RANK=[[0,'창고 신입'],[30,'정리 조수'],[100,'꼼꼼 기공'],[250,'창고 반장'],[600,'안전 소장']];
+function rank(t){var r=RANK[0][1];RANK.forEach(function(x){if(t>=x[0])r=x[1];});return r;}
+var SOUND={quiet:['조용함','ok'],rattle:['안에서 덜그럭','mid']};
+var LOOK={clean:['깨끗함','ok'],dust:['먼지만 묻음','ok'],burn:['그을린 자국','bad'],tan:['구멍 둘레 변색','bad'],smell:['타는 냄새','bad']};
+var TOUCH={tight:['꽉 물림','ok'],loose:['헐거워 쉽게 빠짐','mid'],warm:['꽂아 두면 따뜻해짐','bad']};
+var BIN=['그만 쓰기','더 살펴보기','계속 쓰기'];
+var TIPS=[
+ '멀티탭 구멍 안에는 금속판이 있어서 플러그 핀을 양쪽에서 물어 줍니다. 꽉 물어야 전기가 안정적으로 이어져요.',
+ '흔들어서 덜그럭 소리가 나면 안에서 뭔가 헐거워졌다는 신호일 수 있어요. 다만 소리만으로 고장이라고 단정할 수는 없습니다.',
+ '물림이 약해지면 접촉이 불안해지고, 접촉이 불안한 곳에서는 열이 날 수 있어요.',
+ '변색·그을린 자국·타는 냄새가 있으면 쓰지 말고 새것으로 바꾸세요. 멀티탭은 직접 뜯어서 고치지 않는 게 안전합니다.',
+ '플러그를 꽂았을 때 헐거워서 쉽게 빠지는지, 오래 꽂아 두면 따뜻해지는지 살펴보세요.'
+];
+function answer(c){if(LOOK[c.look][1]==='bad'||c.touch==='warm')return 0;if(c.sound==='rattle'||c.touch==='loose')return 1;return 2;}
+function why(c){var a=answer(c);
+  if(a===0)return ({burn:'그을린 자국은',tan:'구멍 둘레 변색은',smell:'타는 냄새는'}[c.look]||'꽂아 두면 따뜻해지는 건')+' 열이 났을 수 있다는 표시 → 그만 쓰기';
+  if(a===1)return (c.sound==='rattle'?'덜그럭 소리':'헐거운 물림')+'만으로는 단정 못 함 → 더 살펴보기';
+  return '걸리는 표시가 없음'+(c.look==='dust'?'(먼지는 닦으면 됨)':'')+' → 계속 쓰기';}
+// i번째 카드: 처음 4장은 표시 하나만, 5장부터 먼지(헷갈림), 9장부터 표시 두 개가 겹침
+function make(i){var a=ri(0,2),c={sound:'quiet',look:'clean',touch:'tight'};
+  if(a===0){var k=pick(i<4?['burn','tan']:['burn','tan','smell','warm']);if(k==='warm')c.touch='warm';else c.look=k;
+    if(i>=8&&Math.random()<0.6){if(Math.random()<0.5)c.sound='rattle';else if(c.touch==='tight')c.touch='loose';}}
+  else if(a===1){if(Math.random()<0.5)c.sound='rattle';else c.touch='loose';
+    if(i>=8&&Math.random()<0.4){c.sound='rattle';c.touch='loose';}
+    if(i>=4&&Math.random()<0.4)c.look='dust';}
+  else{if(i>=4&&Math.random()<0.6)c.look='dust';}
+  c.hole=ri(0,3);return c;}
+var S={};
+function hearts(){$('hearts').textContent='❤️'.repeat(S.life)+'🖤'.repeat(3-S.life);}
+function say(t,c){var m=$('msg');m.innerHTML='<span>'+t+'</span>';m.className='msg'+(c?' '+c:'');}
+function setBins(on){['b0','b1','b2'].forEach(function(b){$(b).disabled=!on;});}
+function show(){
+  var c=S.card;$('prog').textContent=(S.i+1)+' / '+N;hearts();
+  $('rec').textContent='최고 '+save.best+'개 · 지금까지 '+save.total+'개 · '+rank(save.total);
+  var tab=$('tab'),hs=tab.querySelectorAll('.h');tab.className='';for(var k=0;k<hs.length;k++)hs[k].className='h';
+  $('bins').style.display='flex';$('next').style.display='none';
+  if(!S.shaken){$('hint').style.display='block';$('signs').innerHTML='';$('card').className='todo';setBins(false);return;}
+  $('hint').style.display='none';$('card').className='';
+  if(c.look==='burn')hs[c.hole].className='h burn';if(c.look==='tan')hs[c.hole].className='h tan';if(c.look==='dust')tab.className='dust';
+  function row(ic,nm,v){return '<div class="sg"><span>'+ic+' '+nm+'</span><b class="'+(S.i<4?v[1]:'')+'">'+v[0]+'</b></div>';}
+  $('signs').innerHTML=row('🔊','소리',SOUND[c.sound])+row('👀','겉·냄새',LOOK[c.look])+row('✋','꽂으니',TOUCH[c.touch]);
+  setBins(!S.lock);
+}
+function nextCard(){S.i++;if(S.i>=N||S.life<=0){end();return;}S.card=make(S.i);S.shaken=false;S.lock=false;show();say(S.i<1?'멀티탭을 눌러서 흔들어 보세요':'다음 멀티탭! 눌러서 흔들기','');}
+function shake(){
+  if(S.phase==='over'||S.lock)return;
+  var tab=$('tab');tab.classList.remove('shake');void tab.offsetWidth;tab.classList.add('shake');
+  if(S.card.sound==='rattle'){beep([180,140,200,150,170],0.07,'square');buzz([20,30,20,30,20]);}else beep([90],0.1,'sine');
+  if(S.shaken)return;S.shaken=true;
+  setTimeout(function(){show();$('tab').classList.remove('shake');say(S.card.sound==='rattle'?'덜그럭! 어느 칸일까요?':'조용하네요. 어느 칸일까요?','');},S.fast?0:420);
+}
+function choose(b){
+  if(S.phase==='over'||S.lock||!S.shaken)return;S.lock=true;setBins(false);
+  var a=answer(S.card),el=$('b'+b);
+  if(a===b){S.ok++;S.combo++;save.total++;if(S.ok>save.best)save.best=S.ok;store();
+    beep(S.combo>=5?[523,659,784,1047]:[659,880]);buzz(25);flash();fx(S.combo>=3?'딱! '+S.combo+'연속':'딱 맞음!',el);
+    say('맞아요! '+why(S.card),'good');setTimeout(nextCard,S.fast?0:1100);}
+  else{S.life--;S.combo=0;hearts();beep([170,130],0.14,'sawtooth');buzz(120);
+    say('아깝다! '+why(S.card),'warn');$('bins').style.display='none';$('next').style.display='block';}
+}
+function end(){S.phase='over';var gap=save.best-S.ok,left=N-S.i;store();
+  $('oH').textContent=S.life>0?'멀티탭 20개 정리 끝!':'하트를 다 썼어요';
+  $('oScore').textContent=N+'개 중 '+S.ok+'개 맞게 가름';
+  $('oNear').textContent=(S.life>0?(S.ok===N?'하나도 안 틀렸어요!':(N-S.ok)+'개만 더 맞히면 만점'):'끝까지 '+left+'개 남았었어요')+(gap>0?' · 최고 기록까지 '+gap+'개':' · 최고 기록!');
+  $('oTip').textContent='💡 '+pick(TIPS);$('over').style.display='flex';
+  if(S.life>0){beep([523,659,784,1047,1319]);flash();}else beep([220,180,150],0.14);}
+function start(){S={i:-1,ok:0,life:3,combo:0,phase:'play',fast:S.fast};$('over').style.display='none';nextCard();}
+$('card').addEventListener('click',shake);
+[0,1,2].forEach(function(b){$('b'+b).addEventListener('click',function(){choose(b);});});
+$('next').addEventListener('click',nextCard);
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={state:function(){return S;},save:function(){return save;},start:start,answer:answer,make:make,fast:function(v){S.fast=v;}};
+start();
+})();
+</script>
+</body>
+</html>
