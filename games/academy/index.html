@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14161b">
 <title>불 켜기 교실: 전기기사단 아카데미</title>
-<meta name="description" content="끊어진 전선 자리에 맞는 재료를 골라 이어 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기.">
+<meta name="description" content="끊어진 전선 자리에 맞는 재료를 골라 이어 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기, 2스테이지 직렬과 병렬.">
 <style>
 html,body{margin:0;height:100%;background:#14161b;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#fff;font-size:20px}
@@ -28,8 +28,10 @@ body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","
 #card{width:100%;max-width:370px;background:#2b2f3a;border:3px solid #4a505f;border-radius:18px;padding:18px;box-sizing:border-box;text-align:center;animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 #endTitle{font-size:26px;font-weight:900;margin:0 0 6px}#endScore{font-size:44px;font-weight:900;line-height:1.1;color:#ffd23f}
-#endSub{font-size:20px;color:#e8ebf2;margin:6px 0}#stages{font-size:19px;text-align:left;margin:8px 0;line-height:1.5}
+#endSub{font-size:20px;color:#e8ebf2;margin:6px 0}#stages{font-size:19px;text-align:left;margin:6px 0;line-height:1.35}
 #fact{font-size:19px;line-height:1.45;background:#1d2029;border-radius:12px;padding:10px 12px;margin:0 0 12px;text-align:left;word-break:keep-all}
+#endBtns{display:flex;gap:10px}#endBtns .btn{font-size:20px;white-space:nowrap}
+#card{max-height:100%;overflow-y:auto}
 #warn{font-size:16px;color:#aeb4c2;margin-top:10px;word-break:keep-all}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .sp{position:absolute;font-size:30px;animation:fl .8s ease-out forwards}@keyframes fl{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-70px) scale(1.6)}}
@@ -37,8 +39,9 @@ body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","
 .gap{cursor:pointer}.gap circle.ring{animation:gl 1s ease-in-out infinite}@keyframes gl{0%,100%{stroke-opacity:1}50%{stroke-opacity:.25}}
 .gap.sel circle.ring{stroke:#ffd23f;stroke-width:6}
 #sw{cursor:pointer}
+.bulb.tap{cursor:pointer}.bulb.tap circle.ring{animation:gl 1s ease-in-out infinite}
 </style>
-<meta name="description" content="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기(5문제)."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/academy/"><meta property="og:title" content="불 켜기 교실: 전기기사단 아카데미"><meta property="og:description" content="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기(5문제)."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="불 켜기 교실: 전기기사단 아카데미",D="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기(5문제).",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/academy/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<meta name="description" content="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기, 2스테이지 직렬과 병렬(5문제씩)."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/academy/"><meta property="og:title" content="불 켜기 교실: 전기기사단 아카데미"><meta property="og:description" content="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기, 2스테이지 직렬과 병렬(5문제씩)."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="불 켜기 교실: 전기기사단 아카데미",D="끊어진 전선 자리에 전기가 통하는 재료를 골라 전등을 켜는 입문 회로 퍼즐. 1스테이지 스위치로 전등 켜기, 2스테이지 직렬과 병렬(5문제씩).",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/academy/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
 <body>
 <div id="app">
   <div id="top"><b id="lv"></b><span id="stat"></span></div>
@@ -53,7 +56,7 @@ body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","
     <div id="endTitle"></div><div id="endScore"></div><div id="endSub"></div>
     <div id="stages"></div>
     <div id="fact"></div>
-    <button class="btn main" id="again" style="width:100%">한 번 더</button>
+    <div id="endBtns"><button class="btn main" id="again">한 번 더</button><button class="btn" id="nextSt" style="display:none">2스테이지 ▶</button></div>
     <div id="warn">게임 속 회로는 공부용 그림입니다. 실제 전기설비는 차단기를 내리고 자격 있는 사람이 다룹니다.</div>
   </div></div>
 </div>
@@ -100,10 +103,20 @@ const FACT_STEP=['전기는 전지에서 나와 한 바퀴 돌아 다시 전지�
  '스위치 하나로 고리를 끊고 이을 수 있어서, 전선을 뽑지 않고도 불을 켜고 끌 수 있어요.'];
 const FIELD='현장에서는: 전등을 갈 때 스위치만 믿지 않고, 그 회로 차단기를 내린 뒤 검전기로 전기가 없는지 확인하고 작업해요.';
 const MAXERR=3;
+/* 2스테이지 5문제: 빼 보기 2번(한 줄 → 갈래) → 맞혀 보기 2번(순서는 판마다 섞음) → 집 전등은 어느 쪽 */
+const STEPS2=[{kind:'try',type:'S'},{kind:'try',type:'P'},{kind:'ask'},{kind:'ask'},{kind:'which'}];
+const TYPE_NAME={S:'한 줄로 이음 (직렬)',P:'갈래로 이음 (병렬)'};
+const FACT2={S:'한 줄(직렬)은 전기가 지나는 길이 하나예요. 전구 하나가 빠지면 길이 끊겨 다 꺼져요.',
+ P:'갈래(병렬)는 전구마다 길이 따로 있어요. 하나가 빠져도 다른 길로는 전기가 흘러요.',
+ W:'갈래(병렬)로 이으면 하나가 꺼져도 나머지는 그대로 켜져 있어요.'};
+const FIELD2='현장에서는: 집 안 전등과 콘센트는 갈래(병렬)로 이어요. 그래서 방 하나 전등을 꺼도 다른 방은 그대로 켜져 있어요.';
+const ASK=[{ic:'💡',n:'그대로 켜져 있다',v:'on'},{ic:'🌑',n:'같이 꺼진다',v:'off'}];
+const WHICH=[{ic:'➖',n:'한 줄 (직렬)',v:'S'},{ic:'🔀',n:'갈래 (병렬)',v:'P'}];
 
 let st=null;
-function newRun(){st={step:0,err:0,gaps:[],filled:{},swOn:false,sel:null,picks:[],lit:false,done:false,phase:'play'};save.plays=(save.plays||0)+1;persist();loadStep();}
+function newRun(stage){st={stage:stage||(st&&st.stage)||1,order:shuffle(['S','P']),step:0,err:0,gaps:[],filled:{},swOn:false,sel:null,picks:[],lit:false,done:false,phase:'play'};save.plays=(save.plays||0)+1;persist();loadStep();}
 function loadStep(){
+  if(st.stage===2)return loadStep2();
   const S=STEPS[st.step];
   st.gaps=shuffle([0,1,2,3,4,5]).slice(0,S.gaps).sort((a,b)=>a-b);
   st.filled={};st.swOn=false;st.lit=false;st.sel=null;st.picks=[];st.hasSw=S.sw;st.swOffLesson=(st.step===2);st.swCycle=0;
@@ -111,7 +124,7 @@ function loadStep(){
   if(st.gaps.length)selectGap(st.gaps[0]);
   draw();hud();
 }
-function hud(){$('lv').textContent='1스테이지 · '+(st.step+1)+'/5';$('stat').textContent='❤'.repeat(MAXERR-st.err)+'♡'.repeat(st.err);$('pf').style.width=(st.step/STEPS.length*100)+'%';}
+function hud(){$('lv').textContent=st.stage+'스테이지 · '+(st.step+1)+'/5';$('stat').textContent='❤'.repeat(MAXERR-st.err)+'♡'.repeat(st.err);$('pf').style.width=(st.step/STEPS.length*100)+'%';}
 function closed(){return st.gaps.every(g=>st.filled[g])&&(!st.hasSw||st.swOn);}
 function selectGap(g){
   if(st.filled[g])return;
@@ -153,11 +166,55 @@ function tapSwitch(e){
   draw();
   if(closed())stepWin();
 }
+/* ---- 2스테이지: 직렬과 병렬 ---- */
+function loadStep2(){
+  const S=STEPS2[st.step];
+  st.kind=S.kind;st.c={type:S.type||st.order[st.step-2]||'P',out:null};st.q=null;st.picks=[];
+  $('bar').textContent='';$('picks').innerHTML='';
+  if(S.kind==='try'){$('sub').textContent='전구 두 개가 켜져 있어요. 하나를 눌러서 빼 보세요';$('bar').textContent='👆 전구 A나 B를 누르세요';}
+  else if(S.kind==='ask'){
+    const k=Math.random()<.5?'A':'B',o=k==='A'?'B':'A';
+    st.q={k:k,ans:st.c.type==='S'?'off':'on'};
+    $('sub').textContent='전구 '+k+'를 빼면, 전구 '+o+'는 어떻게 될까요?';
+    setPicks2(shuffle(ASK.slice()));
+  }else{
+    st.q={ans:'P'};
+    $('sub').textContent='방 하나 전등을 꺼도 다른 방은 켜져 있어요. 집 전등은 어떻게 이었을까요?';
+    setPicks2(shuffle(WHICH.slice()));
+  }
+  draw();hud();
+}
+function setPicks2(opts){
+  st.picks=opts;$('picks').innerHTML='';
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.innerHTML='<span>'+o.ic+'</span>'+o.n;b.onclick=e=>pick2(i,e);$('picks').appendChild(b);});
+}
+function tapBulb(k){
+  if(st.phase!=='play'||st.stage!==2||st.kind!=='try'||st.c.out)return;
+  sClick();buzz(20);st.c.out=k;draw();
+  const o=k==='A'?'B':'A';
+  st.note=st.c.type==='S'?'전구 '+k+'를 뺐더니 전구 '+o+'도 같이 꺼졌어요!':'전구 '+k+'를 빼도 전구 '+o+'는 그대로 켜져 있어요!';
+  $('bar').textContent=st.note;
+  setTimeout(stepWin,700);
+}
+function pick2(i,e){
+  if(st.phase!=='play'||!st.q)return;
+  const o=st.picks[i],ev=e||{clientX:innerWidth/2,clientY:innerHeight/2};
+  if(o.v===st.q.ans){
+    sGood();buzz(20);burst('⚡',ev.clientX,ev.clientY,5);
+    if(st.kind==='ask'){st.c.out=st.q.k;draw();}
+    stepWin();
+  }else{
+    st.err++;sBad();buzz([40,40,40]);
+    const btn=$('picks').children[i];if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');btn.disabled=true;btn.style.opacity=.35;}
+    $('bar').textContent='✗ 다시 보세요 — 전기가 지나는 길이 하나인지, 둘로 갈라지는지 따라가 보세요';hud();
+    if(st.err>=MAXERR)setTimeout(()=>end(false),700);
+  }
+}
 function stepWin(){
   if(st.phase!=='play')return;
-  st.phase='wait';st.lit=true;draw();sWin();buzz(60);
+  st.phase='wait';if(st.stage===1)st.lit=true;draw();sWin();buzz(60);
   const r=$('board').getBoundingClientRect();burst('💡',r.left+r.width/2,r.top+r.height*.2,8);
-  $('bar').textContent='💡 '+FACT_STEP[st.step];$('picks').innerHTML='';
+  $('bar').textContent='💡 '+(st.stage===2?(st.kind==='which'?FACT2.W:FACT2[st.c.type]):FACT_STEP[st.step]);$('picks').innerHTML='';
   const b=document.createElement('button');b.className='btn main';b.textContent=st.step<4?'다음 문제 ▶':'스테이지 끝 ▶';
   b.onclick=()=>{sClick();st.step++;if(st.step>=STEPS.length)end(true);else{st.phase='play';loadStep();}};
   $('picks').appendChild(b);
@@ -165,19 +222,65 @@ function stepWin(){
 }
 function end(win){
   st.phase='end';
-  if(win){save.cleared['1']=true;if(save.bestErr==null||st.err<save.bestErr)save.bestErr=st.err;persist();}
-  $('endTitle').textContent=win?'1스테이지 완료!':'아깝다!';
+  const bk=st.stage===1?'bestErr':'bestErr'+st.stage;
+  if(win){save.cleared[''+st.stage]=true;if(save[bk]==null||st.err<save[bk])save[bk]=st.err;persist();}
+  $('endTitle').textContent=win?st.stage+'스테이지 완료!':'아깝다!';
   $('endScore').textContent=win?'💡 '+(MAXERR-st.err)+'/3 ❤':(st.step)+'/5 문제';
-  $('endSub').textContent=win?(st.err===0?'한 번도 안 틀렸어요!':'틀린 재료 '+st.err+'번'):('완료까지 '+(5-st.step)+'문제 남았어요');
+  $('endSub').textContent=win?(st.err===0?'한 번도 안 틀렸어요!':(st.stage===2?'틀린 답 ':'틀린 재료 ')+st.err+'번'):('완료까지 '+(5-st.step)+'문제 남았어요');
   const names=['스위치로 전등 켜기','직렬과 병렬','릴레이로 전등 켜기','센서와 모터','타이머로 모터 멈추기'];
-  $('stages').innerHTML=names.map((n,i)=>(i===0?(save.cleared['1']?'✅ ':'▶ '):'🔒 ')+(i+1)+'. '+n+(i>0?' (준비 중)':'')).join('<br>');
-  $('fact').textContent=FIELD;
+  $('stages').innerHTML=names.map((n,i)=>(i<2?(save.cleared[''+(i+1)]?'✅ ':(i===0||save.cleared['1']?'▶ ':'🔒 ')):'🔒 ')+(i+1)+'. '+n).join('<br>')+'<br><small style="color:#aeb4c2">🔒 3~5스테이지는 준비 중</small>';
+  $('fact').textContent=st.stage===2?FIELD2:FIELD;
+  const other=st.stage===1?2:1;
+  $('nextSt').style.display=(other===1||save.cleared['1'])?'':'none';
+  $('nextSt').textContent=other+'스테이지 ▶';
+  $('nextSt').className=(win&&other===2)?'btn main':'btn';$('again').className=(win&&other===2)?'btn':'btn main';
+  $('nextSt').onclick=()=>{sClick();$('end').classList.remove('on');newRun(other);};
   $('end').classList.add('on');
 }
 $('again').onclick=()=>{sClick();$('end').classList.remove('on');newRun();};
 
 /* 그림 */
+const BAT='<g><rect x="36" y="196" width="48" height="54" rx="6" fill="#2b2f3a" stroke="#e8ebf2" stroke-width="3"/><rect x="50" y="188" width="20" height="8" fill="#e8ebf2"/><text x="60" y="230" font-size="22" fill="#ffd23f" text-anchor="middle" font-weight="900">+</text><text x="104" y="230" font-size="20" fill="#e8ebf2" font-weight="700">전지</text></g>';
+function bulbG(x,y,k,on,out,tap){
+  let s='<g class="bulb'+(tap?' tap':'')+'" data-k="'+k+'"><rect x="'+(x-30)+'" y="'+(y-30)+'" width="60" height="60" fill="#14161b"/>';
+  if(out)s+='<circle cx="'+x+'" cy="'+y+'" r="24" fill="none" stroke="#ff7a59" stroke-width="4" stroke-dasharray="7 7"/><text x="'+x+'" y="'+(y+7)+'" font-size="18" font-weight="800" fill="#ff7a59" text-anchor="middle">빠짐</text>';
+  else s+=(on?'<circle cx="'+x+'" cy="'+y+'" r="40" fill="#ffd23f" opacity=".35"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="26" fill="'+(on?'#fff3a0':'#3b4252')+'" stroke="#e8ebf2" stroke-width="4"/><text x="'+x+'" y="'+(y+9)+'" font-size="26" font-weight="900" fill="'+(on?'#2b2000':'#e8ebf2')+'" text-anchor="middle">'+k+'</text>';
+  if(tap)s+='<circle class="ring" cx="'+x+'" cy="'+y+'" r="36" fill="none" stroke="#ffd23f" stroke-width="4"/><rect x="'+(x-40)+'" y="'+(y-40)+'" width="80" height="80" fill="transparent"/>';
+  return s+'</g>';
+}
+/* 회로 그림 한 장: type S(한 줄)·P(갈래), out = 빠진 전구 */
+function circ(type,out,tap){
+  const Y='#ffd23f',G='#c9ced8',w=c=>' fill="none" stroke="'+c+'" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"';
+  let s='';
+  if(type==='S'){
+    const on=!out;
+    s+='<rect x="60" y="60" width="220" height="280" rx="18"'+w(on?Y:G)+'/>'+BAT;
+    s+=bulbG(130,60,'A',on,out==='A',tap)+bulbG(230,60,'B',on,out==='B',tap);
+  }else{
+    const a=out!=='A',b=out!=='B';
+    s+='<polyline points="170,60 60,60 60,340 170,340"'+w(a||b?Y:G)+'/>';
+    s+='<polyline points="170,60 280,60 280,340 170,340"'+w(b?Y:G)+'/>';
+    s+='<line x1="170" y1="60" x2="170" y2="340"'+w(a?Y:G)+'/>';
+    s+='<circle cx="170" cy="60" r="9" fill="#e8ebf2"/><circle cx="170" cy="340" r="9" fill="#e8ebf2"/>'+BAT;
+    s+=bulbG(170,180,'A',a,!a,tap)+bulbG(280,180,'B',b,!b,tap);
+  }
+  return s;
+}
+function draw2(){
+  let s='<svg viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg">';
+  if(st.kind==='which'){
+    s+='<text x="88" y="70" font-size="20" font-weight="800" fill="#e8ebf2" text-anchor="middle">한 줄 (직렬)</text><text x="256" y="70" font-size="20" font-weight="800" fill="#e8ebf2" text-anchor="middle">갈래 (병렬)</text>';
+    s+='<g transform="translate(-2,80) scale(.5)">'+circ('S',null,false)+'</g><g transform="translate(166,80) scale(.5)">'+circ('P',null,false)+'</g>';
+  }else{
+    s+=circ(st.c.type,st.c.out,st.kind==='try'&&!st.c.out&&st.phase==='play');
+    s+='<text x="170" y="385" font-size="20" font-weight="800" fill="#9fe1ff" text-anchor="middle">'+TYPE_NAME[st.c.type]+'</text>';
+  }
+  s+='</svg>';
+  $('board').innerHTML=s;
+  $('board').querySelectorAll('.bulb.tap').forEach(el=>el.onclick=()=>tapBulb(el.dataset.k));
+}
 function draw(){
+  if(st.stage===2)return draw2();
   const on=st.lit&&closed();
   const wc=on?'#ffd23f':'#c9ced8';
   let s='<svg viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg">';
@@ -206,8 +309,8 @@ function draw(){
   const sw=$('board').querySelector('#sw');if(sw)sw.onclick=e=>tapSwitch(e);
 }
 
-window.__game={get state(){return st;},save:()=>save,pick:i=>pick(i),good:()=>st.picks.indexOf(GOOD[0]),tapSwitch:()=>tapSwitch(),gap:g=>selectGap(g),next:()=>{const b=$('picks').querySelector('.main');if(b)b.click();}};
-newRun();
+window.__game={get state(){return st;},save:()=>save,pick:i=>pick(i),good:()=>st.picks.indexOf(GOOD[0]),tapSwitch:()=>tapSwitch(),gap:g=>selectGap(g),next:()=>{const b=$('picks').querySelector('.main');if(b)b.click();},stage:n=>{$('end').classList.remove('on');newRun(n);},tapBulb:k=>tapBulb(k),ans:()=>st.q?st.picks.findIndex(o=>o.v===st.q.ans):-1,pick2:i=>pick2(i)};
+newRun(save.cleared['1']&&!save.cleared['2']?2:1);
 </script>
 </body>
 </html>
