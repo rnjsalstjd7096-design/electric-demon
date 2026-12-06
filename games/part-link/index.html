@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>꺾어 이어!: 같은 부품 짝 지우기 퍼즐 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#121a16;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:6px 8px 8px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4a42;background:#1c2621;color:#fff;font-size:24px}
+.rule{margin:2px 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{position:relative}
+#grid{display:grid;gap:3px;touch-action:manipulation}
+#line{position:absolute;left:0;top:0;pointer-events:none}
+.t{border:0;border-radius:10px;padding:0;line-height:1;box-shadow:inset 0 -5px 0 rgba(0,0,0,.3);color:#111;font-weight:900}
+.t.e{background:transparent;box-shadow:none}
+.t.sel{outline:5px solid #fff;outline-offset:-2px;transform:scale(1.06)}
+.t.hint{animation:hb .6s 3}
+.t.no{animation:sh .3s}
+.b{visibility:hidden}
+@keyframes hb{50%{transform:scale(1.15);outline:5px solid #ffd84a}}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.msg{min-height:56px;text-align:center;font-size:20px;font-weight:800;line-height:1.3;flex:none;display:flex;align-items:center;justify-content:center}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+#tools{display:flex;gap:8px;flex:none}
+#tools button{flex:1;height:64px;border-radius:16px;border:3px solid #3c4a42;background:#1c2621;color:#fff;font-size:22px;font-weight:900}
+#tools button:disabled{opacity:.35}
+.rec{text-align:center;font-size:17px;color:#a8b0b8;flex:none;margin-top:4px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#flash{position:fixed;inset:0;background:#7bff9a;opacity:0;pointer-events:none;z-index:8}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1c2621;border:3px solid #ffd84a;border-radius:20px;padding:16px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#121614;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="같은 부품 그림 두 개를 꺾임 2번 안의 선으로 이어 지우는 짝 지우기 퍼즐. 판 바깥으로 돌아가도 되고, 막히면 섞기."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/part-link/"><meta property="og:title" content="꺾어 이어!: 같은 부품 짝 지우기 퍼즐"><meta property="og:description" content="같은 부품 그림 두 개를 꺾임 2번 안의 선으로 이어 지우는 짝 지우기 퍼즐. 판 바깥으로 돌아가도 되고, 막히면 섞기."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="꺾어 이어!: 같은 부품 짝 지우기 퍼즐",D="같은 부품 그림 두 개를 꺾임 2번 안의 선으로 이어 지우는 짝 지우기 퍼즐. 판 바깥으로 돌아가도 되고, 막히면 섞기.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/part-link/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="stage">1판</span><span id="left"></span><span class="sp"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">같은 부품 둘을 꺾임 2번까지의 선으로 이어 지우기</div>
+  <div id="wrap"><div id="board"><div id="grid"></div><canvas id="line"></canvas></div></div>
+  <div class="msg" id="msg"></div>
+  <div id="tools"><button id="hint">💡 힌트</button><button id="mix">🔀 섞기 <span id="mixN"></span></button></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><div class="bx">
+  <h2>더 이을 짝이 없어요</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='part-link.save.v1';
+var save={best:0,pairs:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.pairs=o.pairs|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var muted=false,ac=null;
+function beep(fs,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  fs.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d||0.08);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.18);});}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fx(txt,x,y,col){var d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;
+  x=Math.max(8,Math.min(window.innerWidth-150,x-50));d.style.transform='translate('+x+'px,'+y+'px)';document.body.appendChild(d);
+  requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(y-60)+'px)';d.style.opacity='0';});setTimeout(function(){d.remove();},950);}
+function flash(){var f=$('flash');f.style.transition='none';f.style.opacity='.35';requestAnimationFrame(function(){f.style.transition='opacity .4s';f.style.opacity='0';});}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+// 부품 그림 + 바탕색(색으로도 구별되게)
+var KINDS=[['💡','#ffe27a'],['🔌','#8fd3ff'],['🔋','#9cf0a6'],['🪛','#ffb38a'],['🔦','#d9b8ff'],['🧯','#ff9c9c'],['🧰','#f4f4f4'],['📏','#ffd0f0'],['🔧','#b8e0d0']];
+var TIPS=[
+ '공구는 쓰고 나면 제자리에. 공구함이 정리돼 있어야 필요할 때 바로 찾고, 빠뜨린 공구도 바로 보입니다.',
+ '부품은 종류별로 나눠 두면 헷갈리지 않아요. 비슷하게 생긴 것끼리 섞이면 잘못 꺼내 쓰기 쉽습니다.',
+ '드라이버로 전기 일을 할 땐 먼저 그 회로 뿌레카(차단기)를 내리고 검전기로 전기가 없는지 확인하세요.',
+ '소화기는 늘 손 닿는 곳에. 어디 있는지 미리 알아 두면 급할 때 헤매지 않습니다.'
+];
+var LV=[[4,4,4],[6,4,5],[6,6,6],[6,7,7],[6,7,8],[6,7,9]];
+var S={};
+function lv(){return LV[Math.min(S.stage-1,LV.length-1)];}
+// 판은 테두리 한 칸을 둘러 (W+2)×(H+2). 테두리는 늘 비어 있어 선이 판 바깥으로 돌아갈 수 있다.
+function idx(x,y){return y*S.PW+x;}
+function path(a,b){
+  if(a===b||S.g[a]<0||S.g[a]!==S.g[b])return null;
+  var PW=S.PW,PH=S.PH,DX=[1,-1,0,0],DY=[0,0,1,-1],best={},q=[],ax=a%PW,ay=(a-ax)/PW,bx=b%PW,by=(b-bx)/PW;
+  for(var d=0;d<4;d++)q.push([ax,ay,d,0,[[ax,ay]]]);
+  while(q.length){var s=q.shift(),x=s[0],y=s[1],dir=s[2],tn=s[3],pts=s[4];
+    var nx=x+DX[dir],ny=y+DY[dir];
+    if(nx<0||ny<0||nx>=PW||ny>=PH)continue;
+    var np=pts.slice(0,-1).concat([[nx,ny]]);if(pts.length===1)np=[pts[0],[nx,ny]];
+    if(nx===bx&&ny===by)return np;
+    if(S.g[idx(nx,ny)]>=0)continue;
+    var key=nx+','+ny+','+dir;if(best[key]!==undefined&&best[key]<=tn)continue;best[key]=tn;
+    q.push([nx,ny,dir,tn,np]);
+    if(tn<2)for(var d2=0;d2<4;d2++){if(d2===dir)continue;var k2=nx+','+ny+','+d2;if(best[k2]!==undefined&&best[k2]<=tn+1)continue;best[k2]=tn+1;q.push([nx,ny,d2,tn+1,np.concat([[nx,ny]])]);}
+  }
+  return null;
+}
+function anyPair(){var L=[];for(var i=0;i<S.g.length;i++)if(S.g[i]>=0)L.push(i);
+  for(var a=0;a<L.length;a++)for(var b=a+1;b<L.length;b++)if(S.g[L[a]]===S.g[L[b]]&&path(L[a],L[b]))return [L[a],L[b]];return null;}
+function left(){return S.g.filter(function(v){return v>=0;}).length;}
+function newStage(){var c=lv(),W=c[0],H=c[1],K=c[2];S.W=W;S.H=H;S.PW=W+2;S.PH=H+2;
+  var tiles=[],n=W*H;for(var i=0;i<n/2;i++){var k=i%K;tiles.push(k,k);}shuffle(tiles);
+  S.g=[];for(var y=0;y<S.PH;y++)for(var x=0;x<S.PW;x++)S.g.push(-1);
+  var t=0;for(y=1;y<=H;y++)for(x=1;x<=W;x++)S.g[idx(x,y)]=tiles[t++];
+  var tries=0;while(!anyPair()&&tries++<50)reshuffle();
+  S.sel=-1;S.lock=false;draw();say(S.stage===1?'같은 그림 두 개를 차례로 눌러 보세요':S.stage+'판! 부품 '+n+'개','');}
+function reshuffle(){var v=[],pos=[];S.g.forEach(function(k,i){if(k>=0){v.push(k);pos.push(i);}});shuffle(v);pos.forEach(function(p,i){S.g[p]=v[i];});}
+function say(t,c){var m=$('msg');m.innerHTML='<span>'+t+'</span>';m.className='msg'+(c?' '+c:'');}
+var B=14,SZ=50;
+function draw(){
+  $('stage').textContent=S.stage+'판';$('left').textContent='남은 '+left()+'개';$('mixN').textContent=S.mix;$('mix').disabled=S.mix<=0;$('hint').disabled=S.hint<=0;$('hint').textContent='💡 힌트 '+S.hint;
+  $('rec').textContent='최고 '+save.best+'판 · 지금까지 지운 짝 '+save.pairs+'쌍';
+  var wr=$('wrap'),G=3;SZ=Math.floor(Math.min((wr.clientWidth-2*B-G*(S.PW-1))/S.W,(wr.clientHeight-2*B-G*(S.PH-1))/S.H));if(SZ>64)SZ=64;if(SZ<34)SZ=34;
+  var gr=$('grid');gr.style.gridTemplateColumns=B+'px repeat('+S.W+','+SZ+'px) '+B+'px';gr.style.gridTemplateRows=B+'px repeat('+S.H+','+SZ+'px) '+B+'px';gr.innerHTML='';
+  for(var i=0;i<S.g.length;i++){var x=i%S.PW,y=(i-x)/S.PW,el=document.createElement('button');
+    if(x===0||y===0||x===S.PW-1||y===S.PH-1){el.className='b';el.tabIndex=-1;}
+    else{var k=S.g[i];if(k<0){el.className='t e';}else{el.className='t'+(i===S.sel?' sel':'');el.style.background=KINDS[k][1];el.style.fontSize=Math.floor(SZ*0.6)+'px';el.textContent=KINDS[k][0];}}
+    el.setAttribute('data-i',i);gr.appendChild(el);}
+  var cv=$('line');cv.width=gr.offsetWidth;cv.height=gr.offsetHeight;cv.style.width=gr.offsetWidth+'px';cv.style.height=gr.offsetHeight+'px';
+}
+function center(x,y){var G=3;function c(v,n){if(v===0)return B/2;if(v===n-1)return B+G+(n-2)*(SZ+G)+B/2;return B+G+(v-1)*(SZ+G)+SZ/2;}return [c(x,S.PW),c(y,S.PH)];}
+function drawPath(p){var cv=$('line'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='#ffef5a';cx.lineWidth=7;cx.lineCap='round';cx.lineJoin='round';cx.shadowColor='#fff';cx.shadowBlur=12;cx.beginPath();
+  p.forEach(function(q,i){var c=center(q[0],q[1]);if(i)cx.lineTo(c[0],c[1]);else cx.moveTo(c[0],c[1]);});cx.stroke();}
+function cellEl(i){return $('grid').querySelector('[data-i="'+i+'"]');}
+function tap(i){
+  if(S.lock||S.phase==='over')return;if(S.g[i]<0)return;
+  if(S.sel<0||S.sel===i){S.sel=S.sel===i?-1:i;beep([520]);draw();return;}
+  if(S.g[S.sel]!==S.g[i]){S.sel=i;beep([440]);draw();say('다른 부품이에요. 같은 그림을 고르세요','warn');return;}
+  var p=path(S.sel,i);
+  if(!p){var el=cellEl(i);el.classList.add('no');beep([200,160],0.1,'sawtooth');buzz(60);say('길이 막혔어요 (꺾임 2번까지만)','warn');S.sel=-1;setTimeout(draw,300);return;}
+  var a=S.sel;S.lock=true;drawPath(p);var r=cellEl(i).getBoundingClientRect();
+  beep([659,784,988],0.06);buzz(20);S.combo++;fx(S.combo>=3?S.combo+'연속!':'+1쌍',r.left+r.width/2,r.top,S.combo>=3?'#ffd84a':'#7bff9a');if(S.combo>=3)flash();
+  setTimeout(function(){S.g[a]=-1;S.g[i]=-1;S.sel=-1;S.lock=false;save.pairs++;S.got++;store();draw();after();},380);
+}
+function after(){
+  if(!left()){S.done++;if(S.done>save.best)save.best=S.done;S.mix=Math.min(5,S.mix+1);S.hint=Math.min(5,S.hint+1);store();S.lock=true;
+    beep([523,659,784,1047,1319]);buzz([40,40,40]);flash();say(S.stage+'판 다 지웠어요! 섞기·힌트 +1','good');
+    setTimeout(function(){S.stage++;newStage();},1400);return;}
+  if(!anyPair()){if(S.mix>0){say('이을 짝이 없어요! 🔀 섞기를 누르세요','warn');S.stuck=true;}else end();return;}
+  say(S.combo>=3?'좋아요! '+S.combo+'연속':'남은 부품 '+left()+'개','good');
+}
+function end(){S.phase='over';store();var gap=save.best-S.done;
+  $('oScore').textContent=S.done+'판 다 지움 · '+S.stage+'판에서 끝';
+  $('oNear').textContent='부품 '+left()+'개만 더 지우면 통과였어요'+(gap>0?' · 최고 기록까지 '+gap+'판':' · 최고 기록!');
+  $('oTip').textContent='💡 '+TIPS[ri(0,TIPS.length-1)];setTimeout(function(){$('over').style.display='flex';},500);beep([220,180,150],0.14);}
+function start(){S={stage:1,done:0,mix:2,hint:3,combo:0,got:0,phase:'play'};$('over').style.display='none';newStage();}
+$('grid').addEventListener('click',function(ev){var t=ev.target.closest('.t');if(!t||t.classList.contains('e'))return;S.combo=S.combo||0;var i=+t.getAttribute('data-i');
+  if(S.sel>=0&&S.sel!==i&&S.g[S.sel]===S.g[i]&&!path(S.sel,i))S.combo=0;tap(i);});
+$('hint').addEventListener('click',function(){if(S.hint<=0||S.lock||S.phase==='over')return;var p=anyPair();if(!p){say('이을 짝이 없어요! 섞기를 누르세요','warn');return;}S.hint--;S.combo=0;S.sel=-1;draw();
+  p.forEach(function(i){cellEl(i).classList.add('hint');});beep([700,900]);say('반짝이는 두 개를 이어 보세요','');});
+$('mix').addEventListener('click',function(){if(S.mix<=0||S.lock||S.phase==='over')return;S.mix--;S.combo=0;var t=0;do{reshuffle();}while(!anyPair()&&t++<50);S.sel=-1;S.stuck=false;draw();beep([400,500,600],0.05);say('섞었어요! 남은 섞기 '+S.mix+'번','');
+  if(!anyPair()&&S.mix<=0)end();});
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.addEventListener('resize',function(){if(S.g)draw();});
+window.__game={state:function(){return S;},save:function(){return save;},start:start,anyPair:anyPair,path:path,left:left};
+start();
+})();
+</script>
+</body>
+</html>
