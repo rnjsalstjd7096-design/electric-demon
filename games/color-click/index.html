@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>딸깍! 무슨 색?: 전등 색 맞추기 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#14161c;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:6px 12px 10px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:2px 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+.order{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;font-size:18px;color:#c8d0d8;min-height:40px;background:#1e252c;border-radius:12px;padding:4px 6px}
+.order .c{width:30px;height:30px;border-radius:50%;border:2px solid #000;display:inline-block}
+.order small{width:100%;text-align:center;font-size:15px;color:#8a949e}
+.order.hide .c{background:#3a424a!important}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.want{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}
+.want .c{width:40px;height:40px;border-radius:50%;border:3px solid #fff;display:inline-block}
+#lampbox{position:relative;width:150px;height:150px}
+#lamp{position:absolute;left:25px;top:25px;width:100px;height:100px;border-radius:50%;border:4px solid #000;transition:background .12s}
+#lamp.glow{box-shadow:0 0 40px 12px currentColor}
+#shade{position:absolute;left:0;top:0;width:150px;height:140px;border-radius:75px 75px 18px 18px;background:#59626c;border:4px solid #2a3038;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#e8eef3;text-align:center;transition:transform .35s}
+#shade.on{display:flex}
+#shade.up{transform:translateY(-130px)}
+.msg{min-height:56px;text-align:center;font-size:20px;font-weight:800;line-height:1.3;display:flex;align-items:center;justify-content:center}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+.row{display:flex;gap:10px;flex:none}
+#sw{flex:1.3;height:96px;border-radius:20px;border:4px solid #c9ced4;background:#eef1f4;color:#222;font-size:30px;font-weight:900;box-shadow:inset 0 -8px 0 #b7bcc2}
+#sw:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 #b7bcc2}
+#ok{flex:1;height:96px;border-radius:20px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+#ok:disabled{opacity:.4}
+.rec{text-align:center;font-size:17px;color:#a8b0b8;flex:none;margin-top:6px}
+#flash{position:fixed;inset:0;background:#7bff9a;opacity:0;pointer-events:none;z-index:8}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:16px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="딸깍 누를 때마다 순서대로 바뀌는 전등 색을 손님이 원하는 색에 맞추는 퍼즐. 전등갓이 덮이면 몇 번 눌렀는지 세어야 한다."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/color-click/"><meta property="og:title" content="딸깍! 무슨 색?: 전등 색 맞추기"><meta property="og:description" content="딸깍 누를 때마다 순서대로 바뀌는 전등 색을 손님이 원하는 색에 맞추는 퍼즐. 전등갓이 덮이면 몇 번 눌렀는지 세어야 한다."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="딸깍! 무슨 색?: 전등 색 맞추기",D="딸깍 누를 때마다 순서대로 바뀌는 전등 색을 손님이 원하는 색에 맞추는 퍼즐. 전등갓이 덮이면 몇 번 눌렀는지 세어야 한다.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/color-click/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="cnt">손님 1</span><span class="sp"></span><span id="hearts"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">손님이 원하는 색이 나올 만큼 딸깍!</div>
+  <div class="order" id="order"></div>
+  <div class="stage">
+    <div class="want">손님: <span class="c" id="wantC"></span><span id="wantN"></span> 주세요</div>
+    <div id="lampbox"><div id="lamp"></div><div id="shade">전등갓<br>(안 보여요)</div></div>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="row"><button id="sw">딸깍 🔘</button><button id="ok">켜 보기 ✓</button></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><div class="bx">
+  <h2>전구를 다 썼어요</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='color-click.save.v1';
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var muted=false,ac=null;
+function beep(fs,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  fs.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d||0.08);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.18);});}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fx(txt,el,col){var r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;
+  var x=Math.max(8,Math.min(window.innerWidth-150,r.left+r.width/2-50));d.style.transform='translate('+x+'px,'+(r.top)+'px)';document.body.appendChild(d);
+  requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(r.top-60)+'px)';d.style.opacity='0';});setTimeout(function(){d.remove();},950);}
+function flash(){var f=$('flash');f.style.transition='none';f.style.opacity='.35';requestAnimationFrame(function(){f.style.transition='opacity .4s';f.style.opacity='0';});}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+// 게임 속 예시 색(실제 제품의 색 순서·개수와 상관없음)
+var ALL=[{n:'흰색',c:'#f4f6f8'},{n:'노란색',c:'#ffd23a'},{n:'파란색',c:'#3d8bff'},{n:'초록색',c:'#3fd16b'},{n:'빨간색',c:'#ff4b3a'},{n:'보라색',c:'#b36bff'}];
+var TIPS=[
+ '어떤 LED 전등은 스위치를 껐다 켤 때 생기는 짧은 끊김을 신호로 받아 색이나 밝기를 바꿔요.',
+ '모든 LED 전등이 그런 건 아니에요. 색이 바뀌는 순서와 개수는 제품마다 다르니 설명서를 보세요.',
+ '켜 둔 채로 깜빡이는 건 색 바뀜과 다른 문제예요. 지직 소리·타는 냄새가 나면 쓰지 말고 업체를 부르세요.',
+ '원하는 색에서 멈추게 하는 방법이 설명서에 나와 있는 제품도 있어요. 전등을 직접 뜯지는 마세요.'
+];
+var S={};
+function nColors(){return Math.min(6,3+Math.floor(S.done/3));}
+function covered(){return S.done>=2;}
+function hideOrder(){return S.done>=8;}
+function drawOrder(){var h='';for(var i=0;i<S.cols.length;i++)h+='<span class="c" style="background:'+S.cols[i].c+'"></span>'+(i<S.cols.length-1?'→':'↩');
+  h+='<small>'+(S.ordHidden?'순서를 기억하세요! (게임 속 예시)':'켤 때마다 바뀌는 순서 (게임 속 예시, 제품마다 다름)')+'</small>';
+  var o=$('order');o.innerHTML=h;o.className='order'+(S.ordHidden?' hide':'');}
+function drawLamp(){var c=S.cols[S.cur].c;$('lamp').style.background=c;$('lamp').style.color=c;}
+function hud(){$('cnt').textContent='손님 '+(S.done+1);$('hearts').textContent='💡'.repeat(S.life);$('rec').textContent='최고 '+save.best+'명 · 지금까지 맞춘 손님 '+save.total+'명';}
+function say(t,c){var m=$('msg');m.innerHTML='<span>'+t+'</span>';m.className='msg'+(c?' '+c:'');}
+function newCustomer(){
+  var n=nColors();S.cols=ALL.slice(0,n);S.cur=ri(0,n-1);do{S.want=ri(0,n-1);}while(S.want===S.cur);
+  S.press=0;S.lock=false;S.ordHidden=false;drawOrder();drawLamp();
+  $('wantC').style.background=S.cols[S.want].c;$('wantN').textContent=S.cols[S.want].n;
+  var sh=$('shade');sh.className='';$('lamp').className='glow';
+  $('ok').disabled=false;hud();
+  if(S.done===0)say('지금 '+S.cols[S.cur].n+'! 딸깍 눌러 '+S.cols[S.want].n+'으로','');
+  else if(covered())say('지금 '+S.cols[S.cur].n+'. 딸깍 누르면 전등갓이 덮여요','');
+  else say('지금 '+S.cols[S.cur].n+'. 몇 번 눌러야 할까요?','');
+}
+function click(){
+  if(S.lock||S.phase==='over')return;
+  if(S.press===0&&covered()){$('shade').className='on';$('lamp').className='';}
+  if(S.press===0&&hideOrder()){S.ordHidden=true;drawOrder();}
+  S.press++;S.cur=(S.cur+1)%S.cols.length;drawLamp();beep([880,660],0.04,'square');buzz(10);
+  if(!covered())say(S.press+'번 딸깍 → '+S.cols[S.cur].n+(S.cur===S.want?' · 「켜 보기」!':''),S.cur===S.want?'good':'');
+  else say('딸깍! (몇 번 눌렀는지 세어 보세요)','');
+}
+function check(){
+  if(S.lock||S.phase==='over')return;S.lock=true;$('ok').disabled=true;
+  var sh=$('shade');if(sh.className==='on')sh.className='on up';$('lamp').className='glow';
+  var need=(S.want-S.start+S.cols.length)%S.cols.length;
+  if(S.cur===S.want){S.done++;save.total++;if(S.done>save.best)save.best=S.done;store();
+    beep([523,659,784,1047]);buzz([30,30,30]);flash();fx('딱 맞았어요!',$('lampbox'));
+    say(S.cols[S.want].n+' 딱! 손님 만족 👍'+(S.done===2?' 이제 전등갓이 덮여요':(S.done===8?' 이제 순서표가 가려져요':'')),'good');
+    setTimeout(next,1300);}
+  else{S.life--;beep([200,150],0.12,'sawtooth');buzz(200);
+    var diff=(S.want-S.cur+S.cols.length)%S.cols.length;
+    say(S.cols[S.cur].n+'이 나왔어요. '+diff+'번 더 눌렀어야 해요','warn');hud();
+    if(S.life<=0){setTimeout(end,900);return;}setTimeout(next,1600);}
+}
+function next(){newCustomer();S.start=S.cur;}
+function end(){S.phase='over';store();var gap=save.best-S.done;
+  $('oScore').textContent='손님 '+S.done+'명 맞춤';
+  $('oNear').textContent=gap>0?'최고 기록까지 '+gap+'명 남았어요':'최고 기록!';
+  $('oTip').textContent='💡 '+TIPS[ri(0,TIPS.length-1)];$('over').style.display='flex';beep([220,180,150],0.14);}
+function start(){S={done:0,life:3,phase:'play'};$('over').style.display='none';next();}
+$('sw').addEventListener('click',click);
+$('ok').addEventListener('click',check);
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={state:function(){return S;},save:function(){return save;},start:start,need:function(){return (S.want-S.cur+S.cols.length)%S.cols.length;}};
+start();
+})();
+</script>
+</body>
+</html>
