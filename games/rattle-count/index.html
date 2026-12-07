@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>몇 개가 덜그럭?: 상자 흔들어 찾기 퍼즐 v0.1</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#12171c;color:#fff;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overscroll-behavior:none}
+#app{max-width:430px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding:6px 10px 8px;user-select:none}
+.top{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.top .sp{flex:1}.top span{white-space:nowrap}#hearts{font-size:18px}
+#mute{width:56px;height:56px;border-radius:14px;border:2px solid #3c4650;background:#1e252c;color:#fff;font-size:24px}
+.rule{margin:2px 0 4px;font-size:20px;font-weight:800;color:#ffd84a;text-align:center;line-height:1.25}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#grid{display:grid;gap:3px;touch-action:manipulation}
+.t{border:0;border-radius:8px;padding:0;font-weight:900;background:#5b6b7a;color:#fff;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
+.t{background:#a9825a;color:#111}.t.o{background:#f1e2c4;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.t.z{background:#39424b;color:#9aa3ab;box-shadow:none}.t.g{background:#3fa35a;color:#fff;box-shadow:none}.t.shk{animation:sh .35s}
+.t.f{background:#ffd84a}
+.t.x{background:#ff5a45;box-shadow:none;animation:sh .3s}
+.t.pop{animation:pp .25s}
+.t small{display:block;font-size:14px;font-weight:800;margin-top:2px}
+@keyframes pp{from{transform:scale(.6)}}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.msg{min-height:56px;text-align:center;font-size:20px;font-weight:800;margin-top:4px;line-height:1.3;flex:none;display:flex;align-items:center;justify-content:center}
+.msg.warn{color:#ff9a8a}.msg.good{color:#7bff9a}
+#modes{display:flex;gap:8px;flex:none}
+#modes button{flex:1;height:64px;border-radius:16px;border:3px solid #3c4650;background:#1e252c;color:#a8b0b8;font-size:22px;font-weight:900}
+#modes button.on{border-color:#ffd84a;background:#ffd84a;color:#111}
+.rec{text-align:center;font-size:17px;color:#a8b0b8;flex:none;margin-top:4px}
+.fx{position:fixed;left:0;top:0;pointer-events:none;font-size:30px;font-weight:900;transition:transform .9s ease-out,opacity .9s;z-index:9;white-space:nowrap;color:#7bff9a;text-shadow:0 2px 4px #000}
+#flash{position:fixed;inset:0;background:#7bff9a;opacity:0;pointer-events:none;z-index:8}
+#over{position:fixed;inset:0;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center;z-index:20}
+#over .bx{width:min(400px,92vw);background:#1e252c;border:3px solid #ffd84a;border-radius:20px;padding:16px;text-align:center}
+#over h2{margin:0 0 6px;font-size:27px}
+#over .big{font-size:24px;font-weight:800;margin:6px 0}
+#over .near{font-size:20px;color:#ffd84a;margin:6px 0}
+#over .tip{font-size:19px;line-height:1.45;background:#14181c;border-radius:12px;padding:10px;margin:10px 0;text-align:left}
+#again{width:100%;height:64px;border-radius:16px;border:0;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="멀티탭 상자를 흔들면 그 상자와 위·아래·양옆의 덜그럭 수가 숫자로 나오는 추리 퍼즐. 흔들기를 아껴 덜그럭 상자를 다 빼내면 통과."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/rattle-count/"><meta property="og:title" content="몇 개가 덜그럭?: 상자 흔들어 찾기 퍼즐"><meta property="og:description" content="멀티탭 상자를 흔들면 그 상자와 위·아래·양옆의 덜그럭 수가 숫자로 나오는 추리 퍼즐. 흔들기를 아껴 덜그럭 상자를 다 빼내면 통과."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="몇 개가 덜그럭?: 상자 흔들어 찾기 퍼즐",D="멀티탭 상자를 흔들면 그 상자와 위·아래·양옆의 덜그럭 수가 숫자로 나오는 추리 퍼즐. 흔들기를 아껴 덜그럭 상자를 다 빼내면 통과.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/rattle-count/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div class="top"><span id="stage">1판</span><span id="left"></span><span class="sp"></span><span id="hearts"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div class="rule">숫자 = 그 상자와 위·아래·양옆의 덜그럭 수</div>
+  <div id="wrap"><div id="grid"></div></div>
+  <div class="msg" id="msg"></div>
+  <div id="modes"><button id="mOpen" class="on">🫨 흔들기</button><button id="mFlag">📦 빼내기</button></div>
+  <div class="rec" id="rec"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><div class="bx">
+  <h2>하트를 다 썼어요</h2>
+  <div class="big" id="oScore"></div>
+  <div class="near" id="oNear"></div>
+  <div class="tip" id="oTip"></div>
+  <button id="again">한 번 더</button>
+</div></div>
+<script>
+(function(){
+'use strict';
+var KEY='rattle-count.save.v1',W=4,H=4;
+var save={best:0,total:0};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){save.best=o.best|0;save.total=o.total|0;}}}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var muted=false,ac=null;
+function beep(fs,d,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  fs.forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*(d||0.08);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.18);});}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function fx(txt,el,col){var r=el.getBoundingClientRect(),d=document.createElement('div');d.className='fx';d.textContent=txt;if(col)d.style.color=col;
+  var x=Math.max(8,Math.min(window.innerWidth-150,r.left+r.width/2-50));d.style.transform='translate('+x+'px,'+(r.top-6)+'px)';document.body.appendChild(d);
+  requestAnimationFrame(function(){d.style.transform='translate('+x+'px,'+(r.top-64)+'px)';d.style.opacity='0';});setTimeout(function(){d.remove();},950);}
+function flash(){var f=$('flash');f.style.transition='none';f.style.opacity='.35';requestAnimationFrame(function(){f.style.transition='opacity .4s';f.style.opacity='0';});}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+var TIPS=[
+ '흔들어서 덜그럭 소리가 나면 안에서 뭔가 헐거워졌다는 신호일 수 있어요. 다만 소리만으로 고장이라고 단정할 수는 없습니다.',
+ '그래서 덜그럭 멀티탭은 바로 버리기 전에 살펴봅니다. 플러그가 헐거워 쉽게 빠지는지, 꽂아 두면 따뜻해지는지요.',
+ '변색·그을린 자국·타는 냄새가 있으면 쓰지 말고 새것으로 바꾸세요. 멀티탭은 직접 뜯어서 고치지 않는 게 안전합니다.',
+ '멀티탭 구멍 안 금속판이 플러그 핀을 꽉 물어야 해요. 물림이 약해지면 접촉이 불안해져 열이 날 수 있습니다.'
+];
+// 판 설정: 칸 크기 · 덜그럭 수 · 흔들 수 있는 횟수
+function cfg(st){if(st<=1)return {w:4,h:4,bad:3,sh:9};if(st===2)return {w:4,h:4,bad:4,sh:9};if(st===3)return {w:5,h:5,bad:5,sh:14};return {w:5,h:5,bad:Math.min(9,st+2),sh:14};}
+function nb(i){var x=i%W,y=(i-x)/W,o=[i];[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var nx=x+d[0],ny=y+d[1];if(nx>=0&&ny>=0&&nx<W&&ny<H)o.push(ny*W+nx);});return o;}
+var S={};
+function badLeft(){return S.c.filter(function(c){return c.m&&!c.g;}).length;}
+function newStage(){var k=cfg(S.stage);W=k.w;H=k.h;S.c=[];for(var i=0;i<W*H;i++)S.c.push({m:false,o:false,g:false,z:false,n:0});
+  var pool=S.c.map(function(c,i){return i;});for(var b=0;b<k.bad;b++){var j=ri(0,pool.length-1);S.c[pool[j]].m=true;pool.splice(j,1);}
+  S.c.forEach(function(c,i){c.n=nb(i).filter(function(q){return S.c[q].m;}).length;});
+  S.sh=k.sh;S.bad=k.bad;S.lock=false;setMode('open');draw();
+  say(S.stage===1?'상자를 눌러 흔들어 보세요. 덜그럭 '+k.bad+'개가 숨어 있어요':S.stage+'판! 덜그럭 '+k.bad+'개 · 흔들기 '+k.sh+'번','');}
+function say(t,c){var m=$('msg');m.innerHTML='<span>'+t+'</span>';m.className='msg'+(c?' '+c:'');}
+function setMode(m){S.mode=m;$('mOpen').className=m==='open'?'on':'';$('mFlag').className=m==='flag'?'on':'';$('mOpen').textContent='🫨 흔들기 '+(S.sh||0)+'번';}
+function draw(){
+  $('stage').textContent=S.stage+'판';$('hearts').textContent='❤️'.repeat(S.life)+'🖤'.repeat(3-S.life);
+  $('left').textContent='남은 덜그럭 '+badLeft();$('mOpen').textContent='🫨 흔들기 '+S.sh+'번';
+  $('rec').textContent='최고 '+save.best+'판 · 지금까지 찾은 덜그럭 '+save.total+'개';
+  var wr=$('wrap'),sz=Math.floor(Math.min((wr.clientWidth-3*(W-1))/W,(wr.clientHeight-3*(H-1))/H));if(sz<30)sz=30;if(sz>84)sz=84;
+  var gr=$('grid');gr.style.gridTemplateColumns='repeat('+W+','+sz+'px)';gr.style.gridAutoRows=sz+'px';gr.innerHTML='';
+  S.c.forEach(function(c,i){var t=document.createElement('button');t.style.fontSize=Math.floor(sz*0.42)+'px';
+    var cl='t';if(c.g){cl+=' g';t.innerHTML='🔌<small>덜그럭</small>';}else if(c.z){cl+=' z';t.innerHTML=(c.o?c.n:'')+'<small>멀쩡</small>';}else if(c.o){cl+=' o';t.innerHTML=c.n+'<small>📦</small>';}else t.textContent='📦';
+    t.className=cl;t.setAttribute('data-i',i);gr.appendChild(t);});
+}
+function cellEl(i){return $('grid').querySelector('[data-i="'+i+'"]');}
+function tap(i){
+  if(S.lock||S.phase==='over')return;var c=S.c[i];if(c.g)return;
+  if(S.mode==='open'){
+    if(c.o){say('이미 흔든 상자예요: '+c.n,'');return;}
+    if(S.sh<=0){say('흔들 힘이 다 됐어요. 「빼내기」로 골라 보세요','warn');beep([200]);return;}
+    S.sh--;c.o=true;var cross=nb(i);if(c.n===0)cross.forEach(function(q){S.c[q].z=true;});
+    draw();var el=cellEl(i);el.classList.add('shk');
+    if(c.n){var a=[];for(var k=0;k<c.n;k++)a.push(170+k*25);beep(a,0.13,'square');buzz(a.map(function(){return 30;}));say('덜그럭 × '+c.n+'! 이 상자와 위·아래·양옆에 '+c.n+'개','');}
+    else{beep([523,784]);buzz(15);fx('둘레 멀쩡!',el);say('조용! 이 상자와 위·아래·양옆은 다 멀쩡','good');}
+    if(S.sh<=0){setMode('flag');say((c.n?'덜그럭 × '+c.n+'. ':'')+'흔들 힘이 다 됐어요. 이제 골라서 빼내세요','warn');}
+    return;}
+  if(c.z){say('멀쩡하다고 나온 상자예요','');return;}
+  if(c.m){c.g=true;S.found++;save.total++;store();draw();var e2=cellEl(i),left=badLeft();
+    beep(left?[659,880]:[523,659,784,1047,1319]);buzz(left?25:[40,40,40]);flash();fx('찾았다!',e2);
+    if(!left){clear();return;}say('덜그럭! 살펴볼 통으로. 남은 덜그럭 '+left+'개','good');}
+  else{c.z=true;S.life--;draw();cellEl(i).classList.add('shk');beep([170,130],0.14,'sawtooth');buzz(120);
+    if(S.life<=0){end();return;}say('아깝다, 멀쩡한 상자였어요. 남은 하트 '+S.life,'warn');}
+}
+function clear(){S.lock=true;S.done++;if(S.done>save.best)save.best=S.done;store();
+  say(S.stage+'판 통과! 흔들기 '+S.sh+'번 남기고 다 찾았어요','good');fx('통과!',$('grid'));
+  var bonus=S.done%2===0&&S.life<3;if(bonus)S.life++;
+  setTimeout(function(){S.stage++;newStage();if(bonus)say(S.stage+'판! 하트 하나 받았어요 ❤️','good');},1500);}
+function end(){S.phase='over';var gap=save.best-S.done,left=badLeft();store();
+  $('oScore').textContent=S.done+'판 통과 · '+S.stage+'판 덜그럭 '+S.bad+'개 중 '+(S.bad-left)+'개 찾음';
+  $('oNear').textContent=left+'개만 더 찾으면 통과였어요'+(gap>0?' · 최고 기록까지 '+gap+'판':' · 최고 기록!');
+  $('oTip').textContent='💡 '+TIPS[ri(0,TIPS.length-1)];setTimeout(function(){$('over').style.display='flex';},500);beep([220,180,150],0.14);}
+function start(){S={stage:1,done:0,life:3,found:0,phase:'play'};$('over').style.display='none';newStage();}
+$('grid').addEventListener('click',function(ev){var t=ev.target.closest('.t');if(!t)return;tap(+t.getAttribute('data-i'));});
+$('mOpen').addEventListener('click',function(){setMode('open');say('상자를 눌러 흔들어 보세요','');});
+$('mFlag').addEventListener('click',function(){setMode('flag');say('덜그럭이라고 생각되는 상자를 눌러 빼내세요','');});
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.addEventListener('resize',function(){if(S.c)draw();});
+window.__game={state:function(){return S;},save:function(){return save;},start:start,nb:nb,cfg:cfg,badLeft:badLeft};
+start();
+})();
+</script>
+</body>
+</html>
