@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10202e">
+<title>챙겼나?: 내 준비물 체크표 v0.1</title>
+<style>
+:root{--bg:#10202e;--card:#1b3245;--line:#2f5470;--ink:#f4f8fb;--dim:#b9cad8;--ok:#3ddc84;--key:#ffd23f;--warn:#ff8a65}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:20px;line-height:1.45}
+body{min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 14px max(96px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding-left:56px;min-height:48px}
+h1{font-size:24px;margin:0;line-height:1.2}
+#mute{position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;z-index:5}
+.note{background:#0b1823;border-left:5px solid var(--key);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:19px}
+.note b{color:var(--key)}
+textarea{width:100%;min-height:220px;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0b1823;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#7f97ab}
+.btn{display:block;width:100%;min-height:60px;margin:10px 0;border:0;border-radius:14px;font-size:22px;font-weight:700;background:var(--key);color:#1a1a1a}
+.btn.sub{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;font-size:20px}
+.hide{display:none!important}
+#bar{position:sticky;top:0;background:var(--bg);padding:6px 0 8px;z-index:3}
+#prog{font-size:22px;font-weight:700}
+#track{height:14px;background:#0b1823;border-radius:7px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+#fill{height:100%;width:0;background:var(--ok);transition:width .25s}
+ul{list-style:none;margin:8px 0;padding:0}
+li{display:flex;align-items:center;gap:14px;min-height:64px;margin:8px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer;user-select:none;transition:transform .12s,background .2s}
+li .box{flex:0 0 40px;height:40px;border-radius:10px;border:3px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#10202e}
+li.on{background:#173d2b;border-color:var(--ok)}
+li.on .box{background:var(--ok);border-color:var(--ok)}
+li.on .t{color:var(--dim);text-decoration:line-through}
+li.pop{transform:scale(1.04)}
+.t{flex:1;word-break:keep-all;overflow-wrap:anywhere}
+#done{text-align:center;font-size:26px;font-weight:800;color:var(--ok);margin:14px 0}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--key);pointer-events:none;z-index:9;animation:fly .6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+</style>
+<meta name="description" content="시험 안내에 나온 준비물 목록을 붙여 넣으면 줄마다 체크 칸이 생기고 폰에 남는 한 장 도구. 목록에 없는 물건은 시험장에 묻기, 공식 목록이 기준."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/prep-check/"><meta property="og:title" content="챙겼나?: 내 준비물 체크표"><meta property="og:description" content="시험 안내에 나온 준비물 목록을 붙여 넣으면 줄마다 체크 칸이 생기고 폰에 남는 한 장 도구. 목록에 없는 물건은 시험장에 묻기, 공식 목록이 기준."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;right:8px;top:max(8px,env(safe-area-inset-top));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="챙겼나?: 내 준비물 체크표",D="시험 안내에 나온 준비물 목록을 붙여 넣으면 줄마다 체크 칸이 생기고 폰에 남는 한 장 도구. 목록에 없는 물건은 시험장에 묻기, 공식 목록이 기준.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/prep-check/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<button id="mute" aria-label="소리 켜기/끄기">🔊</button>
+<header><h1>✅ 챙겼나?<br><small style="font-size:17px;font-weight:500;color:var(--dim)">내 준비물 체크표</small></h1></header>
+
+<section id="input">
+  <div class="note">시험 안내(큐넷 등)에 나온 <b>준비물 목록을 그대로 복사해서</b> 아래에 붙여 넣으세요. 한 줄이 체크 한 칸이 됩니다.</div>
+  <textarea id="src" placeholder="여기에 붙여 넣기&#10;(한 줄에 하나씩)"></textarea>
+  <button class="btn" id="make">체크표 만들기</button>
+</section>
+
+<section id="list" class="hide">
+  <div id="bar"><div id="prog">0 / 0 챙김</div><div id="track"><div id="fill"></div></div></div>
+  <ul id="items"></ul>
+  <div id="done" class="hide">🎉 다 챙겼어요!</div>
+  <button class="btn sub" id="clear">체크만 모두 지우기</button>
+  <button class="btn sub" id="edit">목록 다시 붙여 넣기</button>
+</section>
+
+<div class="note">목록에 없는 물건은 <b>시험장에 물어보세요.</b></div>
+<div class="note">참고용이에요. <b>공식 목록이 기준입니다.</b></div>
+
+<script>
+(()=>{
+const KEY='prep-check.save.v1';
+let st={items:[],muted:false};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.items))st=Object.assign(st,v);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+
+let ac=null;
+function beep(f,d,type){if(st.muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function sparks(x,y,n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';const a=Math.random()*Math.PI*2,r=30+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),700);}}
+
+// 붙여 넣은 글을 줄 단위로 나눈다. 앞의 번호·글머리표만 떼고 내용은 그대로 둔다.
+function parse(txt){return txt.split(/\r?\n/).map(l=>l.replace(/^\s*(?:[-*•·○●▪■□☐✓✔]+|\d{1,3}[.)]|[①-⑳])\s*/,'').trim()).filter(l=>l.length>0).slice(0,200);}
+
+function render(){
+  const has=st.items.length>0;
+  $('input').classList.toggle('hide',has);$('list').classList.toggle('hide',!has);
+  $('mute').textContent=st.muted?'🔇':'🔊';
+  if(!has)return;
+  const ul=$('items');ul.innerHTML='';
+  st.items.forEach((it,i)=>{const li=document.createElement('li');li.className=it.on?'on':'';li.dataset.i=i;
+    const b=document.createElement('span');b.className='box';b.textContent=it.on?'✓':'';
+    const t=document.createElement('span');t.className='t';t.textContent=it.t;
+    li.append(b,t);ul.appendChild(li);});
+  prog();
+}
+function prog(){const n=st.items.filter(x=>x.on).length,m=st.items.length;
+  $('prog').textContent=n+' / '+m+' 챙김'+(m&&n<m?' · '+(m-n)+'개 남음':'');
+  $('fill').style.width=(m?n/m*100:0)+'%';$('done').classList.toggle('hide',!(m&&n===m));}
+
+$('items').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const it=st.items[+li.dataset.i];it.on=!it.on;save();
+  li.className=it.on?'on pop':'';li.firstChild.textContent=it.on?'✓':'';setTimeout(()=>li.classList.remove('pop'),130);
+  if(it.on){beep(880,.12);buzz(15);const r=li.getBoundingClientRect();sparks(r.left+32,r.top+r.height/2,8);}else beep(330,.08,'triangle');
+  const all=st.items.every(x=>x.on);prog();
+  if(it.on&&all){setTimeout(()=>{beep(660,.12);setTimeout(()=>beep(990,.25),120);},120);sparks(innerWidth/2,innerHeight/2,24);}
+});
+$('make').onclick=()=>{const L=parse($('src').value);if(!L.length){$('src').focus();beep(220,.12,'square');return;}
+  st.items=L.map(t=>({t,on:false}));save();render();beep(660,.15);scrollTo(0,0);};
+$('clear').onclick=()=>{st.items.forEach(x=>x.on=false);save();render();beep(440,.1);};
+$('edit').onclick=()=>{$('src').value=st.items.map(x=>x.t).join('\n');st.items=[];save();render();};
+$('mute').onclick=()=>{st.muted=!st.muted;save();render();if(!st.muted)beep(660,.08);};
+
+window.__game={state:()=>JSON.parse(JSON.stringify(st)),parse};
+render();
+})();
+</script>
+</body>
+</html>
