@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>해가 남으면?: 태양광 전기 길 고르기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0e1a2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 8px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#1d2f4a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#sub{font-size:15px;color:#b9c7dc;text-align:center;margin-bottom:4px}
+#card{background:#fff;color:#111;border-radius:14px;padding:8px;text-align:center;font-size:23px;font-weight:800;line-height:1.3}
+#scene{flex:1;min-height:0;display:flex;align-items:stretch;gap:0;margin:6px 0}
+.box{flex:1;background:#17283f;border:2px solid #3b5578;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.box .ic{font-size:36px;line-height:1.1}
+.box b{font-size:17px}
+.box .v{font-size:15px;line-height:1.35;margin-top:2px;text-align:center;color:#e8eef8}
+.dots{letter-spacing:1px;font-size:15px}
+.arr{width:34px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#ffd84a}
+.arr.q{color:#ff8a8a}
+.arr.go{animation:go .5s ease-in-out infinite alternate}
+@keyframes go{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+#msg{min-height:54px;font-size:20px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.25}
+#msg.ok{color:#7dff9b}#msg.no{color:#ffb0a0}
+#btns{display:flex;flex-direction:column;gap:7px}
+#btns button{height:60px;border:0;border-radius:14px;font-size:21px;font-weight:800;color:#111}
+#b0{background:#ffd84a}#b1{background:#8fd0ff}#b2{background:#e3e3e3}
+#btns button:disabled{opacity:.45}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(5,10,20,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#17283f;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="지붕 태양광이 만드는 전기와 집에서 쓰는 전기를 견줘 바깥 전선의 전기가 나가는지·들어오는지·안 흐르는지 고르는 카드 게임. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/solar-flow/"><meta property="og:title" content="해가 남으면?: 태양광 전기 길 고르기"><meta property="og:description" content="지붕 태양광이 만드는 전기와 집에서 쓰는 전기를 견줘 바깥 전선의 전기가 나가는지·들어오는지·안 흐르는지 고르는 카드 게임. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="해가 남으면?: 태양광 전기 길 고르기",D="지붕 태양광이 만드는 전기와 집에서 쓰는 전기를 견줘 바깥 전선의 전기가 나가는지·들어오는지·안 흐르는지 고르는 카드 게임. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/solar-flow/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc">맞힌 카드 0장</span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">바깥 전선의 전기, 어느 쪽으로 흐를까?</div>
+  <div id="sub">최고 0장</div>
+  <div id="card"></div>
+  <div id="scene">
+    <div class="box"><span class="ic">🔆</span><b>태양광</b><div class="v" id="vs"></div></div>
+    <div class="arr" id="a1"></div>
+    <div class="box"><span class="ic">🏠</span><b>집 안</b><div class="v" id="vh"></div></div>
+    <div class="arr q" id="a2">?</div>
+    <div class="box"><span class="ic">🗼</span><b>바깥 전선</b><div class="v">전봇대<br>(전력망)</div></div>
+  </div>
+  <div id="msg">칸 수는 게임 속 눈금이에요</div>
+  <div id="btns">
+    <button id="b0">➡ 남아서 바깥으로 나간다</button>
+    <button id="b1">⬅ 모자라서 바깥에서 들어온다</button>
+    <button id="b2">✋ 딱 맞아서 안 흐른다</button>
+  </div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='solar-flow.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function good(){tone(660,.12);tone(880,.12,.1);tone(1320,.2,.2);if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}}
+function bad(){tone(180,.3,0,'sawtooth');if(navigator.vibrate)try{navigator.vibrate([60,40,60]);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+var SUN=[{t:'🌙 밤',s:0},{t:'🌧️ 비 오는 낮',s:1},{t:'⛅ 흐린 낮',s:2},{t:'🌤️ 구름 조금 낀 낮',s:3},{t:'☀️ 맑은 한낮',s:4}];
+var APP=[{n:'전등',u:1},{n:'TV',u:1},{n:'밥솥',u:2},{n:'세탁기',u:2},{n:'에어컨',u:3}];
+var TIPS=['해가 만든 전기를 집에서 다 못 쓰면, 남는 전기는 바깥 전선으로 나가요. (전력망에 이어진 집 이야기)','해가 없는 밤에는 태양광이 전기를 못 만들어요. 집에서 쓰는 전기는 바깥 전선에서 들어와요.','흐린 날엔 태양광이 만드는 전기가 줄어요. 모자란 만큼은 바깥 전선에서 들어와요.','태양광 판은 직류를 만들고, 인버터가 교류로 바꿔 줘요. 지붕 설비는 직접 만지지 말고 업체에 맡기세요.'];
+var G={n:0,hp:3,card:null,lock:false,over:false,seq:[]};
+function rnd(n){return Math.floor(Math.random()*n);}
+function dots(n,c){var s='';for(var i=0;i<n;i++)s+=c;return s||'없음';}
+function hpT(){var s='';for(var i=0;i<3;i++)s+=i<G.hp?'❤️':'🖤';return s;}
+function make(){
+  var lv=G.n<4?1:(G.n<10?2:3),want=lv===1?rnd(2):rnd(3),c=null;
+  for(var k=0;k<200;k++){
+    var sun=SUN[rnd(SUN.length)],apps=[],label;
+    if(lv===1){if(want===0){sun=SUN[3+rnd(2)];}else{sun=SUN[0];apps=[APP[rnd(APP.length)]];}}
+    else{var pool=APP.slice(),cnt=rnd(lv===2?3:4);for(var i=0;i<cnt;i++)apps.push(pool.splice(rnd(pool.length),1)[0]);}
+    var use=1;apps.forEach(function(a){use+=a.u;});
+    var ans=sun.s>use?0:(sun.s<use?1:2);
+    label=apps.length?'식구들이 집에 있음':'집에 아무도 없음';
+    c={sun:sun,apps:apps,use:use,ans:ans,label:label,lv:lv,id:sun.s+'|'+apps.map(function(a){return a.n;}).sort().join()};
+    if(ans===want&&(!G.card||G.card.id!==c.id))break;
+  }
+  return c;
+}
+function show(){
+  var c=G.card;
+  $('card').textContent=c.sun.t+' · '+c.label;
+  $('vs').innerHTML='만드는 전기<br><span class="dots">'+dots(c.sun.s,'🟡')+'</span>';
+  var h='냉장고 <span class="dots">🔵</span>';
+  c.apps.forEach(function(a){h+='<br>'+a.n+' <span class="dots">'+dots(a.u,'🔵')+'</span>';});
+  if(c.lv<3)h+='<br><b style="font-size:15px;color:#8fd0ff">모두 '+c.use+'칸</b>';
+  $('vh').innerHTML=h;
+  $('a1').textContent='';$('a1').className='arr';
+  $('a2').textContent='?';$('a2').className='arr q';
+  $('hp').textContent=hpT();
+  $('sc').textContent='맞힌 카드 '+G.n+'장';
+  $('sub').textContent='최고 '+save.best+'장 · 지금까지 '+save.total+'장';
+  ['b0','b1','b2'].forEach(function(b){$(b).disabled=false;});
+}
+function next(){G.card=make();G.seq.push(G.card.id);G.lock=false;show();}
+function answer(i){
+  if(G.lock||G.over)return;G.lock=true;
+  var c=G.card,ok=i===c.ans;
+  ['b0','b1','b2'].forEach(function(b){$(b).disabled=true;});
+  if(c.sun.s>0){$('a1').textContent='➡';$('a1').className='arr go';}
+  $('a2').textContent=['➡','⬅','✋'][c.ans];$('a2').className='arr'+(c.ans<2?' go':'');
+  var why=c.ans===0?'해 '+c.sun.s+'칸 > 쓰는 '+c.use+'칸, 남아서 바깥으로!':(c.ans===1?(c.sun.s===0?'해가 없으니 바깥에서 들어와요':'해 '+c.sun.s+'칸 < 쓰는 '+c.use+'칸, 모자라서 들어와요'):'해 '+c.sun.s+'칸 = 쓰는 '+c.use+'칸, 딱 맞아요');
+  var m=$('msg');
+  if(ok){G.n++;save.total++;if(G.n>save.best)save.best=G.n;store();good();flash();m.className='ok';m.textContent='⭕ 맞아요! '+why;$('sc').textContent='맞힌 카드 '+G.n+'장';}
+  else{G.hp--;bad();m.className='no';m.textContent='❌ 아이고! '+why;$('hp').textContent=hpT();}
+  G.timer=setTimeout(function(){m.className='';m.textContent='칸 수는 게임 속 눈금이에요';if(G.hp<=0)end();else next();},ok?1100:2300);
+}
+function end(){
+  G.over=true;store();
+  $('oh').textContent='오늘 일 끝!';
+  $('o1').textContent='맞힌 카드 '+G.n+'장';
+  var d=G.prevBest-G.n;
+  $('o2').textContent=G.n>G.prevBest?'🏆 새 최고 기록! (전 기록 '+G.prevBest+'장)':(d===0?'최고 기록과 똑같아요. 1장만 더!':'최고 기록까지 '+(d+1)+'장만 더 맞히면 돼요');
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.n=0;G.hp=3;G.over=false;G.card=null;G.seq=[];G.prevBest=save.best;$('over').style.display='none';$('msg').className='';$('msg').textContent='칸 수는 게임 속 눈금이에요';next();}
+[0,1,2].forEach(function(i){$('b'+i).addEventListener('click',function(){answer(i);});});
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,answer:answer,start:start};
+start();
+})();
+</script>
+</body>
+</html>
