@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>펑펑 전구!: 같은 색 쏘기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1a1d22;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 8px 8px;gap:4px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30363f;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center}
+#wrap{flex:1;min-height:0;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;background:#232a33}
+#bar{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;min-height:60px}
+#swap{background:#30363f;border:0;color:#fff;font-size:19px;font-weight:800;border-radius:12px;height:58px;padding:0 14px}
+#msg{font-size:19px;text-align:center;flex:1}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,14,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3038;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="천장 배선에 매달린 색 전구에 같은 색 전구를 쏘아 3개 이상 붙이면 터지는 구슬 쏘기 퍼즐. 벽에 튕겨 쏠 수 있고, 헛방 5번마다 천장이 한 줄 내려온다. 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/bulb-shot/"><meta property="og:title" content="펑펑 전구!: 같은 색 쏘기 퍼즐"><meta property="og:description" content="천장 배선에 매달린 색 전구에 같은 색 전구를 쏘아 3개 이상 붙이면 터지는 구슬 쏘기 퍼즐. 벽에 튕겨 쏠 수 있고, 헛방 5번마다 천장이 한 줄 내려온다. 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="펑펑 전구!: 같은 색 쏘기 퍼즐",D="천장 배선에 매달린 색 전구에 같은 색 전구를 쏘아 3개 이상 붙이면 터지는 구슬 쏘기 퍼즐. 벽에 튕겨 쏠 수 있고, 헛방 5번마다 천장이 한 줄 내려온다. 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/bulb-shot/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="sc">점수 0</span><span id="best"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">같은 색 전구 3개 붙이면 펑!</div>
+  <div id="wrap"><canvas id="cv"></canvas></div>
+  <div id="bar"><span id="msg">위를 눌러 겨냥하고 손을 떼면 쏴요</span><button id="swap">🔄 바꾸기</button></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='bulb-shot.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.45;setTimeout(function(){f.style.opacity=0;},90);}
+// 색마다 모양도 달리 — 색을 잘 못 가려도 보이게
+var COL=['#ff4d4d','#2f8cff','#ffd400','#27c05a','#c45cff'],SYM=['▲','●','■','★','◆'];
+var TIPS=['뿌레카(차단기)는 자기가 맡은 전선을 지키는 문지기예요. 문지기 하나에 구역 하나.','차단기 용량을 멋대로 키우면 안 돼요. 전선이 견디는 만큼에 맞춘 것이라 전선이 먼저 타요.','분전반 안쪽은 직접 만지지 마세요. 감전될 수 있어요. 이상하면 쓰지 말고 업체를 부르세요.'];
+var NC=7,MISS=5;
+var cv=$('cv'),cx=cv.getContext('2d'),W,H,R,RH,DPR;
+var G={grid:[],shift:0,cur:0,next:1,score:0,ncol:3,miss:0,shot:null,aim:null,over:false,parts:[],busy:false,start:0,pops:0};
+function rnd(n){return Math.floor(Math.random()*n);}
+function size(){var r=$('wrap').getBoundingClientRect();DPR=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);R=W/(NC*2+1);RH=R*Math.sqrt(3);G.rows=Math.floor((H-R*4.2)/RH);}
+function odd(r){return ((r+G.shift)&1)===1;}
+function pos(r,c){return [R+c*2*R+(odd(r)?R:0),R+r*RH];}
+function cols(r){return odd(r)?NC-1:NC;}
+function get(r,c){return G.grid[r]&&G.grid[r][c];}
+function nbs(r,c){var o=odd(r),d=o?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];return d.map(function(x){return [r+x[0],c+x[1]];}).filter(function(x){return x[0]>=0&&x[1]>=0&&x[1]<cols(x[0]);});}
+function colorsLeft(){var s={};G.grid.forEach(function(row){row&&row.forEach(function(v){if(v!=null)s[v]=1;});});var k=Object.keys(s).map(Number);return k.length?k:[rnd(G.ncol)];}
+function pick(){var k=colorsLeft();return k[rnd(k.length)];}
+function fill(n){G.grid=[];for(var r=0;r<n;r++){G.grid[r]=[];for(var c=0;c<cols(r);c++)G.grid[r][c]=rnd(G.ncol);}}
+function pushRow(){G.shift^=1;var row=[];for(var c=0;c<cols(0);c++)row.push(rnd(G.ncol));G.grid.unshift(row);tone(220,.2,0,'square');}
+function lowest(){for(var r=G.grid.length-1;r>=0;r--)if(G.grid[r]&&G.grid[r].some(function(v){return v!=null;}))return r;return -1;}
+function hud(){$('sc').textContent='점수 '+G.score;$('best').textContent='최고 '+save.best;}
+function newGame(){clearTimeout(G.t);G.shift=0;G.ncol=3;fill(4);G.score=0;G.miss=0;G.shot=null;G.over=false;G.busy=false;G.parts=[];G.prevBest=save.best;G.pops=0;G.cur=pick();G.next=pick();$('over').style.display='none';$('msg').textContent='위를 눌러 겨냥하고 손을 떼면 쏴요';hud();}
+function gun(){return [W/2,H-R*1.6];}
+function aimAt(x,y){var g=gun(),a=Math.atan2(y-g[1],x-g[0]);var lo=-Math.PI+0.18,hi=-0.18;if(a>0)a=x<g[0]?lo:hi;a=Math.max(lo,Math.min(hi,a));return a;}
+function fire(a){if(G.shot||G.over||G.busy)return;var g=gun(),sp=R*0.55;G.shot={x:g[0],y:g[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:G.cur};G.cur=G.next;G.next=pick();tone(520,.08);}
+function step(){
+  var s=G.shot;if(!s)return;
+  for(var k=0;k<4&&G.shot;k++){
+    s.x+=s.vx;s.y+=s.vy;
+    if(s.x<R){s.x=R;s.vx=-s.vx;tone(300,.04);}if(s.x>W-R){s.x=W-R;s.vx=-s.vx;tone(300,.04);}
+    var hit=s.y<=R;
+    if(!hit)for(var r=0;r<G.grid.length&&!hit;r++)for(var c=0;c<cols(r);c++){if(get(r,c)==null)continue;var p=pos(r,c);if((p[0]-s.x)*(p[0]-s.x)+(p[1]-s.y)*(p[1]-s.y)<(R*1.75)*(R*1.75)){hit=true;break;}}
+    if(hit){land(s);G.shot=null;}
+  }
+}
+function land(s){
+  var best=null,bd=1e9;
+  for(var r=0;r<=G.grid.length;r++){for(var c=0;c<cols(r);c++){if(get(r,c)!=null)continue;
+    if(r>0&&!(nbs(r,c).some(function(n){return get(n[0],n[1])!=null;})))continue;
+    var p=pos(r,c),d=(p[0]-s.x)*(p[0]-s.x)+(p[1]-s.y)*(p[1]-s.y);if(d<bd){bd=d;best=[r,c];}}}
+  if(!best)return;var r0=best[0],c0=best[1];if(!G.grid[r0])G.grid[r0]=[];G.grid[r0][c0]=s.c;
+  // 같은 색 덩어리
+  var seen={},grp=[],st=[[r0,c0]];seen[r0+','+c0]=1;
+  while(st.length){var q=st.pop();grp.push(q);nbs(q[0],q[1]).forEach(function(n){var key=n[0]+','+n[1];if(!seen[key]&&get(n[0],n[1])===s.c){seen[key]=1;st.push(n);}});}
+  if(grp.length>=3){
+    grp.forEach(function(q){burst(q,s.c);G.grid[q[0]][q[1]]=null;});
+    // 천장 배선에서 떨어진 전구
+    var con={},st2=[];for(var c=0;c<cols(0);c++)if(get(0,c)!=null){con['0,'+c]=1;st2.push([0,c]);}
+    while(st2.length){var q2=st2.pop();nbs(q2[0],q2[1]).forEach(function(n){var key=n[0]+','+n[1];if(!con[key]&&get(n[0],n[1])!=null){con[key]=1;st2.push(n);}});}
+    var drop=0;for(var r=0;r<G.grid.length;r++)for(c=0;c<cols(r);c++)if(get(r,c)!=null&&!con[r+','+c]){burst([r,c],G.grid[r][c],1);G.grid[r][c]=null;drop++;}
+    var gain=grp.length*10+drop*20;G.score+=gain;save.total+=grp.length+drop;G.pops++;
+    tone(700,.1);tone(950,.12,.08);if(drop){tone(1250,.2,.18);flash();}vib(drop?[30,30,60]:25);
+    $('msg').textContent=drop?'💥 '+grp.length+'개 펑 + '+drop+'개 우수수! +'+gain:'💡 '+grp.length+'개 펑! +'+gain;
+    if(lowest()<0){G.score+=200;G.ncol=Math.min(5,G.ncol+1);fill(4+Math.min(3,G.ncol-3));$('msg').textContent='🎉 판 다 치웠다! +200 · 색이 하나 늘어요';tone(660,.12,.3);tone(880,.12,.42);tone(1320,.3,.54);flash();}
+  }else{
+    G.miss++;tone(260,.08,0,'square');
+    var left=MISS-G.miss;$('msg').textContent=left>0?'헛방 · '+left+'번 더 헛방이면 천장이 한 줄 내려와요':'';
+    if(G.miss>=MISS){G.miss=0;pushRow();$('msg').textContent='⬇️ 천장이 한 줄 내려왔어요';}
+  }
+  if(G.score>save.best){save.best=G.score;}store();hud();
+  if(lowest()>=G.rows){G.busy=true;G.t=setTimeout(end,600);tone(170,.4,0,'sawtooth');vib([80,40,80]);}
+  var k=colorsLeft();if(k.indexOf(G.cur)<0)G.cur=pick();if(k.indexOf(G.next)<0)G.next=pick();
+}
+function burst(q,c,fall){var p=pos(q[0],q[1]);for(var i=0;i<(fall?4:7);i++)G.parts.push({x:p[0],y:p[1],vx:(Math.random()-.5)*6,vy:fall?Math.random()*2:(Math.random()-.8)*6,l:30,c:COL[c]});}
+function bulb(x,y,c,rr){cx.beginPath();cx.arc(x,y,rr,0,7);cx.fillStyle=COL[c];cx.fill();cx.lineWidth=2;cx.strokeStyle='#111';cx.stroke();
+  cx.beginPath();cx.arc(x-rr*.35,y-rr*.35,rr*.25,0,7);cx.fillStyle='rgba(255,255,255,.55)';cx.fill();
+  cx.fillStyle='#111';cx.font='bold '+Math.round(rr*1.05)+'px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(SYM[c],x,y+1);}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle='#4b5563';cx.fillRect(0,0,W,4);
+  var dl=R+G.rows*RH-RH/2;cx.strokeStyle='#ff5a4a';cx.setLineDash([8,6]);cx.lineWidth=2;cx.beginPath();cx.moveTo(0,dl);cx.lineTo(W,dl);cx.stroke();cx.setLineDash([]);
+  for(var r=0;r<G.grid.length;r++)for(var c=0;c<cols(r);c++){var v=get(r,c);if(v==null)continue;var p=pos(r,c);
+    cx.strokeStyle='#59626e';cx.lineWidth=2;if(r===0){cx.beginPath();cx.moveTo(p[0],0);cx.lineTo(p[0],p[1]);cx.stroke();}
+    bulb(p[0],p[1],v,R*.94);}
+  var g=gun();
+  if(G.aim!=null&&!G.shot&&!G.over){var x=g[0],y=g[1],vx=Math.cos(G.aim),vy=Math.sin(G.aim);cx.fillStyle='rgba(255,255,255,.7)';
+    for(var i=0;i<70;i++){x+=vx*R*.5;y+=vy*R*.5;if(x<R){x=R;vx=-vx;}if(x>W-R){x=W-R;vx=-vx;}if(y<R)break;if(i%2)continue;cx.beginPath();cx.arc(x,y,3,0,7);cx.fill();}}
+  bulb(g[0],g[1],G.cur,R*.94);
+  cx.fillStyle='#aab3c0';cx.font='bold 16px system-ui';cx.textAlign='left';cx.fillText('다음',W/2+R*1.8,g[1]-R*.2);bulb(W/2+R*4.4,g[1],G.next,R*.7);
+  if(G.shot)bulb(G.shot.x,G.shot.y,G.shot.c,R*.94);
+  G.parts=G.parts.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l--;cx.globalAlpha=Math.max(0,p.l/30);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,R*.35,0,7);cx.fill();cx.globalAlpha=1;return p.l>0;});
+}
+function loop(){step();draw();requestAnimationFrame(loop);}
+function pt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener('pointerdown',function(e){var p=pt(e);G.aim=aimAt(p[0],p[1]);});
+cv.addEventListener('pointermove',function(e){if(G.aim==null)return;var p=pt(e);G.aim=aimAt(p[0],p[1]);});
+cv.addEventListener('pointerup',function(e){if(G.aim==null)return;var p=pt(e);var a=aimAt(p[0],p[1]);G.aim=null;fire(a);});
+$('swap').addEventListener('click',function(){if(G.shot||G.over)return;var t=G.cur;G.cur=G.next;G.next=t;tone(600,.05);});
+function end(){
+  G.over=true;store();
+  var cleared=save.total;
+  $('oh').textContent='전구가 선을 넘었어요!';
+  $('o1').textContent='점수 '+G.score+' · 펑 '+G.pops+'번';
+  $('o2').textContent=G.score>=G.prevBest&&G.score>0?'🏆 새 최고 기록! (전 기록 '+G.prevBest+')':'최고 기록 '+G.prevBest+'까지 '+(G.prevBest-G.score)+'점 남았어요';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+$('again').addEventListener('click',newGame);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.addEventListener('resize',size);
+window.__game={G:G,save:save,fire:fire,start:newGame,pos:pos,gun:gun,aimAt:aimAt,cols:cols,end:end};
+size();newGame();loop();
+})();
+</script>
+</body>
+</html>
