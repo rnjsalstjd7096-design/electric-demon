@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>어느 갈래?: 분전반 차단기 추리</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1a1d22;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 8px 8px;gap:4px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30363f;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center}
+.cap{font-size:18px;font-weight:800;display:flex;justify-content:space-between;margin:2px}
+.cap small{font-size:15px;color:#aab3c0;font-weight:600}
+#house{flex:1;min-height:0;display:grid;gap:6px;background:#3b4350;border:3px solid #5b626c;border-radius:12px;padding:6px}
+.rm{border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#222;background:#ffe9a0;transition:background .25s;min-height:0}
+.rm .e{font-size:30px;line-height:1.1}
+.rm.off{background:#14171c;color:#8a93a0}
+.rm.off .e{filter:grayscale(1) brightness(.5)}
+.rm.blink{animation:bl .5s 2}
+@keyframes bl{50%{background:#14171c;color:#8a93a0}}
+#panel{display:flex;gap:6px;background:#8d949e;border:3px solid #ffd84a;border-radius:12px;padding:6px}
+.bk{flex:1;min-width:0;background:#e9ecef;border:3px solid transparent;border-radius:10px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#222}
+.bk b{font-size:19px}
+.bk .h{width:24px;height:44px;background:#3a3f47;border-radius:5px;position:relative}
+.bk .h i{position:absolute;left:3px;right:3px;top:3px;height:45%;border-radius:3px;background:#27c05a}
+.bk .tag{font-size:17px;min-height:24px;line-height:24px;color:#555}
+.bk.main{flex:.8;background:#cfd6de}
+.bk.main .tag{font-size:14px}
+.bk.ok{border-color:#19a94c;background:#c9f5d6}
+.bk.bad{animation:sh .3s;border-color:#ff5a4a}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#msg{min-height:58px;font-size:20px;font-weight:700;text-align:center;line-height:1.35;display:flex;align-items:center;justify-content:center}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,14,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3038;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="집 지도에서 꺼진 방을 보고 이름표 없는 분전반에서 그 방을 맡은 갈래 차단기를 찾아 올리는 추리 게임. 틀리면 그 차단기가 맡은 방이 이름표로 붙는다. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/branch-find/"><meta property="og:title" content="어느 갈래?: 분전반 차단기 추리"><meta property="og:description" content="집 지도에서 꺼진 방을 보고 이름표 없는 분전반에서 그 방을 맡은 갈래 차단기를 찾아 올리는 추리 게임. 틀리면 그 차단기가 맡은 방이 이름표로 붙는다. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="어느 갈래?: 분전반 차단기 추리",D="집 지도에서 꺼진 방을 보고 이름표 없는 분전반에서 그 방을 맡은 갈래 차단기를 찾아 올리는 추리 게임. 틀리면 그 차단기가 맡은 방이 이름표로 붙는다. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/branch-find/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">꺼진 방을 맡은 차단기를 찾아 올리기</div>
+  <div class="cap"><span id="hn">🏠 1번째 집</span><small id="best"></small></div>
+  <div id="house"></div>
+  <div class="cap"><span>🔲 분전반 — 이름표가 없어요</span></div>
+  <div id="panel"></div>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='branch-find.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+var ROOMS=[['💡','거실 전등'],['🔌','안방 콘센트'],['🚿','화장실'],['🧺','세탁기'],['🍚','주방'],['🛏️','작은방'],['🧊','냉장고'],['❄️','에어컨']];
+// [갈래 수, 방 수] — 집이 바뀔 때마다 커짐. 한 집에서 3번 내려감
+var HOUSES=[[2,4],[3,5],[3,6],[4,6],[4,8],[5,8]];
+var CARDS=['올렸는데 또 내려가면? 손 떼고 업체에 알리세요.','올리기 전에 그 방 기기를 다 뽑거나 꺼 두세요.','차단기마다 어디 맡는지 이름표를 적어 두면 찾기 쉬워요.'];
+var TIPS=['분전반엔 집 전체를 맡는 메인 뿌레카(차단기)와 방·콘센트별로 나눠 맡는 분기 차단기가 같이 있어요. 메인을 올려도 일부만 안 되면 그 갈래가 내려가 있을 수 있어요.','차단기를 올렸는데 바로 또 떨어지면 여러 번 올리지 마세요. 어딘가 문제가 있다는 신호일 수 있어요. 업체에 알리세요.','차단기 올리기 전에 그 회로 기기를 다 뽑거나 꺼 두세요. 켜진 채로 올리면 다시 떨어질 수 있어요.','분전반 안쪽 쇠붙이는 만지지 말고 손잡이만. 손이나 바닥이 젖었으면 열지 말고 업체에 알리세요.'];
+var G={house:0,round:0,hp:3,map:[],nb:0,known:[],down:-1,lock:false,over:false,fixed:0,tries:0};
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newHouse(){
+  var h=HOUSES[Math.min(G.house,HOUSES.length-1)];G.nb=h[0];
+  G.rooms=shuffle(ROOMS.map(function(r,i){return i;})).slice(0,h[1]);
+  // 방마다 맡는 갈래 — 갈래마다 적어도 방 하나
+  var order=shuffle(G.rooms.map(function(r,i){return i;}));G.map=[];
+  order.forEach(function(ri,k){G.map[ri]=k<G.nb?k:rnd(G.nb);});
+  G.known=[];for(var b=0;b<G.nb;b++)G.known.push(false);
+  G.round=0;G.last=-1;
+  var hs=$('house'),cols=h[1]<=4?2:h[1]<=6?3:4;if(h[1]===8)cols=4;
+  hs.style.gridTemplateColumns='repeat('+cols+',1fr)';hs.innerHTML='';
+  G.rooms.forEach(function(r){var d=document.createElement('div');d.className='rm';d.innerHTML='<span class="e">'+ROOMS[r][0]+'</span><span>'+ROOMS[r][1]+'</span>';hs.appendChild(d);});
+  var p=$('panel');p.innerHTML='<div class="bk main"><b>메인</b><span class="h"><i></i></span><span class="tag">집 전체</span></div>';
+  for(var i=0;i<G.nb;i++){(function(i){var d=document.createElement('div');d.className='bk';d.innerHTML='<b>'+(i+1)+'번</b><span class="h"><i></i></span><span class="tag">?</span>';d.addEventListener('click',function(){tap(i);});p.appendChild(d);})(i);}
+}
+function roomsOf(b){var o=[];G.map.forEach(function(x,i){if(x===b)o.push(i);});return o;}
+function newRound(){
+  var b;do{b=rnd(G.nb);}while(b===G.last&&G.nb>1);G.down=b;G.last=b;G.tries=0;
+  var rs=$('house').children;for(var i=0;i<rs.length;i++)rs[i].classList.toggle('off',G.map[i]===b);
+  var bs=$('panel').children;for(i=1;i<bs.length;i++)bs[i].classList.remove('ok','bad');
+  G.lock=false;hud();$('msg').style.color='#fff';$('msg').textContent='꺼진 방(검은 칸)을 맡은 차단기는 몇 번?';
+}
+function hud(){var s='';for(var i=0;i<3;i++)s+=i<G.hp?'❤️':'🖤';$('hp').textContent=s;
+  $('sc').textContent='올린 수 '+G.fixed;$('hn').textContent='🏠 '+(G.house+1)+'번째 집 · '+(G.round+1)+'/3';
+  $('best').textContent='최고 '+save.best+' · 모두 '+save.total;}
+function learn(b){G.known[b]=true;var tag=$('panel').children[b+1].querySelector('.tag');tag.textContent=roomsOf(b).map(function(ri){return ROOMS[G.rooms[ri]][0];}).join('');}
+function tap(b){
+  if(G.lock||G.over)return;var m=$('msg'),el=$('panel').children[b+1];
+  if(b===G.down){
+    G.lock=true;G.fixed++;save.total++;if(G.fixed>save.best)save.best=G.fixed;store();learn(b);el.classList.add('ok');
+    var rs=$('house').children;for(var i=0;i<rs.length;i++)rs[i].classList.remove('off');
+    tone(660,.1);tone(880,.1,.1);tone(1320,.25,.2);flash();vib([30,30,60]);
+    m.style.color='#7dff9b';m.textContent='💡 딸깍! 불 들어왔어요 · '+CARDS[rnd(CARDS.length)];hud();
+    G.round++;
+    var gen=G.gen;G.timer=setTimeout(function(){if(gen!==G.gen)return;if(G.round>=3){G.house++;if(G.hp<3)G.hp++;newHouse();m.textContent='';}newRound();},1900);
+  }else{
+    G.hp--;tone(170,.3,0,'sawtooth');vib([60,40,60]);learn(b);
+    el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');
+    var rs2=$('house').children;roomsOf(b).forEach(function(ri){rs2[ri].classList.remove('blink');void rs2[ri].offsetWidth;rs2[ri].classList.add('blink');});
+    m.style.color='#ffb0a0';m.textContent='❌ '+(b+1)+'번은 '+roomsOf(b).map(function(ri){return ROOMS[G.rooms[ri]][1];}).join('·')+' 담당이었네요';hud();
+    if(G.hp<=0){G.lock=true;var gen=G.gen;G.timer=setTimeout(function(){if(gen===G.gen&&!G.over)end();},900);}
+  }
+}
+function end(){
+  G.over=true;store();
+  $('panel').children[G.down+1].style.borderColor='#ffd84a';
+  var d=G.prevBest-G.fixed;
+  $('oh').textContent='오늘 일 끝!';
+  $('o1').textContent='정답은 '+(G.down+1)+'번이었어요 · '+(G.house+1)+'번째 집 '+(3-G.round)+'번만 더 하면 다음 집';
+  $('o2').textContent=G.fixed>G.prevBest?'🏆 새 최고 기록 '+G.fixed+'번! (전 기록 '+G.prevBest+'번)':'올린 수 '+G.fixed+' · 최고 기록까지 '+(d+1)+'번만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.gen=(G.gen||0)+1;G.house=0;G.hp=3;G.fixed=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';$('msg').textContent='';newHouse();newRound();}
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,tap:tap,start:start};
+start();
+})();
+</script>
+</body>
+</html>
