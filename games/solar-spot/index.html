@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>틀린 화살표!: 태양광 집 찾기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0e1a2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 8px 8px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#1d2f4a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+.cap{font-size:16px;font-weight:600;margin:2px 2px 4px;text-align:center;color:#b9c7dc}
+.panel{flex:1;min-height:0;display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.c{background:#f3f6fa;color:#111;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:0;border:4px solid transparent;font-size:17px;font-weight:700;line-height:1.25;padding:2px}
+.c .w{font-size:20px;font-weight:800}
+.c .d{font-size:16px;letter-spacing:0}
+.c .d b{font-size:16px}
+.c .s{margin-top:3px;background:#16233a;color:#ffd84a;border-radius:9px;padding:3px 6px;font-size:17px;font-weight:900;white-space:nowrap}
+.c.found{border-color:#19a94c;background:#c9f5d6}
+.c.found .s{background:#0b7a33;color:#fff}
+.c.found::after{content:'✔';position:absolute;right:4px;top:-2px;color:#0b7a33;font-size:22px;font-weight:900}
+.c.bad{animation:sh .3s;border-color:#ff5a4a}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#msg{height:36px;font-size:20px;font-weight:700;text-align:center;line-height:36px;white-space:nowrap}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(5,10,20,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#17283f;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="태양광 집 여러 채 가운데 바깥 전선 화살표(나감·들어옴)가 틀리게 붙은 집을 모두 찾아 누르는 게임. 하트 3개, 시간 제한 없음, 판마다 집이 늘어난다."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/solar-spot/"><meta property="og:title" content="틀린 화살표!: 태양광 집 찾기 퍼즐"><meta property="og:description" content="태양광 집 여러 채 가운데 바깥 전선 화살표(나감·들어옴)가 틀리게 붙은 집을 모두 찾아 누르는 게임. 하트 3개, 시간 제한 없음, 판마다 집이 늘어난다."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="틀린 화살표!: 태양광 집 찾기 퍼즐",D="태양광 집 여러 채 가운데 바깥 전선 화살표(나감·들어옴)가 틀리게 붙은 집을 모두 찾아 누르는 게임. 하트 3개, 시간 제한 없음, 판마다 집이 늘어난다.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/solar-spot/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">화살표가 틀린 집을 모두 찾기</div>
+  <div class="cap">해가 더 많으면 나감 · 쓰는 게 더 많으면 들어옴<br><span id="best"></span></div>
+  <div class="panel" id="pb"></div>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='solar-spot.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+var SUN=[{t:'🌙 밤',s:0},{t:'🌧️ 비 오는 낮',s:1},{t:'⛅ 흐린 낮',s:2},{t:'🌤️ 구름 조금',s:3},{t:'☀️ 맑은 한낮',s:4}];
+var SIGN=['➡ 바깥으로 나감','⬅ 바깥에서 들어옴','✋ 안 흐름'];
+var STG=[[4,1],[4,2],[6,2],[6,3],[8,3]];
+var TIPS=['해가 만든 전기를 집에서 다 못 쓰면, 남는 전기는 바깥 전선으로 나가요. (전력망에 이어진 집 이야기)','해가 없는 밤에는 태양광이 전기를 못 만들어요. 집에서 쓰는 전기는 바깥 전선에서 들어와요.','흐린 날엔 태양광이 만드는 전기가 줄어요. 모자란 만큼은 바깥 전선에서 들어와요.'];
+var G={stage:0,hp:3,b:[],diff:[],found:[],lock:false,over:false,cleared:0};
+function rnd(n){return Math.floor(Math.random()*n);}
+function rep(n,c){var s='';for(var i=0;i<n;i++)s+=c;return s;}
+function cellHTML(c,fix){return '<span class="w">'+SUN[c.w].t+'</span><span class="d">해 '+(c.s?rep(c.s,'🟡'):'<b>없음</b>')+'</span><span class="d">쓰는 '+rep(c.use,'🔵')+'</span><span class="s">'+SIGN[fix?c.ans:c.show]+'</span>';}
+function build(){
+  var s=STG[Math.min(G.stage,STG.length-1)],n=s[0],nd=s[1],hard=G.stage>=2;
+  G.b=[];G.diff=[];G.found=[];
+  for(var i=0;i<n;i++){var w,use,ans;do{w=rnd(SUN.length);use=1+rnd(hard?5:3);ans=SUN[w].s>use?0:(SUN[w].s<use?1:2);}while(ans===2&&(!hard||Math.random()<.6)||(!hard&&Math.abs(SUN[w].s-use)<2));
+    G.b.push({w:w,s:SUN[w].s,use:use,ans:ans,show:ans});}
+  while(G.diff.length<nd){var k=rnd(n);if(G.diff.indexOf(k)<0)G.diff.push(k);}
+  G.diff.forEach(function(k){var b=G.b[k];b.show=b.ans===2?rnd(2):(hard&&Math.random()<.25?2:1-b.ans);});
+  var p=$('pb');p.style.gridTemplateRows='repeat('+(n/2)+',1fr)';p.innerHTML='';
+  G.b.forEach(function(c,i){var d=document.createElement('div');d.className='c';d.innerHTML=cellHTML(c);d.addEventListener('click',function(){tap(i);});p.appendChild(d);});
+  G.lock=false;hud();$('msg').style.color='#fff';$('msg').textContent='칸 수는 게임 속 눈금이에요';
+}
+function hud(){var s='';for(var i=0;i<3;i++)s+=i<G.hp?'❤️':'🖤';$('hp').textContent=s;
+  $('sc').textContent=(G.stage+1)+'판 · 틀린 집 '+(G.diff.length-G.found.length);
+  $('best').textContent='최고 '+save.best+'판 · 바로잡은 집 '+save.total;}
+function cells(i){return [$('pb').children[i]];}
+function tap(i){
+  if(G.lock||G.over||G.found.indexOf(i)>=0)return;
+  var m=$('msg');
+  if(G.diff.indexOf(i)>=0){
+    G.found.push(i);save.total++;cells(i).forEach(function(c){c.innerHTML=cellHTML(G.b[i],true);c.classList.add('found');});
+    tone(700,.1);tone(1050,.18,.09);vib(25);
+    if(G.found.length===G.diff.length){G.lock=true;G.cleared++;if(G.cleared>save.best)save.best=G.cleared;store();
+      tone(660,.12,.25);tone(880,.12,.37);tone(1100,.12,.49);tone(1320,.3,.61);flash();vib([40,40,80]);
+      if(G.hp<3)G.hp++;m.style.color='#7dff9b';m.textContent='🎉 '+(G.stage+1)+'판 통과! 다 찾았어요';hud();
+      G.timer=setTimeout(function(){G.stage++;build();},1400);}
+    else{store();m.style.color='#7dff9b';m.textContent='⭕ 찾았다! 바로잡음 · 남은 집 '+(G.diff.length-G.found.length);hud();}
+  }else{
+    G.hp--;tone(170,.3,0,'sawtooth');vib([60,40,60]);
+    cells(i).forEach(function(c){c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');});
+    m.style.color='#ffb0a0';m.textContent='❌ 그 집 화살표는 맞아요';hud();
+    if(G.hp<=0){G.lock=true;G.timer=setTimeout(end,700);}
+  }
+}
+function end(){
+  G.over=true;store();
+  G.diff.forEach(function(k){if(G.found.indexOf(k)<0)cells(k).forEach(function(c){c.style.borderColor='#ffd84a';});});
+  var left=G.diff.length-G.found.length,d=G.prevBest-G.cleared;
+  $('oh').textContent='오늘 일 끝!';
+  $('o1').textContent='틀린 집 '+left+'곳만 더 찾으면 통과였어요';
+  $('o2').textContent=G.cleared>G.prevBest?'🏆 새 최고 기록 '+G.cleared+'판! (전 기록 '+G.prevBest+'판)':'통과 '+G.cleared+'판 · 최고 기록까지 '+(d+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.stage=0;G.hp=3;G.cleared=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';build();}
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,tap:tap,start:start};
+start();
+})();
+</script>
+</body>
+</html>
