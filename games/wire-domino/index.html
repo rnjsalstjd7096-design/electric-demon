@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>색 맞춰 이어!: 전선 색 도미노</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1f2a22;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#33413a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#b5c4ba;text-align:center}
+#opp{font-size:19px;font-weight:700;text-align:center;margin:4px 0;color:#dfe8e2}
+#ends{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+.end{flex:1;background:#2d3a32;border-radius:12px;padding:6px;text-align:center;font-size:17px;font-weight:800}
+.end b{display:block;height:40px;border-radius:8px;margin-top:4px;border:3px solid #fff;font-size:18px;line-height:34px}
+#chain{flex:1;min-height:0;overflow:hidden;background:#2a3830;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}
+.t{display:flex;border:2px solid #fff;border-radius:7px;overflow:hidden}
+.t span{display:flex;align-items:center;justify-content:center;font-weight:900}
+#chain .t span{width:34px;height:36px;font-size:14px}
+#chain .t.new{box-shadow:0 0 0 3px #ffd84a}
+#hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:68px;margin-top:6px}
+#hand .t{border-width:3px;border-radius:10px}
+#hand .t span{width:44px;height:60px;font-size:17px}
+#hand .t.fit{box-shadow:0 0 0 4px #ffd84a}
+#hand .t.bad{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#draw{margin-top:8px;height:60px;border:0;border-radius:14px;background:#ffd84a;color:#111;font-size:22px;font-weight:900}
+#draw:disabled{background:#3b4a41;color:#8fa096}
+#msg{height:50px;font-size:19px;font-weight:700;text-align:center;line-height:1.3;padding-top:4px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,12,10,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3830;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="전선 색(L1 갈색·L2 검정·L3 회색·N 파랑·PE 초록-노랑) 두 칸짜리 패를 줄 끝 색에 맞춰 이어 놓고, 옆 반장보다 먼저 다 내는 도미노 게임. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-domino/"><meta property="og:title" content="색 맞춰 이어!: 전선 색 도미노"><meta property="og:description" content="전선 색(L1 갈색·L2 검정·L3 회색·N 파랑·PE 초록-노랑) 두 칸짜리 패를 줄 끝 색에 맞춰 이어 놓고, 옆 반장보다 먼저 다 내는 도미노 게임. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="색 맞춰 이어!: 전선 색 도미노",D="전선 색(L1 갈색·L2 검정·L3 회색·N 파랑·PE 초록-노랑) 두 칸짜리 패를 줄 끝 색에 맞춰 이어 놓고, 옆 반장보다 먼저 다 내는 도미노 게임. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-domino/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">끝 색이 같은 패를 이어 먼저 다 내기</div>
+  <div id="best"></div>
+  <div id="opp"></div>
+  <div id="ends"><div class="end">왼쪽 끝<b id="eL"></b></div><div class="end">오른쪽 끝<b id="eR"></b></div></div>
+  <div id="chain"></div>
+  <div id="hand"></div>
+  <button id="draw">한 장 더 받기</button>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='wire-domino.save.v1',save={best:0,wins:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+// 0 갈색 L1 · 1 검정 L2 · 2 회색 L3 · 3 파랑 N · 4 초록-노랑 PE (KEC 121.2)
+var C=[{n:'L1',bg:'#8b5a2b',fg:'#fff'},{n:'L2',bg:'#111',fg:'#fff'},{n:'L3',bg:'#9aa0a6',fg:'#111'},{n:'N',bg:'#2f7cf6',fg:'#fff'},{n:'PE',bg:'repeating-linear-gradient(135deg,#2bb24c 0 8px,#ffd84a 8px 16px)',fg:'#111'}];
+var TIPS=['전선 색은 정해져 있어요. L1 갈색, L2 검정, L3 회색.','파란 선은 N(중성선), 초록-노랑 줄무늬는 PE(보호도체, 접지선)예요.','색이 헷갈리면 손대지 말고 확인부터. 색만 믿지 말고 검전기로 재 보는 게 현장 습관이에요.'];
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var G={round:0,hp:3,wins:0,me:[],op:[],stock:[],chain:[],L:0,R:0,turn:'me',lock:false,over:false,passes:0,prevBest:0,last:-1};
+function half(c){return '<span style="background:'+C[c].bg+';color:'+C[c].fg+'">'+C[c].n+'</span>';}
+function tileHTML(t){return half(t[0])+half(t[1]);}
+function fits(t){return t[0]===G.L||t[1]===G.L||t[0]===G.R||t[1]===G.R;}
+function deal(){
+  var all=[];for(var i=0;i<5;i++)for(var j=i;j<5;j++)all.push([i,j]);shuffle(all);
+  var nOp=G.round<2?6:5;
+  G.me=all.splice(0,5);G.op=all.splice(0,nOp);var first=all.shift();G.stock=all;
+  G.chain=[first];G.L=first[0];G.R=first[1];G.last=0;G.turn='me';G.passes=0;G.lock=false;
+  render();say('노란 테 패를 누르면 이어 붙어요','#fff');
+}
+function place(t,who){
+  var side;
+  if(t[0]===G.R){G.chain.push([t[0],t[1]]);G.R=t[1];side='R';}
+  else if(t[1]===G.R){G.chain.push([t[1],t[0]]);G.R=t[0];side='R';}
+  else if(t[1]===G.L){G.chain.unshift([t[0],t[1]]);G.L=t[0];side='L';}
+  else {G.chain.unshift([t[1],t[0]]);G.L=t[1];side='L';}
+  G.last=side==='R'?G.chain.length-1:0;G.passes=0;
+}
+function render(){
+  var s='';for(var i=0;i<3;i++)s+=i<G.hp?'❤️':'🖤';$('hp').textContent=s;
+  $('sc').textContent=(G.round+1)+'판째 · 이긴 판 '+G.wins;
+  $('best').textContent='최고 '+save.best+'판 이김 · 모두 이긴 판 '+save.wins;
+  $('opp').textContent='👷 옆 반장 패 '+G.op.length+'장 · 남은 더미 '+G.stock.length+'장';
+  [['eL',G.L],['eR',G.R]].forEach(function(e){var b=$(e[0]);b.style.background=C[e[1]].bg;b.style.color=C[e[1]].fg;b.textContent=C[e[1]].n;});
+  $('chain').innerHTML=G.chain.map(function(t,i){return '<div class="t'+(i===G.last?' new':'')+'">'+tileHTML(t)+'</div>';}).join('');
+  var h=$('hand');h.innerHTML='';var any=false;
+  G.me.forEach(function(t,i){var d=document.createElement('div');var f=fits(t);if(f)any=true;
+    d.className='t'+(f&&G.turn==='me'?' fit':'');d.innerHTML=tileHTML(t);d.addEventListener('click',function(){tap(i);});h.appendChild(d);});
+  var dr=$('draw');dr.disabled=!(G.turn==='me'&&!any&&!G.lock);dr.textContent=G.stock.length?'낼 패가 없으면 한 장 더 받기':'받을 패 없음 — 넘기기';
+}
+function say(t,c){var m=$('msg');m.style.color=c||'#fff';m.textContent=t;}
+function tap(i){
+  if(G.lock||G.over||G.turn!=='me')return;
+  var t=G.me[i];
+  if(!fits(t)){var el=$('hand').children[i];el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');tone(200,.15,0,'square');say('❌ 끝 색과 안 맞아요','#ffb0a0');return;}
+  G.me.splice(i,1);place(t,'me');tone(660,.08);tone(990,.15,.08);vib(20);
+  if(!G.me.length){render();return roundEnd(true);}
+  say('⭕ 딸깍! 이어졌어요','#7dff9b');G.turn='op';G.lock=true;render();G.timer=setTimeout(opTurn,900);
+}
+function drawBtn(){
+  if(G.lock||G.over||G.turn!=='me')return;
+  if(G.stock.length){var t=G.stock.shift();G.me.push(t);tone(400,.08);say(fits(t)?'받은 패가 맞아요! 눌러서 내세요':'안 맞네요. 또 받거나 넘기세요','#fff');render();
+    if(!G.me.some(fits)&&!G.stock.length)say('받을 패가 없어요. 넘기기를 누르세요','#fff');return;}
+  G.passes++;say('넘겼어요','#fff');
+  if(G.passes>=2)return blocked();
+  G.turn='op';G.lock=true;render();G.timer=setTimeout(opTurn,900);
+}
+function opScore(t){ // 둘째 판부터: 낸 뒤 자기 패와 더 많이 이어지는 패를 고름
+  var other=t[0]===G.L||t[0]===G.R?t[1]:t[0],n=0;G.op.forEach(function(o){if(o!==t&&(o[0]===other||o[1]===other))n++;});return n+(t[0]===t[1]?.5:0);}
+function opTurn(){
+  if(G.over)return;
+  var c=G.op.filter(fits);
+  while(!c.length&&G.stock.length){G.op.push(G.stock.shift());c=G.op.filter(fits);}
+  if(!c.length){G.passes++;say('👷 옆 반장: "낼 게 없네, 넘길게"','#ffd84a');if(G.passes>=2){render();return blocked();}}
+  else{var t=c[0];if(G.round>=2){c.sort(function(a,b){return opScore(b)-opScore(a);});t=c[0];}else t=c[rnd(c.length)];
+    G.op.splice(G.op.indexOf(t),1);place(t,'op');tone(300,.1);
+    if(!G.op.length){render();return roundEnd(false);}
+    say('👷 옆 반장이 한 장 냈어요. 내 차례!','#fff');}
+  G.turn='me';G.lock=false;render();
+  if(!G.me.some(fits)&&!G.stock.length&&G.passes>=1){return blocked();}
+}
+function blocked(){var a=G.me.length,b=G.op.length;if(a===b){G.lock=true;say('막혔어요! 남은 패가 같아 비김 — 다시 돌려요','#ffd84a');G.timer=setTimeout(deal,1600);return;}roundEnd(a<b,true);}
+function roundEnd(win,blk){
+  G.lock=true;
+  if(win){G.wins++;save.wins++;if(G.wins>save.best)save.best=G.wins;store();
+    tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);flash();vib([40,40,80]);
+    say('🎉 '+(blk?'막혔지만 패가 적어 ':'먼저 다 내서 ')+'이겼어요!','#7dff9b');render();
+    G.timer=setTimeout(function(){G.round++;deal();},1700);}
+  else{G.hp--;G.lastLeft=G.me.length;tone(170,.35,0,'sawtooth');vib([60,40,60]);
+    say('❌ 옆 반장이 이겼어요 · 내 패 '+G.me.length+'장 남음','#ffb0a0');render();
+    G.timer=setTimeout(function(){if(G.hp<=0)end();else{G.round++;deal();}},1900);}
+}
+function end(){
+  G.over=true;store();var d=G.prevBest-G.wins;
+  $('oh').textContent='오늘 일 끝!';
+  $('o1').textContent='마지막 판은 '+G.lastLeft+'장만 더 냈으면 이겼어요 · 이긴 판 '+G.wins;
+  $('o2').textContent=G.wins>G.prevBest?'🏆 새 최고 기록 '+G.wins+'판! (전 기록 '+G.prevBest+'판)':'최고 기록까지 '+(d+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.round=0;G.hp=3;G.wins=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+$('again').addEventListener('click',start);
+$('draw').addEventListener('click',drawBtn);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,tap:tap,draw:drawBtn,start:start,fits:fits,sig:function(){return [G.me,G.chain];}};
+start();
+})();
+</script>
+</body>
+</html>
