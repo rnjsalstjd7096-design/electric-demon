@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>몇 시에 켜질까?: 타이머 콘센트 판 읽기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1a1d22;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30363f;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#aab3c0;text-align:center}
+#dialWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+svg{width:100%;height:100%;max-height:330px}
+#ev{min-height:30px;font-size:19px;font-weight:800;text-align:center;color:#ff9f6a}
+#q{font-size:22px;font-weight:900;text-align:center;margin:4px 0 8px;line-height:1.3}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#opts button{height:70px;border:0;border-radius:14px;background:#e9ecef;color:#111;font-size:26px;font-weight:900}
+#opts button.ok{background:#27c05a;color:#fff}
+#opts button.no{background:#ff5a4a;color:#fff}
+#msg{height:56px;font-size:19px;font-weight:700;text-align:center;line-height:1.35;padding-top:4px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,14,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3038;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="기계식 타이머 콘센트 판의 노란 핀을 보고 켜지고 꺼지는 시각을 3개 중 고르는 게임. 뒤 판에서는 정전으로 판이 멈춘 만큼 늦어진 시각을 고른다. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/timer-dial/"><meta property="og:title" content="몇 시에 켜질까?: 타이머 콘센트 판 읽기"><meta property="og:description" content="기계식 타이머 콘센트 판의 노란 핀을 보고 켜지고 꺼지는 시각을 3개 중 고르는 게임. 뒤 판에서는 정전으로 판이 멈춘 만큼 늦어진 시각을 고른다. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="몇 시에 켜질까?: 타이머 콘센트 판 읽기",D="기계식 타이머 콘센트 판의 노란 핀을 보고 켜지고 꺼지는 시각을 3개 중 고르는 게임. 뒤 판에서는 정전으로 판이 멈춘 만큼 늦어진 시각을 고른다. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/timer-dial/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">노란 핀을 보고 켜지는 시각 고르기</div>
+  <div id="best"></div>
+  <div id="dialWrap"><svg id="dial" viewBox="-130 -130 260 260"></svg></div>
+  <div id="ev"></div>
+  <div id="q"></div>
+  <div id="opts"></div>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='timer-dial.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+var TIPS=['기계식 타이머는 둥근 판이 천천히 돌다가 핀을 만나면 켜고 꺼요.','정전이나 뿌레카(차단기)가 내려갔다 올라가면 판도 같이 멈춰, 그만큼 시간이 늦어질 수 있어요.','시간이 자꾸 틀어지면 설명서부터 보고, 계속되면 새것으로 바꾸거나 제조사에 물어보세요.','타이머가 뜨거워지거나 타는 냄새가 나면 더 쓰지 마세요. 뜯어서 고치지 말고요.'];
+function rnd(n){return Math.floor(Math.random()*n);}
+function m24(h){return ((h%24)+24)%24;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var G={stage:0,hp:3,streak:0,on:0,len:0,kind:0,out:0,ans:0,lock:false,over:false,prevBest:0};
+function pt(h,r){var a=(h/24)*Math.PI*2-Math.PI/2;return [Math.cos(a)*r,Math.sin(a)*r];}
+function seg(h,r1,r2){var a=pt(h,r2),b=pt(h+1,r2),c=pt(h+1,r1),d=pt(h,r1);
+  return 'M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+'A'+r2+' '+r2+' 0 0 1 '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'L'+c[0].toFixed(1)+' '+c[1].toFixed(1)+'A'+r1+' '+r1+' 0 0 0 '+d[0].toFixed(1)+' '+d[1].toFixed(1)+'Z';}
+function draw(){
+  var s='<circle r="124" fill="#2a3038"/><circle r="72" fill="#e9ecef"/>';
+  for(var h=0;h<24;h++){var pin=m24(h-G.on)<G.len;
+    s+='<path d="'+seg(h,76,120)+'" fill="'+(pin?'#ffd84a':'#5b626c')+'" stroke="#1a1d22" stroke-width="2"/>';}
+  for(h=0;h<24;h+=3){var p=pt(h+.5,98);s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+7).toFixed(1)+'" text-anchor="middle" font-size="20" font-weight="900" fill="'+(m24(h-G.on)<G.len?'#111':'#fff')+'">'+h+'</text>';}
+  s+='<text y="-14" text-anchor="middle" font-size="18" font-weight="800" fill="#333">노란 칸 =</text><text y="10" text-anchor="middle" font-size="18" font-weight="800" fill="#333">핀 꽂힌 시간</text><text y="40" text-anchor="middle" font-size="30">💡</text>';
+  if(G.kind>=2){var a=pt(G.on,128),b=pt(G.on,72);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#ff5a4a" stroke-width="4"/>';}
+  $('dial').innerHTML=s;
+}
+function hh(h){return m24(h)+'시';}
+function build(){
+  var st=G.stage;
+  G.kind=st<2?0:st<4?(rnd(2)):st<6?2:2+rnd(2);
+  if(st>=4&&G.kind<2)G.kind=2;
+  G.len=1+rnd(st<2?3:5);G.on=rnd(24);G.out=1+rnd(st<6?3:5);
+  var ev='',q='',ans,dis=[];
+  if(G.kind===0){q='전등은 몇 시에 켜질까?';ans=G.on;dis=[G.on+G.len,G.on-1-rnd(2)];}
+  else if(G.kind===1){q='켜진 전등은 몇 시에 꺼질까?';ans=G.on+G.len;dis=[G.on,G.on+G.len+1+rnd(2)];}
+  else if(G.kind===2){ev='⚡ 정전! 판이 '+G.out+'시간 멈췄다가 다시 돌아요';q='그럼 실제로는 몇 시에 켜질까?';ans=G.on+G.out;dis=[G.on,G.on-G.out];}
+  else{ev='⚡ 정전! 판이 '+G.out+'시간 멈췄다가 다시 돌아요';q='판을 몇 시간 앞으로 돌려 맞출까?';ans=G.out;}
+  var opts;
+  if(G.kind===3){var o=[ans];while(o.length<3){var c=1+rnd(6);if(o.indexOf(c)<0)o.push(c);}opts=shuffle(o).map(function(v){return {v:v,t:v+'시간'};});G.ans=ans;}
+  else{var o2=[m24(ans)];dis.forEach(function(d){d=m24(d);if(o2.indexOf(d)<0)o2.push(d);});while(o2.length<3){var c2=rnd(24);if(o2.indexOf(c2)<0)o2.push(c2);}
+    opts=shuffle(o2).map(function(v){return {v:v,t:hh(v)};});G.ans=m24(ans);}
+  G.opts=opts;
+  $('ev').textContent=ev;$('q').textContent=q;draw();
+  var box=$('opts');box.innerHTML='';
+  opts.forEach(function(o,i){var b=document.createElement('button');b.textContent=o.t;b.addEventListener('click',function(){pick(i);});box.appendChild(b);});
+  G.lock=false;$('msg').style.color='#fff';$('msg').textContent=G.kind>=2?'빨간 줄 = 핀이 시작되는 곳':'천천히 보고 고르세요';hud();
+  if(G.kind>=2){tone(140,.25,0,'square');vib(40);}
+}
+function hud(){var s='';for(var i=0;i<3;i++)s+=i<G.hp?'❤️':'🖤';$('hp').textContent=s;
+  $('sc').textContent=(G.stage+1)+'번째 판';$('best').textContent='최고 '+save.best+'판 맞힘 · 모두 '+save.total+'판';}
+function why(){
+  if(G.kind===0)return '노란 칸이 시작되는 '+hh(G.on)+'에 켜져요';
+  if(G.kind===1)return '노란 칸이 끝나는 '+hh(G.on+G.len)+'에 꺼져요';
+  if(G.kind===2)return '판이 '+G.out+'시간 늦으니 '+hh(G.on)+' 핀은 실제 '+hh(G.on+G.out)+'에 와요';
+  return '멈춘 만큼('+G.out+'시간) 앞으로 돌리면 맞아요';
+}
+function pick(i){
+  if(G.lock||G.over)return;G.lock=true;
+  var bs=$('opts').children,ok=G.opts[i].v===G.ans,m=$('msg');
+  for(var k=0;k<bs.length;k++)if(G.opts[k].v===G.ans)bs[k].classList.add('ok');
+  if(ok){G.streak++;save.total++;if(G.streak>save.best)save.best=G.streak;store();
+    tone(660,.1);tone(880,.1,.1);tone(1320,.25,.2);flash();vib([30,30,60]);
+    m.style.color='#7dff9b';m.textContent='⭕ 딸깍! '+why();hud();
+    G.timer=setTimeout(function(){G.stage++;build();},1500);}
+  else{bs[i].classList.add('no');G.hp--;tone(170,.3,0,'sawtooth');vib([60,40,60]);
+    m.style.color='#ffb0a0';m.textContent='❌ '+why();hud();
+    G.timer=setTimeout(function(){if(G.hp<=0)end();else{G.stage++;build();}},2200);}
+}
+function end(){
+  G.over=true;store();
+  var d=G.prevBest-G.streak;
+  $('oh').textContent='오늘 일 끝!';
+  $('o1').textContent=G.streak+'판 맞혔어요 · '+(G.stage+1)+'번째 판에서 하트가 다 떨어졌어요';
+  $('o2').textContent=G.streak>G.prevBest?'🏆 새 최고 기록 '+G.streak+'판! (전 기록 '+G.prevBest+'판)':'최고 기록까지 '+(d+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.stage=0;G.hp=3;G.streak=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';build();}
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,pick:pick,start:start,sig:function(){return [G.on,G.len,G.kind,G.opts.map(function(o){return o.v;})];},answerIndex:function(){for(var i=0;i<G.opts.length;i++)if(G.opts[i].v===G.ans)return i;}};
+start();
+})();
+</script>
+</body>
+</html>
