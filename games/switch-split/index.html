@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>따로 켜 줘!: 욕실 스위치 주문 가르기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1c1f2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30364a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#aab3c8;text-align:center}
+#card{flex:1;min-height:0;background:#e9ecef;color:#111;border-radius:16px;margin:6px 0;padding:8px;display:flex;flex-direction:column;transition:transform .15s}
+#card.ok{box-shadow:0 0 0 5px #3ddc6a}
+#card.no{box-shadow:0 0 0 5px #ff5a4a;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#order{font-size:20px;font-weight:900;text-align:center;line-height:1.25}
+#pic{flex:1;min-height:0;width:100%}
+#flags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:36px}
+.f{font-size:18px;font-weight:800;border-radius:10px;padding:4px 8px;background:#fff;border:2px solid #9aa3b5}
+#btns{display:grid;gap:7px}
+.b{height:58px;border:0;border-radius:14px;font-size:21px;font-weight:900;color:#111}
+#b0{background:#7dff9b}#b1{background:#ffd84a}#b2{background:#ff9f8a}
+.b:disabled{opacity:.55}
+#msg{height:56px;font-size:18px;font-weight:700;text-align:center;line-height:1.3;padding-top:4px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3040;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="손님 주문과 스위치→욕실 등·환풍기 선 그림을 보고 「스위치만 바꾸면 됨 / 선이 더 있어야 함 / 업체에 맡기기」 세 칸으로 가르는 게임. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/switch-split/"><meta property="og:title" content="따로 켜 줘!: 욕실 스위치 주문 가르기"><meta property="og:description" content="손님 주문과 스위치→욕실 등·환풍기 선 그림을 보고 「스위치만 바꾸면 됨 / 선이 더 있어야 함 / 업체에 맡기기」 세 칸으로 가르는 게임. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="따로 켜 줘!: 욕실 스위치 주문 가르기",D="손님 주문과 스위치→욕실 등·환풍기 선 그림을 보고 「스위치만 바꾸면 됨 / 선이 더 있어야 함 / 업체에 맡기기」 세 칸으로 가르는 게임. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/switch-split/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">선 그림 보고 주문을 세 칸으로 갈라요</div>
+  <div id="best"></div>
+  <div id="card"><div id="order"></div><svg id="pic" viewBox="0 0 300 150"></svg><div id="flags"></div></div>
+  <div id="btns">
+    <button class="b" id="b0">🔧 스위치만 바꾸면 됨</button>
+    <button class="b" id="b1">➕ 선이 더 있어야 함</button>
+    <button class="b" id="b2">📞 업체에 맡기기</button>
+  </div>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='switch-split.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+var TIPS=['등과 환풍기가 스위치 하나에 묶여 있으면 켤 때 둘이 같이 켜져요.','따로 켜려면 스위치에서 등·환풍기로 가는 선이 따로 있어야 해요.','스위치만 끈다고 전기가 끊긴 게 아니에요. 열기 전에 분전반 뿌레카(차단기)부터 내리세요.','스위치를 떼기 전에 선이 물린 모양을 사진 찍고 선마다 표시해 두세요.','욕실은 물기가 있는 곳. 선이 어디로 가는지 모르겠으면 짐작으로 꽂지 말고 업체에 맡기세요.'];
+var ORDERS=['"등만 켜고 싶어요"','"환풍기만 돌리고 싶어요"','"등·환풍기 따로 켜 줘요"','"환풍기는 끄고 싶어요"'];
+// 위험 표시(하나라도 있으면 업체) · 괜찮은 표시(답에 영향 없음)
+var BAD=['💧 스위치에 물기','🔥 그을린 자국','❓ 어느 선인지 모름','❓ 차단기 어느 건지 모름','⚠️ 벗겨진 선','👃 타는 냄새'];
+var GOOD=['✅ 손·바닥 마름','✅ 차단기 내림','✅ 사진 찍어 둠','✅ 선마다 표시함'];
+var WHY=[
+ '선이 따로 있으면 두 구 스위치로 따로 켤 수 있어요.',
+ '선이 한 줄뿐. 따로 켜려면 선을 늘려야 할 수 있어요.',
+ '물기·그을림·모르는 선이 있으면 업체에 맡겨요!'
+];
+var G={n:0,hp:3,score:0,streak:0,card:null,lock:false,over:false,prevBest:0,timer:0};
+function makeCard(){
+  var lv=G.n,sep=Math.random()<.5,bad=[],good=[];
+  var pBad=lv<3?0:lv<8?.3:.4;
+  if(Math.random()<pBad)bad.push(BAD[rnd(BAD.length)]);
+  var nGood=lv<5?0:lv<10?rnd(2):1+rnd(2);
+  while(good.length<nGood){var g=GOOD[rnd(GOOD.length)];if(good.indexOf(g)<0)good.push(g);}
+  var flags=bad.concat(good);flags.sort(function(){return Math.random()-.5;});
+  return {sep:sep,bad:bad.length>0,flags:flags,order:ORDERS[rnd(ORDERS.length)],flip:Math.random()<.5,cross:lv>=6&&Math.random()<.5,ans:bad.length?2:sep?0:1};
+}
+function draw(c){
+  var yL=c.flip?112:38,yF=c.flip?38:112;   // 등·환풍기 위아래 자리(판마다 바뀜)
+  var s='<rect x="8" y="45" width="52" height="60" rx="8" fill="#fff" stroke="#333" stroke-width="3"/><rect x="24" y="58" width="20" height="34" rx="4" fill="#cfd6e6" stroke="#333" stroke-width="2"/><text x="34" y="128" text-anchor="middle" font-size="16" font-weight="900">스위치</text>';
+  if(c.sep){
+    if(c.cross){s+='<path d="M60 62 C130 62 130 '+yF+' 200 '+yF+'" fill="none" stroke="#1565c0" stroke-width="6"/><path d="M60 88 C130 88 130 '+yL+' 200 '+yL+'" fill="none" stroke="#d32f2f" stroke-width="6"/>';}
+    else{var a=yL<yF?yL:yF,b=yL<yF?yF:yL;s+='<path d="M60 62 C120 62 130 '+a+' 200 '+a+'" fill="none" stroke="'+(yL<yF?'#d32f2f':'#1565c0')+'" stroke-width="6"/><path d="M60 88 C120 88 130 '+b+' 200 '+b+'" fill="none" stroke="'+(yL<yF?'#1565c0':'#d32f2f')+'" stroke-width="6"/>';}
+    s+='<text x="118" y="16" text-anchor="middle" font-size="16" font-weight="900" fill="#333">선 2줄</text>';
+  }else{
+    s+='<path d="M60 75 L140 75" fill="none" stroke="#333" stroke-width="6"/><path d="M140 75 C165 75 165 38 200 38" fill="none" stroke="#333" stroke-width="6"/><path d="M140 75 C165 75 165 112 200 112" fill="none" stroke="#333" stroke-width="6"/><circle cx="140" cy="75" r="7" fill="#333"/>';
+    s+='<text x="100" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#333">선 1줄</text>';
+  }
+  s+='<circle cx="226" cy="'+yL+'" r="26" fill="#fff3b0" stroke="#333" stroke-width="3"/><text x="226" y="'+(yL+10)+'" text-anchor="middle" font-size="28">💡</text><text x="278" y="'+(yL+6)+'" text-anchor="middle" font-size="17" font-weight="900">등</text>';
+  s+='<circle cx="226" cy="'+yF+'" r="26" fill="#d6ecff" stroke="#333" stroke-width="3"/><text x="226" y="'+(yF+10)+'" text-anchor="middle" font-size="28">🌀</text><text x="276" y="'+(yF+6)+'" text-anchor="middle" font-size="15" font-weight="900">환풍기</text>';
+  $('pic').innerHTML=s;
+}
+function render(){
+  var c=G.card,hs='';for(var i=0;i<3;i++)hs+=i<G.hp?'❤️':'🖤';$('hp').textContent=hs;
+  $('sc').textContent='맞힌 주문 '+G.score;
+  $('best').textContent='최고 '+save.best+'건 · 모두 '+save.total+'건';
+  $('order').textContent='🧑 '+c.order;draw(c);
+  $('flags').innerHTML=c.flags.map(function(f){return '<span class="f">'+f+'</span>';}).join('');
+  for(i=0;i<3;i++)$('b'+i).disabled=G.lock;
+}
+function say(t,c){var m=$('msg');m.style.color=c||'#fff';m.textContent=t;}
+function next(){if(G.n>0)say('선이 몇 줄인지, 표시가 뭔지 보세요','#cfd6e6');G.card=makeCard();G.lock=false;$('card').className='';render();}
+function pick(i){
+  if(G.lock||G.over)return;G.lock=true;var c=G.card,ok=i===c.ans;
+  for(var k=0;k<3;k++)$('b'+k).disabled=true;
+  if(ok){G.score++;G.streak++;G.n++;save.total++;if(G.score>save.best)save.best=G.score;store();
+    $('card').className='ok';tone(620,.1);tone(930,.16,.09);if(G.streak%5===0){tone(1240,.25,.2);flash();}vib(20);
+    $('sc').textContent='맞힌 주문 '+G.score;
+    say('⭕ 맞아요! '+WHY[c.ans],'#7dff9b');G.timer=setTimeout(next,1500);
+  }else{G.hp--;G.streak=0;G.n++;$('card').className='no';tone(180,.3,0,'sawtooth');vib([60,40,60]);
+    var hs='';for(k=0;k<3;k++)hs+=k<G.hp?'❤️':'🖤';$('hp').textContent=hs;
+    say('❌ '+WHY[c.ans],'#ffb0a0');G.timer=setTimeout(function(){if(G.hp<=0)end();else next();},2600);
+  }
+}
+function end(){
+  G.over=true;store();var d=G.prevBest-G.score;
+  $('oh').textContent='오늘 주문 끝!';
+  $('o1').textContent='맞힌 주문 '+G.score+'건';
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'건! (전 기록 '+G.prevBest+'건)':'최고 기록까지 '+(d+1)+'건만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.n=0;G.hp=3;G.score=0;G.streak=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';say('그림의 선이 몇 줄인지 먼저 보세요','#fff');next();}
+[0,1,2].forEach(function(i){$('b'+i).addEventListener('click',function(){pick(i);});});
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,pick:pick,start:start,answer:function(){return G.card.ans;},sig:function(){return [G.card.sep,G.card.order,G.card.flip];}};
+start();
+})();
+</script>
+</body>
+</html>
