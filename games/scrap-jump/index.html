@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>폴짝 치워!: 전선 자투리 뛰어넘기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1c1f2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30364a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#aab3c8;text-align:center}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:5px;width:min(100%,340px,calc(100vh - 332px));aspect-ratio:1;background:#2a3040;border-radius:16px;padding:7px}
+.c{border-radius:50%;background:#171a24;display:flex;align-items:center;justify-content:center;font-size:30px;border:4px solid transparent;position:relative}
+.c.k1{background:#f0a45a}
+.c.k2{background:#bfe0ff}
+.c.can{border-color:#ffd84a}
+.c.sel{border-color:#fff;transform:scale(1.08);box-shadow:0 0 12px #fff}
+.c.to{border-color:#7dff9b;border-style:dashed;background:#24402d}
+.c.pop{animation:pop .35s}
+.c.bad{animation:sh .3s}
+@keyframes pop{0%{background:#fff;transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#cnt{font-size:21px;font-weight:900;text-align:center;margin:4px 0}
+#undo{height:58px;border:0;border-radius:14px;background:#6aa8ff;color:#111;font-size:21px;font-weight:900}
+#undo:disabled{background:#30364a;color:#7f879c}
+#msg{height:54px;font-size:19px;font-weight:700;text-align:center;line-height:1.3;padding-top:4px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3040;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="5×5 작업대의 전선 자투리를 옆 것 하나 뛰어넘어 치우고 하나만 남기는 퍼즐. 판마다 자리가 바뀌고 늘 풀 수 있음. 한 수 무르기, 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/scrap-jump/"><meta property="og:title" content="폴짝 치워!: 전선 자투리 뛰어넘기 퍼즐"><meta property="og:description" content="5×5 작업대의 전선 자투리를 옆 것 하나 뛰어넘어 치우고 하나만 남기는 퍼즐. 판마다 자리가 바뀌고 늘 풀 수 있음. 한 수 무르기, 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="폴짝 치워!: 전선 자투리 뛰어넘기 퍼즐",D="5×5 작업대의 전선 자투리를 옆 것 하나 뛰어넘어 치우고 하나만 남기는 퍼즐. 판마다 자리가 바뀌고 늘 풀 수 있음. 한 수 무르기, 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/scrap-jump/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">뛰어넘어 치워서 자투리 하나만 남겨요</div>
+  <div id="best"></div>
+  <div id="wrap"><div id="board"></div></div>
+  <div id="cnt"></div>
+  <button id="undo"></button>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var MODE=1;   // 1 = 하나만 남기기 · 2 = 두 가지를 하나씩 남기기
+var KEY='scrap-jump.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+var TIPS=["전기 일은 손대기 전에 분전반 뿌레카(차단기)부터 내리고, 검전기로 전기가 없는지 한 번 더 확인!", "어떤 선이 어디 물렸는지 헷갈리면 풀기 전에 사진부터 찍어 두세요.", "단자가 검게 변했거나 전선 피복이 벗겨졌으면 손대지 말고 업체에 맡기세요."];
+var ICON=["➰", "➰"],UNIT='자투리';
+var N=5,DIRS=[[0,1],[0,-1],[1,0],[-1,0]];
+var G={lv:0,hp:3,score:0,b:[],sol:[],hist:[],undos:0,sel:-1,lock:false,over:false,prevBest:0,lastNeed:0,pop:-1,timer:0};
+function at(r,c){return r<0||c<0||r>=N||c>=N?-1:r*N+c;}
+function gen(n){
+  for(var tr=0;tr<30;tr++){
+    var b=[],sol=[],i;for(i=0;i<N*N;i++)b.push(0);
+    b[rnd(N*N)]=1;
+    if(MODE===2){do{i=rnd(N*N);}while(b[i]);b[i]=2;}
+    for(var k=0;k<n;k++){
+      var opts=[];
+      for(i=0;i<N*N;i++)if(b[i])DIRS.forEach(function(d){var r=Math.floor(i/N),c=i%N,m=at(r+d[0],c+d[1]),e=at(r+2*d[0],c+2*d[1]);if(m>=0&&e>=0&&!b[m]&&!b[e])opts.push([i,m,e]);});
+      if(!opts.length)break;
+      var o=opts[rnd(opts.length)];b[o[2]]=b[o[0]];b[o[0]]=0;b[o[1]]=MODE===2?1+rnd(2):1;sol.unshift([o[2],o[0]]);
+    }
+    if(sol.length===n)break;
+  }
+  G.b=b;G.sol=sol;
+}
+function moves(i){var out=[];if(!G.b[i])return out;var r=Math.floor(i/N),c=i%N;
+  DIRS.forEach(function(d){var m=at(r+d[0],c+d[1]),e=at(r+2*d[0],c+2*d[1]);if(m>=0&&e>=0&&G.b[m]&&!G.b[e])out.push(e);});return out;}
+function cnt(k){var n=0;G.b.forEach(function(v){if(k?v===k:v)n++;});return n;}
+function anyMove(){for(var i=0;i<N*N;i++)if(moves(i).length)return true;return false;}
+function won(){return MODE===2?cnt(1)===1&&cnt(2)===1:cnt()===1;}
+function need(){return MODE===2?Math.max(0,cnt(1)-1)+Math.max(0,cnt(2)-1)+(cnt(1)?0:1)+(cnt(2)?0:1):cnt()-1;}
+function dead(){return !won()&&(!anyMove()||(MODE===2&&(!cnt(1)||!cnt(2))));}
+function deal(){
+  gen(Math.min(MODE===2?2+G.lv:3+G.lv,MODE===2?9:11));
+  G.hist=[];G.sel=-1;G.pop=-1;G.undos=G.lv<2?3:G.lv<5?2:1;G.lock=false;render();
+  say(G.lv===0&&G.score===0?'노란 테를 누르면 옆의 것을 뛰어넘어요':'천천히, 뛸 순서를 먼저 보세요','#fff');
+}
+function render(){
+  var bd=$('board'),tos=G.sel>=0?moves(G.sel):[],hint=G.lv<3;bd.innerHTML='';
+  G.b.forEach(function(v,i){var d=document.createElement('div'),cl='c';
+    if(v)cl+=' k'+v;if(v&&hint&&!G.lock&&moves(i).length)cl+=' can';if(i===G.sel)cl+=' sel';if(tos.indexOf(i)>=0)cl+=' to';if(i===G.pop)cl+=' pop';
+    d.className=cl;d.textContent=v?ICON[v-1]:(tos.indexOf(i)>=0?'⬇':'');d.addEventListener('click',function(){tap(i);});bd.appendChild(d);});
+  var hs='';for(var i=0;i<3;i++)hs+=i<G.hp?'❤️':'🖤';$('hp').textContent=hs;
+  $('sc').textContent=(G.lv+1)+'단계 · 성공 '+G.score;
+  $('best').textContent='최고 '+save.best+'판 · 모두 '+save.total+'판';
+  $('cnt').textContent=MODE===2?'💡 등 '+cnt(1)+' · 🌀 환풍기 '+cnt(2)+' → 하나씩만!':'남은 '+UNIT+' '+cnt()+'개 → 1개만!';
+  var u=$('undo');u.disabled=G.lock||!G.hist.length||G.undos<=0;u.textContent='↩️ 한 수 무르기 (남은 '+G.undos+'번)';
+}
+function say(t,c){var m=$('msg');m.style.color=c||'#fff';m.textContent=t;}
+function jump(a,e){
+  var m=(a+e)/2;G.hist.push(G.b.slice());G.b[e]=G.b[a];G.b[a]=0;G.b[m]=0;G.sel=-1;G.pop=e;
+  tone(500+Math.min(G.hist.length,8)*50,.1);tone(900,.14,.08);vib(20);
+  if(won())return win();
+  render();
+  if(dead()){
+    var why=MODE===2&&(!cnt(1)||!cnt(2))?(!cnt(1)?'등이 하나도 안 남았어요':'환풍기가 하나도 안 남았어요'):'더 뛸 데가 없어요';
+    if(G.undos>0){tone(220,.2,0,'square');say('⚠️ '+why+' · 무르기를 눌러 보세요','#ffd84a');}
+    else fail(why);
+  }else say('⭕ 폴짝! 하나 치웠어요','#7dff9b');
+}
+function tap(i){
+  if(G.lock||G.over)return;
+  if(G.sel>=0&&moves(G.sel).indexOf(i)>=0)return jump(G.sel,i);
+  if(!G.b[i]){G.sel=-1;render();return;}
+  var mv=moves(i);
+  if(!mv.length){G.sel=-1;render();var el=$('board').children[i];el.classList.add('bad');tone(200,.15,0,'square');say('❌ 이건 뛸 데가 없어요. 옆에 하나, 그 너머는 빈칸!','#ffb0a0');return;}
+  if(mv.length===1)return jump(i,mv[0]);
+  G.sel=i;render();tone(660,.06);say('초록 점선 칸 중 내려앉을 곳을 누르세요','#fff');
+}
+function undo(){
+  if(G.lock||G.over||!G.hist.length||G.undos<=0)return;G.undos--;G.b=G.hist.pop();G.sel=-1;G.pop=-1;tone(440,.08);tone(360,.08,.08);render();say('한 수 물렀어요','#fff');
+  if(dead()&&G.undos<=0)fail('더 뛸 데가 없어요');
+}
+function win(){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();render();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);flash();vib([40,40,80]);
+  say(MODE===2?'🎉 등 하나·환풍기 하나! 딱 따로 남겼어요':'🎉 하나만 남기고 싹 치웠어요!','#7dff9b');
+  G.timer=setTimeout(function(){G.lv++;deal();},1700);
+}
+function fail(why){
+  G.lock=true;G.hp--;G.lastNeed=need();render();tone(170,.35,0,'sawtooth');vib([60,40,60]);
+  say('❌ '+why+' · '+G.lastNeed+'개만 더 치웠으면 성공','#ffb0a0');
+  G.timer=setTimeout(function(){if(G.hp<=0)end();else deal();},2200);
+}
+function end(){
+  G.over=true;store();var d=G.prevBest-G.score;
+  $('oh').textContent='오늘 정리 끝!';
+  $('o1').textContent='마지막 판은 '+G.lastNeed+'개만 더 치웠으면 성공이었어요 · 성공 '+G.score+'판';
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'판! (전 기록 '+G.prevBest+'판)':'최고 기록까지 '+(d+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+$('again').addEventListener('click',start);
+$('undo').addEventListener('click',undo);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,tap:tap,undo:undo,start:start,moves:moves,sol:function(){return G.sol;},sig:function(){return G.b.join('');}};
+start();
+})();
+</script>
+</body>
+</html>
