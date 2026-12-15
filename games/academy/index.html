@@ -180,7 +180,7 @@ function pick(i,e){
     st.err++;sBad();buzz([40,40,40]);
     const btn=$('picks').children[i];if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');btn.disabled=true;btn.style.opacity=.35;}
     $('bar').textContent='✗ '+o.n+' — '+o.why;hud();
-    if(st.err>=MAXERR)setTimeout(()=>end(false),700);
+    if(st.err>=MAXERR){const run=st;st.phase='lose';setTimeout(()=>{if(st===run&&st.phase==='lose')end(false);},700);}
   }
 }
 function tapSwitch(e){
@@ -241,7 +241,7 @@ function pick2(i,e){
     st.err++;sBad();buzz([40,40,40]);
     const btn=$('picks').children[i];if(btn){btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');btn.disabled=true;btn.style.opacity=.35;}
     $('bar').textContent=st.stage===5?'✗ 다시 보세요 — 시간이 지난 뒤에 타이머 접점이 어떻게 되는지 따라가 보세요':st.stage===4?'✗ 다시 보세요 — 센서가 떨어진 뒤에도 코일에 전기가 갈 길이 있는지 따라가 보세요':st.stage===3?'✗ 다시 보세요 — 코일에 전기가 오면 접점은 평소와 반대로 움직여요':'✗ 다시 보세요 — 전기가 지나는 길이 하나인지, 둘로 갈라지는지 따라가 보세요';hud();
-    if(st.err>=MAXERR)setTimeout(()=>end(false),700);
+    if(st.err>=MAXERR){const run=st;st.phase='lose';setTimeout(()=>{if(st===run&&st.phase==='lose')end(false);},700);}
   }
 }
 /* ---- 3스테이지: 릴레이(a접점·b접점) ---- */
