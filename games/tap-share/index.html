@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>꼭지 하나 더!: 한 배관 물 나눠 쓰기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1c1f2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30364a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0;line-height:1.25}
+#best{font-size:16px;color:#aab3c8;text-align:center}
+#pipe{margin:6px 0 2px;background:#2a3040;border-radius:14px;padding:6px 8px}
+#pl{font-size:19px;font-weight:800;display:flex;justify-content:space-between}
+#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}
+#bar i{height:22px;border-radius:6px;background:#171a24;border:2px solid #4a5370}
+#bar i.on{background:#4ab8ff;border-color:#bfe6ff}
+#pipe.stop #bar i{background:#ff5a4a;border-color:#ffc0b8}
+#pipe.stop{animation:sh .3s 2}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#slots{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin:6px 0}
+.s{position:relative;border:4px solid #4a5370;border-radius:16px;background:#232838;color:#fff;font-family:inherit;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;min-height:76px}
+.s .e{font-size:34px;line-height:1.1}
+.s .n{font-size:21px;font-weight:900}
+.s .st{font-size:17px;color:#aab3c8;font-weight:700}
+.s.empty{opacity:.45}
+.s.open{border-color:#4ab8ff;background:#173a55}
+.s.open .st{color:#bfe6ff}
+.s.big{border-color:#ffa94a}
+.s.big.open{border-color:#4ab8ff}
+.s.done{animation:pop .4s}
+@keyframes pop{0%{background:#7dff9b;transform:scale(1.06)}100%{transform:scale(1)}}
+.s .fill{position:absolute;left:0;bottom:0;width:100%;background:rgba(74,184,255,.35);height:0;pointer-events:none}
+.s .pat{position:absolute;left:0;top:0;height:7px;background:#7dff9b;width:100%;pointer-events:none}
+.s .pat.low{background:#ff6a5a}
+.s>*{position:relative}
+.s .fill,.s .pat{position:absolute}
+#sep{height:62px;border:0;border-radius:14px;background:#ffa94a;color:#111;font-size:20px;font-weight:900;font-family:inherit;position:relative;overflow:hidden}
+#sep span{position:relative}
+#sepf{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(74,184,255,.55)}
+#msg{height:52px;font-size:19px;font-weight:700;text-align:center;line-height:1.3;padding-top:4px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3040;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="배관 하나에 달린 꼭지 네 개를 손님 주문대로 열되 물 칸 수가 한도 6칸을 넘으면 멈추는 조작 게임. 큰 물통은 따로 배관으로. 하트 3개."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/tap-share/"><meta property="og:title" content="꼭지 하나 더!: 한 배관 물 나눠 쓰기"><meta property="og:description" content="배관 하나에 달린 꼭지 네 개를 손님 주문대로 열되 물 칸 수가 한도 6칸을 넘으면 멈추는 조작 게임. 큰 물통은 따로 배관으로. 하트 3개."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="꼭지 하나 더!: 한 배관 물 나눠 쓰기",D="배관 하나에 달린 꼭지 네 개를 손님 주문대로 열되 물 칸 수가 한도 6칸을 넘으면 멈추는 조작 게임. 큰 물통은 따로 배관으로. 하트 3개.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/tap-share/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">꼭지를 열되 배관 한도는 넘기지 마요</div>
+  <div id="best"></div>
+  <div id="pipe"><div id="pl"><span>🚰 한 배관</span><span id="use"></span></div><div id="bar"></div></div>
+  <div id="slots"></div>
+  <button id="sep"><div id="sepf"></div><span id="sept"></span></button>
+  <div id="msg"></div>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='tap-share.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.45;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+var TIPS=["기존 콘센트에서 이어 뺀 새 콘센트는 같은 뿌레카(차단기)·같은 전선을 나눠 씁니다. 수도 배관에 꼭지만 하나 더 단 것과 비슷해요.","히터·에어컨·인덕션처럼 전기를 많이 쓰는 큰 기기는 따로 회로가 필요할 수 있어요. 업체에 물어보세요.","선을 이어 빼는 일은 직접 하지 말고 전기 업체에 맡기세요. 연결이 헐거우면 열이 납니다."];
+var CAP=6,BIG=4,WHO=['👷','🧓','👨‍🔧','👴','🧑‍🌾'];
+var G={hp:3,score:0,lv:0,slots:[null,null,null,null],sep:null,next:0,lock:0,over:false,prevBest:0,sent:0,t:0};
+var els=[];
+function used(){var u=0;G.slots.forEach(function(c){if(c&&c.open)u+=c.need;});return u;}
+function say(t,c){var m=$('msg');m.style.color=c||'#fff';m.textContent=t;}
+function spawn(){
+  var free=[];G.slots.forEach(function(c,i){if(!c)free.push(i);});if(!free.length)return;
+  var i=free[rnd(free.length)],big=G.score>=4&&Math.random()<.22;
+  var need=big?BIG:(G.score<3?1+rnd(2):1+rnd(3));
+  var pat=Math.max(7,16-G.lv);
+  G.slots[i]={need:need,big:big,open:false,fill:0,dur:big?3.6:2.4,pat:pat,max:pat,who:WHO[rnd(WHO.length)]};
+  tone(520,.05);
+}
+function tap(i){
+  if(G.over)return;var c=G.slots[i];
+  if(G.lock>0){say('⛔ 배관이 멈췄어요. 잠깐만요…','#ffb0a0');return;}
+  if(!c){say('여긴 손님이 없어요','#aab3c8');return;}
+  if(c.open){c.open=false;tone(360,.08);say('꼭지를 잠갔어요','#fff');return;}
+  if(used()+c.need>CAP)return overflow(used()+c.need-CAP);
+  c.open=true;tone(660,.07);tone(880,.07,.06);vib(15);say('💧 물 '+c.need+'칸 틀었어요','#bfe6ff');
+}
+function overflow(n){
+  G.slots.forEach(function(c){if(c)c.open=false;});G.lock=1.6;G.hp--;
+  tone(170,.4,0,'sawtooth');vib([60,40,60]);
+  say('⛔ '+n+'칸 넘쳐서 배관이 멈췄어요! 하나 끝나면 여세요','#ffb0a0');
+  if(G.hp<=0){G.lock=99;setTimeout(end,1300);}
+}
+function sendSep(){
+  if(G.over)return;
+  if(G.sep){say('따로 배관은 아직 쓰는 중이에요','#ffd84a');tone(240,.1,0,'square');return;}
+  var pick=-1;G.slots.forEach(function(c,i){if(c&&c.big&&(pick<0||c.pat<G.slots[pick].pat))pick=i;});
+  if(pick<0){say('큰 물통 손님이 없어요','#aab3c8');tone(240,.1,0,'square');return;}
+  var c=G.slots[pick];G.slots[pick]=null;G.sep={fill:c.fill,dur:4.2};G.sent++;
+  tone(500,.08);tone(750,.1,.08);vib(15);say('🛢️ 큰 물통은 따로 배관으로! 한 배관이 비었어요','#ffd08a');
+}
+function served(i){
+  G.score++;save.total++;if(G.score>save.best)save.best=G.score;G.lv=Math.floor(G.score/5);
+  tone(700,.1);tone(1050,.16,.1);vib(25);
+  if(i>=0){els[i].b.classList.remove('done');void els[i].b.offsetWidth;els[i].b.classList.add('done');}
+  if(G.score%5===0){flash();tone(1320,.25,.26);say('🎉 손님 '+G.score+'명! 줄이 조금 빨라져요','#7dff9b');}
+  else say('⭕ 물통 가득! 손님 '+G.score+'명째','#7dff9b');
+}
+function step(dt){
+  if(G.over)return;G.t+=dt;
+  if(G.lock>0&&G.lock<50){G.lock-=dt;if(G.lock<=0){G.lock=0;say('배관이 다시 통해요. 한도 안에서 여세요','#fff');}}
+  if(G.lock>50)return;
+  G.next-=dt;if(G.next<=0){spawn();G.next=Math.max(1.1,2.6-G.lv*.22);}
+  for(var i=0;i<4;i++){var c=G.slots[i];if(!c)continue;
+    if(c.open){c.fill+=dt/c.dur;if(c.fill>=1){G.slots[i]=null;served(i);continue;}}
+    else{c.pat-=dt;if(c.pat<=0){G.slots[i]=null;G.hp--;tone(200,.3,0,'sawtooth');vib(60);say('😤 기다리다 지친 손님이 갔어요','#ffb0a0');if(G.hp<=0){G.lock=99;setTimeout(end,1300);return;}}}
+  }
+  if(G.sep){G.sep.fill+=dt/G.sep.dur;if(G.sep.fill>=1){G.sep=null;served(-1);}}
+}
+function build(){
+  var bar=$('bar'),i;for(i=0;i<CAP;i++)bar.appendChild(document.createElement('i'));
+  var sl=$('slots');
+  for(i=0;i<4;i++)(function(i){var b=document.createElement('button');b.className='s';
+    b.innerHTML='<div class="fill"></div><div class="pat"></div><div class="e"></div><div class="n"></div><div class="st"></div>';
+    b.addEventListener('click',function(){tap(i);render();});sl.appendChild(b);
+    els.push({b:b,fill:b.children[0],pat:b.children[1],e:b.children[2],n:b.children[3],st:b.children[4]});})(i);
+}
+function render(){
+  var u=used(),bars=$('bar').children,i;
+  for(i=0;i<CAP;i++)bars[i].className=i<u?'on':'';
+  $('pipe').className=G.lock>0?'stop':'';
+  $('use').textContent=G.lock>0?'멈춤!':'물 '+u+' / '+CAP+'칸';
+  for(i=0;i<4;i++){var c=G.slots[i],el=els[i],cl='s';
+    if(!c){cl+=' empty';el.e.textContent='🚰';el.n.textContent='빈 꼭지';el.st.textContent='';el.fill.style.height='0';el.pat.style.width='0';}
+    else{if(c.big)cl+=' big';if(c.open)cl+=' open';
+      el.e.textContent=c.who+(c.big?'🛢️':'🪣');el.n.textContent=(c.big?'큰 물통 ':'물 ')+c.need+'칸';
+      el.st.textContent=c.open?'콸콸… '+Math.floor(c.fill*100)+'%':(c.big?'따로 배관 추천':'눌러서 열기');
+      el.fill.style.height=Math.floor(c.fill*100)+'%';el.pat.style.width=Math.max(0,c.pat/c.max*100)+'%';el.pat.className='pat'+(c.pat<c.max*.3?' low':'');}
+    if(el.b.classList.contains('done'))cl+=' done';el.b.className=cl;}
+  $('sepf').style.width=G.sep?Math.floor(G.sep.fill*100)+'%':'0';
+  $('sept').textContent=G.sep?'🛢️ 따로 배관 채우는 중… '+Math.floor(G.sep.fill*100)+'%':'🛢️ 큰 물통 → 따로 배관으로';
+  var hs='';for(i=0;i<3;i++)hs+=i<G.hp?'❤️':'🖤';$('hp').textContent=hs;
+  $('sc').textContent='손님 '+G.score+'명';
+  $('best').textContent='최고 '+save.best+'명 · 모두 '+save.total+'명';
+}
+function end(){
+  G.over=true;store();var d=G.prevBest-G.score;
+  $('oh').textContent='오늘 물 장사 끝!';
+  $('o1').textContent='손님 '+G.score+'명에게 물을 줬어요 · 다음 단계까지 '+(5-G.score%5)+'명 남았었어요';
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'명! (전 기록 '+G.prevBest+'명)':'최고 기록까지 '+(d+1)+'명만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){G.hp=3;G.score=0;G.lv=0;G.slots=[null,null,null,null];G.sep=null;G.lock=0;G.over=false;G.sent=0;G.t=0;G.prevBest=save.best;
+  $('over').style.display='none';spawn();spawn();G.next=2.2;render();
+  say('손님 칸을 눌러 꼭지를 열어요. 물 막대 6칸을 넘기면 멈춰요','#fff');}
+var last=0;
+function loop(ts){var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;step(dt);render();requestAnimationFrame(loop);}
+$('again').addEventListener('click',start);
+$('sep').addEventListener('click',function(){sendSep();render();});
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+build();
+window.__game={G:G,save:save,tap:tap,sendSep:sendSep,start:start,step:function(s){for(var k=0;k<s*20;k++)step(.05);render();},used:used,sig:function(){return G.slots.map(function(c){return c?c.need+(c.big?'b':''):'-';}).join('');}};
+start();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
