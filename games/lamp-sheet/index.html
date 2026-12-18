@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10202e">
+<title>뭐라고 적혔나?: 등 상자 한 장 v0.1</title>
+<style>
+:root{--bg:#10202e;--card:#1b3245;--line:#2f5470;--ink:#f4f8fb;--dim:#b9cad8;--ok:#3ddc84;--key:#ffd23f;--warn:#ff8a65}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:20px;line-height:1.45}
+body{min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 14px max(96px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding-left:56px;min-height:48px}
+h1{font-size:24px;margin:0;line-height:1.2}
+#mute{position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;z-index:5}
+.note{background:#0b1823;border-left:5px solid var(--key);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:19px}
+.note b{color:var(--key)}
+input[type=text]{width:100%;min-height:56px;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0b1823;color:var(--ink);}
+input::placeholder{color:#7f97ab}
+.btn{display:block;width:100%;min-height:60px;margin:10px 0;border:0;border-radius:14px;font-size:22px;font-weight:700;background:var(--key);color:#1a1a1a}
+.btn.sub{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;font-size:20px}
+.hide{display:none!important}
+#bar{position:sticky;top:0;background:var(--bg);padding:6px 0 8px;z-index:3}
+#prog{font-size:22px;font-weight:700;display:flex;align-items:center}
+#track{height:14px;background:#0b1823;border-radius:7px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+#fill{height:100%;width:0;background:var(--ok);transition:width .25s}
+ul{list-style:none;margin:8px 0;padding:0}
+li{display:flex;align-items:center;gap:14px;min-height:64px;margin:8px 0;padding:10px 12px;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer;user-select:none;transition:transform .12s,background .2s}
+li .box{flex:0 0 40px;height:40px;border-radius:10px;border:3px solid var(--dim);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#10202e}
+li.on{background:#173d2b;border-color:var(--ok)}
+li.on .box{background:var(--ok);border-color:var(--ok)}
+li.on .t{color:var(--dim);text-decoration:line-through}
+li.pop{transform:scale(1.04)}
+.t{flex:1;word-break:keep-all;overflow-wrap:anywhere}
+#done{text-align:center;font-size:26px;font-weight:800;color:var(--ok);margin:14px 0}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--key);pointer-events:none;z-index:9;animation:fly .6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+h2{font-size:21px;margin:18px 0 4px;color:var(--key)}
+#groups li.on .t{color:var(--ink);text-decoration:none}
+#prog,#prog2{padding-left:56px;min-height:36px}
+#sheet li{cursor:pointer}
+#sheet li .box{font-size:22px;color:var(--ink);border-color:var(--line)}
+#sheet li.on .box{color:#10202e}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#10202e;font-weight:800;padding:10px 18px;border-radius:12px;z-index:8;width:max-content;max-width:92vw;text-align:center;pointer-events:none}
+</style>
+<meta name="description" content="형광등을 LED로 바꾸려는 사람이 상자·설명서에서 본 말을 누르면 파는 곳·업체에 물어볼 것이 한 장으로 모이고 복사할 수 있는 도구. 떼라·두라는 가리지 않고 물음만 담음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/lamp-sheet/"><meta property="og:title" content="뭐라고 적혔나?: 등 상자 한 장"><meta property="og:description" content="형광등을 LED로 바꾸려는 사람이 상자·설명서에서 본 말을 누르면 파는 곳·업체에 물어볼 것이 한 장으로 모이고 복사할 수 있는 도구. 떼라·두라는 가리지 않고 물음만 담음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;right:8px;top:max(8px,env(safe-area-inset-top));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="뭐라고 적혔나?: 등 상자 한 장",D="형광등을 LED로 바꾸려는 사람이 상자·설명서에서 본 말을 누르면 파는 곳·업체에 물어볼 것이 한 장으로 모이고 복사할 수 있는 도구. 떼라·두라는 가리지 않고 물음만 담음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/lamp-sheet/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<button id="mute" aria-label="소리 켜기/끄기">🔊</button>
+<header><h1>💡 뭐라고 적혔나?<br><small style="font-size:17px;font-weight:500;color:var(--dim)">등 상자 한 장</small></h1></header>
+
+<section id="pick">
+  <div class="note">형광등을 LED로 바꾸려는데 헷갈리나요? 상자·설명서에서 <b>본 말을 눌러 고르세요.</b> 파는 곳·업체에 물어볼 것이 한 장으로 모입니다.</div>
+  <div id="bar"><div id="prog">0개 골랐어요</div><div id="track"><div id="fill"></div></div></div>
+  <div id="groups"></div>
+  <h2>내가 묻고 싶은 것</h2>
+  <input type="text" id="own" maxlength="80" placeholder="직접 적기 (한 줄)">
+  <button class="btn sub" id="add">내 물음 더하기</button>
+  <button class="btn" id="make">한 장으로 모으기</button>
+</section>
+
+<section id="page" class="hide">
+  <div id="bar2" style="position:sticky;top:0;background:var(--bg);padding:6px 0 8px;z-index:3"><div id="prog2" style="font-size:22px;font-weight:700;display:flex;align-items:center">0 / 0 물어봄</div></div>
+  <ul id="sheet"></ul>
+  <div id="done" class="hide">🎉 다 물어봤어요!</div>
+  <button class="btn" id="copy">한 장 글 복사하기</button>
+  <button class="btn sub" id="back">본 말 다시 고르기</button>
+  <button class="btn sub" id="reset">처음부터 다시</button>
+</section>
+
+<div class="note">떼라·두라는 여기서 가리지 않아요. <b>파는 곳·업체에 직접 물어보세요.</b></div>
+<div class="note">참고용이에요. <b>물음만 담았습니다.</b></div>
+<div id="toast" class="hide"></div>
+
+<script>
+(()=>{
+const KEY='lamp-sheet.save.v1';
+// 물음만 담는다. 떼라·두라 판정과 숫자·법 조항·제품 이름은 넣지 않는다.
+const G=[
+ ['상자·설명서에서 본 말',[['rm','「안정기 제거」'],['dr','「직결」'],['co','「안정기 호환」'],['no','모르겠음 (표시를 못 찾음)']]]
+];
+// 고른 말마다 한 장에 실리는 물음
+const ASK={
+ rm:[['rm1','「안정기 제거」라고 적혀 있어요. 이 표시면 안정기를 어떻게 해야 하나요?'],['rm2','「안정기 제거」 표시가 있는 등은 지금 쓰는 등기구에 달 수 있는지 어떻게 확인하나요?']],
+ dr:[['dr1','「직결」이라고 적혀 있어요. 이 표시는 무슨 뜻인가요?'],['dr2','「직결」 표시면 안정기를 어떻게 해야 하나요?']],
+ co:[['co1','「안정기 호환」이라고 적혀 있어요. 이 표시면 안정기를 어떻게 해야 하나요?'],['co2','지금 달린 안정기와 맞는지는 어떻게 확인하나요?']],
+ no:[['no1','상자와 설명서에서 안정기에 대한 표시를 못 찾았어요. 어디를 보면 되나요?'],['no2','표시를 못 찾았는데, 지금 쓰는 등기구에 달 수 있는지 어떻게 확인하나요?']]
+};
+const COMMON=['cm1','바꾸는 일을 업체에 맡기려면 무엇을 알려 드리면 되나요?'];
+const Q={};G.forEach(g=>g[1].forEach(q=>Q[q[0]]=q[1]));
+let st={sel:[],mine:[],asked:[],view:'pick',muted:false};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.sel)&&Array.isArray(v.mine)&&Array.isArray(v.asked))st=Object.assign(st,v);}catch(e){}
+st.sel=st.sel.filter(id=>Q[id]);st.mine=st.mine.filter(m=>m&&typeof m.t==='string');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+
+let ac=null;
+function beep(f,d,type){if(st.muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function sparks(x,y,n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';const a=Math.random()*Math.PI*2,r=30+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),700);}}
+let tt=0;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),1600);}
+
+// 한 장에 실릴 물음: 고른 말마다 정해 둔 물음(화면 순서대로) + 맡길 때 물음 하나 + 내가 적은 것 가운데 고른 것
+function picked(){const P=[];G.forEach(g=>g[1].forEach(q=>{if(st.sel.includes(q[0]))P.push(q);}));return P;}
+function lines(){const L=[];const P=picked();P.forEach(p=>ASK[p[0]].forEach(q=>L.push({k:q[0],t:q[1]})));if(P.length)L.push({k:COMMON[0],t:COMMON[1]});st.mine.forEach((m,i)=>{if(m.on)L.push({k:'m:'+m.t,t:m.t});});return L;}
+function text(){const P=picked();return (P.length?'등 상자·설명서에서 본 말: '+P.map(p=>p[1]).join(', ')+'\n':'')+'파는 곳·업체에 물어볼 것\n'+lines().map((l,i)=>(i+1)+'. '+l.t).join('\n');}
+function row(cls,on,mark,t,ds){const li=document.createElement('li');li.className=(on?'on':'');for(const k in ds)li.dataset[k]=ds[k];
+  const b=document.createElement('span');b.className='box';b.textContent=mark;const s=document.createElement('span');s.className='t';s.textContent=t;li.append(b,s);return li;}
+
+function render(){
+  $('mute').textContent=st.muted?'🔇':'🔊';
+  const pick=st.view!=='page'||!lines().length;
+  $('pick').classList.toggle('hide',!pick);$('page').classList.toggle('hide',pick);
+  if(pick){const box=$('groups');box.innerHTML='';
+    G.forEach(g=>{const h=document.createElement('h2');h.textContent=g[0];const ul=document.createElement('ul');
+      g[1].forEach(q=>{const on=st.sel.includes(q[0]);ul.appendChild(row('',on,on?'✓':'',q[1],{id:q[0]}));});box.append(h,ul);});
+    if(st.mine.length){const h=document.createElement('h2');h.textContent='내가 적은 물음';const ul=document.createElement('ul');
+      st.mine.forEach((m,i)=>ul.appendChild(row('',m.on,m.on?'✓':'',m.t,{mine:i})));box.append(h,ul);}
+    const n=st.sel.length+st.mine.filter(m=>m.on).length,all=Object.keys(Q).length+st.mine.length;
+    $('prog').textContent=n+'개 골랐어요';$('fill').style.width=(all?n/all*100:0)+'%';
+  }else{const ul=$('sheet');ul.innerHTML='';const L=lines();
+    L.forEach((l,i)=>{const on=st.asked.includes(l.k);ul.appendChild(row('',on,on?'✓':String(i+1),l.t,{k:l.k,n:i+1}));});
+    const a=L.filter(l=>st.asked.includes(l.k)).length;
+    $('prog2').textContent=a+' / '+L.length+' 물어봄'+(a<L.length?' · '+(L.length-a)+'개 남음':'');
+    $('done').classList.toggle('hide',a!==L.length);}
+}
+function pop(li,on){if(on){beep(880,.12);buzz(15);const r=li.getBoundingClientRect();sparks(r.left+32,r.top+r.height/2,8);}else beep(330,.08,'triangle');}
+
+$('groups').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;let on;
+  if(li.dataset.id){const id=li.dataset.id,i=st.sel.indexOf(id);if(i<0)st.sel.push(id);else st.sel.splice(i,1);on=i<0;}
+  else{const m=st.mine[+li.dataset.mine];m.on=!m.on;on=m.on;}
+  const r=li.getBoundingClientRect();save();render();pop({getBoundingClientRect:()=>r},on);});
+$('add').onclick=()=>{const t=$('own').value.replace(/\s+/g,' ').trim();if(!t||st.mine.length>=20||st.mine.some(m=>m.t===t)){$('own').focus();beep(220,.12,'square');return;}
+  st.mine.push({t,on:true});$('own').value='';save();render();beep(660,.12);};
+$('own').addEventListener('keydown',e=>{if(e.key==='Enter')$('add').click();});
+$('make').onclick=()=>{if(!lines().length){beep(220,.12,'square');toast('본 말을 하나 이상 골라 주세요');return;}
+  st.view='page';save();render();scrollTo(0,0);beep(660,.12);setTimeout(()=>beep(990,.2),120);sparks(innerWidth/2,innerHeight/3,20);};
+$('sheet').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const k=li.dataset.k,i=st.asked.indexOf(k);if(i<0)st.asked.push(k);else st.asked.splice(i,1);
+  const r=li.getBoundingClientRect();save();render();pop({getBoundingClientRect:()=>r},i<0);
+  const L=lines();if(i<0&&L.every(l=>st.asked.includes(l.k))){setTimeout(()=>{beep(660,.12);setTimeout(()=>beep(990,.25),120);},120);sparks(innerWidth/2,innerHeight/2,24);}});
+$('copy').onclick=()=>{const t=text();const ok=()=>{toast('복사했어요');beep(880,.12);},no=()=>{toast('복사가 막혔어요. 화면을 길게 눌러 복사하세요');beep(220,.12,'square');};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no);return;}}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();r?ok():no();}catch(e){no();}};
+$('back').onclick=()=>{st.view='pick';save();render();scrollTo(0,0);beep(440,.1);};
+$('reset').onclick=()=>{st.sel=[];st.mine=[];st.asked=[];st.view='pick';save();render();scrollTo(0,0);beep(440,.1);};
+$('mute').onclick=()=>{st.muted=!st.muted;save();render();if(!st.muted)beep(660,.08);};
+
+window.__game={state:()=>JSON.parse(JSON.stringify(st)),lines,text,picked};
+render();
+})();
+</script>
+</body>
+</html>
