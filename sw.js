@@ -2,7 +2,7 @@
 // (the game changes often); the cache only answers when the network does not. Query strings (index.html's ?v=
 // cache-busting stamp) are dropped from cache keys so the cache keeps one copy of each file.
 // __BUILD__ is replaced by web/build.mjs on every build; a new value makes the browser install a new worker.
-const CACHE = 'edd-v3.36-f74ccef8';
+const CACHE = 'edd-v3.36-021e7e88';
 const FILES = ['./', 'index.html', 'electric_demon_defense_v2.2.html', 'privacy.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
@@ -20,6 +20,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // Folder games (games/<folder>/assets/, e.g. electron-vn: 164 pictures + 383 voice lines, about 38MB) are left to the
+  // browser's own cache: copying them here would fill the phone's storage, and a voice file arrives in pieces (206),
+  // which this cache cannot keep anyway.
+  if (/\/games\/[^/]+\/assets\//.test(url.pathname)) return;
   url.search = '';
   const key = url.href;
   e.respondWith(fetch(req).then(res => {
