@@ -27,22 +27,25 @@ const shortsScreen = phone(
   `<rect x="14" y="30" width="192" height="320" rx="10" fill="#2a3442"/>` +
   `<polygon points="96,150 96,200 136,175" fill="#fff" opacity=".35"/>` +
   [120, 170, 220, 270].map(y => `<circle cx="186" cy="${y}" r="10" fill="#fff" opacity=".55"/>`).join('') +
-  `<rect x="22" y="282" width="150" height="42" rx="21" fill="#fff03a"/>` +
-  `<circle cx="44" cy="303" r="14" fill="#7a5a3a"/><text x="64" y="311" font-size="21" font-weight="900" fill="#151515">전기기사단</text>` +
+  `<rect x="22" y="282" width="164" height="42" rx="21" fill="#fff03a"/>` +
+  `<circle cx="44" cy="303" r="14" fill="#7a5a3a"/><text x="64" y="310" font-size="18" font-weight="900" fill="#151515">전기기사단장</text>` +
   `<rect x="24" y="332" width="120" height="8" rx="4" fill="#fff" opacity=".4"/>` +
   tap(44, 303));
 
-// 2번: 채널 화면. 소개 아래 파란 링크를 누른다
+// 2번: 채널 화면에서 '…외 링크 2개'를 누르면 아래에서 '링크' 창이 올라온다. 그 안의 '전기게임 바로가기'를 누른다
 const channelScreen = phone(
-  `<rect x="14" y="30" width="192" height="64" rx="10" fill="#8a1c1c"/>` +
-  `<circle cx="48" cy="122" r="24" fill="#7a5a3a"/><text x="82" y="118" font-size="20" font-weight="900" fill="#151515">전기기사단</text>` +
-  `<rect x="82" y="128" width="90" height="8" rx="4" fill="#ccc"/>` +
-  `<rect x="26" y="162" width="160" height="8" rx="4" fill="#ddd"/>` +
-  `<rect x="20" y="182" width="180" height="40" rx="8" fill="#fff03a"/>` +
-  `<text x="30" y="209" font-size="17" font-weight="700" fill="#065fd4">github.io/…</text>` +
-  `<rect x="26" y="238" width="168" height="34" rx="17" fill="#151515"/>` +
-  `<rect x="26" y="290" width="76" height="50" rx="6" fill="#ddd"/><rect x="118" y="290" width="76" height="50" rx="6" fill="#ddd"/>` +
-  tap(176, 202));
+  `<rect x="14" y="30" width="192" height="320" rx="10" fill="#0f0f0f"/>` +
+  `<rect x="22" y="40" width="176" height="40" rx="6" fill="#3a2350"/>` +
+  `<circle cx="44" cy="106" r="18" fill="#7a5a3a"/><text x="70" y="104" font-size="15" font-weight="900" fill="#fff">전기기사단장</text>` +
+  `<text x="70" y="122" font-size="10" fill="#aaa">blog.naver… 외 링크 2개</text>` +
+  `<rect x="14" y="146" width="192" height="204" rx="12" fill="#262626"/>` +
+  `<rect x="94" y="154" width="32" height="4" rx="2" fill="#666"/>` +
+  `<text x="26" y="182" font-size="15" font-weight="900" fill="#fff">링크</text>` +
+  `<text x="30" y="214" font-size="13" fill="#ddd">블로그</text>` +
+  `<text x="30" y="246" font-size="13" fill="#ddd">인스타그램</text>` +
+  `<rect x="20" y="266" width="180" height="40" rx="8" fill="#fff03a"/>` +
+  `<text x="28" y="292" font-size="15" font-weight="900" fill="#151515">⚡전기게임 바로가기</text>` +
+  tap(180, 286));
 
 // 3번: 게임 모음 화면. 아무 게임이나 누른다
 const hubScreen = phone(
@@ -74,11 +77,11 @@ const ending = { blog: '⚡ 전기 미니게임 모음', url: SHOW_URL };
 
 // A. 휴대폰으로 유튜브를 보는 사람용 (QR을 찍을 수 없는 경우)
 const a = {
-  top: [{ text: '{c:전기게임} **들어오는 법**', size: 0.82 }, { text: '{y:딱 세 번만 누르세요}', size: 0.62 }],
+  top: [{ text: '{c:전기게임} **들어오는 법**', size: 0.82 }, { text: '{y:채널에 바로가기가 있어요}', size: 0.62 }],
   figure_html: stepCss + `<div class="steps">` +
-    step(1, shortsScreen, '<span class="r">채널 이름</span>', '영상 아래<br>‘전기기사단’을 누르세요') +
-    step(2, channelScreen, '<span class="r">파란 주소</span>', '채널 소개 밑<br>파란 글씨를 누르세요') +
-    step(3, hubScreen, '<span class="r">게임 고르기</span>', '마음에 드는 걸<br>누르면 바로 시작') +
+    step(1, shortsScreen, '<span class="r">채널 들어오기</span>', '영상 아래<br>‘전기기사단장’을 누르세요') +
+    step(2, channelScreen, '<span class="r">바로가기</span>', '채널에서 ‘링크’를 누르고<br>‘전기게임 바로가기’를 누르세요') +
+    step(3, hubScreen, '<span class="r">골라서 하기</span>', '게임이 여러 개 나와요<br>하고 싶은 걸 누르면 끝') +
     `</div>`,
   bottom: ['설치·가입·돈 {y:전부 없어요}', '**폰만 있으면 됩니다**'],
   step_gap: 2.2,
@@ -118,7 +121,7 @@ const c = {
     `<div style="border-top:4px dashed #b9b2a3"></div>` +
     `<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-align:left">` +
     `<div style="font-size:44px;font-weight:900"><span class="r">카메라가 안 되면</span></div>` +
-    `<div style="font-size:40px;font-weight:700;line-height:1.45">유튜브 <b>‘전기기사단’</b> 채널 → 파란 주소<br>네이버 블로그 <b>‘전기기사단’</b> → 맨 위 공지</div>` +
+    `<div style="font-size:40px;font-weight:700;line-height:1.45">유튜브 <b>‘전기기사단장’</b> 채널 → 전기게임 바로가기<br>네이버 블로그 <b>‘전기기사단’</b> → 맨 위 공지</div>` +
     `</div></div>`,
   bottom: ['설치·가입·돈 {y:전부 없어요}'],
   ending,
@@ -128,9 +131,9 @@ const c = {
 const d = {
   ...a,
   figure_html: stepCss + `<div class="steps">` +
-    step(1, shortsScreen, '<span class="r">계정 이름</span>', '영상 아래<br>이름을 누르세요') +
-    step(2, channelScreen, '<span class="r">파란 링크</span>', '프로필 소개 밑<br>파란 글씨를 누르세요') +
-    step(3, hubScreen, '<span class="r">게임 고르기</span>', '마음에 드는 걸<br>누르면 바로 시작') +
+    step(1, shortsScreen, '<span class="r">프로필 들어오기</span>', '영상 아래<br>계정 이름을 누르세요') +
+    step(2, channelScreen, '<span class="r">바로가기</span>', '프로필의 링크를 누르고<br>‘전기게임 바로가기’를 누르세요') +
+    step(3, hubScreen, '<span class="r">골라서 하기</span>', '게임이 여러 개 나와요<br>하고 싶은 걸 누르면 끝') +
     `</div>`,
 };
 
