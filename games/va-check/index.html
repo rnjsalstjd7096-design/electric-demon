@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10202e">
+<title>몇 VA면 될까?: 이름표 두 칸 비교 v0.1</title>
+<style>
+:root{--bg:#10202e;--card:#1b3245;--line:#2f5470;--ink:#f4f8fb;--dim:#b9cad8;--ok:#3ddc84;--key:#ffd23f;--warn:#ff8a65;--dev:#5fb4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:20px;line-height:1.45}
+body{min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 14px max(96px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 56px;min-height:48px}
+h1{font-size:24px;margin:0;line-height:1.2}
+#mute{position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;z-index:5}
+.note{background:#0b1823;border-left:5px solid var(--key);padding:10px 12px;border-radius:8px;margin:8px 0;font-size:19px;word-break:keep-all;overflow-wrap:anywhere}
+.note b{color:var(--key)}
+.note a{color:var(--dev)}
+h2{font-size:21px;margin:16px 0 6px;color:var(--key)}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}
+.row input{min-width:0}
+input{min-height:56px;font-size:20px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#0b1823;color:var(--ink)}
+input::placeholder{color:#7f97ab}
+.nm{flex:1 1 50%}
+.num{flex:1 1 40%;text-align:right}
+.unit{flex:0 0 auto;font-weight:700;color:var(--dim);min-width:34px}
+.del{flex:0 0 48px;height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--dim);font-size:22px}
+.btn{display:block;width:100%;min-height:60px;margin:10px 0;border:0;border-radius:14px;font-size:22px;font-weight:700;background:var(--key);color:#1a1a1a}
+.btn.sub{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;font-size:20px}
+#sum{font-size:22px;font-weight:700;margin:6px 0;text-align:right}
+#bars{display:flex;gap:14px;align-items:flex-end;height:200px;margin:14px 0 4px;padding:0 6px;border-bottom:3px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar{width:100%;max-width:120px;border-radius:10px 10px 0 0;height:0;transition:height .3s}
+#bd{background:var(--dev)}#bv{background:var(--key)}
+#bd.over{background:var(--warn)}
+.labs{display:flex;gap:14px;padding:0 6px}
+.labs div{flex:1;text-align:center;font-size:17px;color:var(--dim);word-break:keep-all}
+.labs b{display:block;font-size:20px;color:var(--ink)}
+#verdict{margin:12px 0;padding:14px;border-radius:14px;font-size:22px;font-weight:800;text-align:center;background:var(--card);border:2px solid var(--line);word-break:keep-all}
+#verdict.over{background:#4a1f14;border-color:var(--warn);color:#ffd0c2}
+#verdict.fit{background:#173d2b;border-color:var(--ok)}
+#verdict.pop{animation:pp .3s}
+@keyframes pp{50%{transform:scale(1.04)}}
+.hide{display:none!important}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--key);pointer-events:none;z-index:9;animation:fly .6s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+</style>
+<meta name="description" content="쓸 기기 이름표 W를 적으면 합계가 나오고 변압기(도란스) 이름표 VA와 막대 둘로 나란히 비교하는 도구. 기기 합계가 더 크면 모자라다고 알려 주고, 여유 %·법 조항은 넣지 않음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/va-check/"><meta property="og:title" content="몇 VA면 될까?: 이름표 두 칸 비교"><meta property="og:description" content="쓸 기기 이름표 W를 적으면 합계가 나오고 변압기(도란스) 이름표 VA와 막대 둘로 나란히 비교하는 도구. 기기 합계가 더 크면 모자라다고 알려 주고, 여유 %·법 조항은 넣지 않음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;right:8px;top:max(8px,env(safe-area-inset-top));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="몇 VA면 될까?: 이름표 두 칸 비교",D="쓸 기기 이름표 W를 적으면 합계가 나오고 변압기(도란스) 이름표 VA와 막대 둘로 나란히 비교하는 도구. 기기 합계가 더 크면 모자라다고 알려 주고, 여유 %·법 조항은 넣지 않음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/va-check/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<button id="mute" aria-label="소리 켜기/끄기">🔊</button>
+<header><h1>🔌 몇 VA면 될까?<br><small style="font-size:17px;font-weight:500;color:var(--dim)">이름표 두 칸 비교</small></h1></header>
+
+<div class="note">기기와 변압기(도란스)의 <b>이름표 숫자를 적어 보세요.</b> 두 막대가 나란히 나옵니다.</div>
+
+<h2>① 쓸 기기 이름표 (W)</h2>
+<div id="rows"></div>
+<button class="btn sub" id="add">기기 하나 더 적기</button>
+<div id="sum">기기 합계 0 W</div>
+
+<h2>② 변압기 이름표 (VA)</h2>
+<div class="row"><input id="va" class="num" inputmode="numeric" maxlength="6" placeholder="변압기 VA 숫자" aria-label="변압기 VA"><span class="unit">VA</span></div>
+
+<div id="bars"><div class="col"><div class="bar" id="bd"></div></div><div class="col"><div class="bar" id="bv"></div></div></div>
+<div class="labs"><div>기기 합계<b id="ld">0 W</b></div><div>변압기<b id="lv">0 VA</b></div></div>
+
+<div id="verdict">기기 W와 변압기 VA를 적어 주세요</div>
+
+<div class="note">열 나는 기기·모터 기기는 <b>여유가 더 필요할 수 있어요 — 설명서 확인</b></div>
+<div class="note">W(와트)와 VA(볼트암페어)는 <b>같은 단위가 아니에요.</b> 여기서는 이름표 숫자를 나란히 놓아 볼 뿐이에요.</div>
+<div class="note">쓰다가 탄 냄새가 나면 <b>바로 쓰기를 멈추세요.</b> 할 일은 블로그 글 「집에서 쓰는 변압기에서 탄 냄새가 날 때」에 적었어요. <a href="https://blog.naver.com/mms7096" target="_blank" rel="noopener">블로그 전기기사단</a></div>
+<button class="btn sub" id="reset">처음부터 다시</button>
+
+<script>
+(()=>{
+const KEY='va-check.save.v1',MAXR=10;
+// 숫자는 사람이 적은 이름표 숫자만 쓴다. 여유 %·법 조항·제품 이름은 넣지 않는다.
+let st={rows:[{n:'',w:''},{n:'',w:''}],va:'',muted:false};
+const clean=v=>String(v==null?'':v).replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,6);
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(v&&Array.isArray(v.rows)){st.rows=v.rows.filter(r=>r&&typeof r==='object').slice(0,MAXR).map(r=>({n:typeof r.n==='string'?r.n.slice(0,30):'',w:clean(r.w)}));
+    if(!st.rows.length)st.rows=[{n:'',w:''}];st.va=clean(v.va);st.muted=!!v.muted;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ko-KR');
+
+let ac=null;
+function beep(f,d,type){if(st.muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function sparks(x,y,n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';const a=Math.random()*Math.PI*2,r=30+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),700);}}
+
+const total=()=>st.rows.reduce((a,r)=>a+(+r.w||0),0);
+const va=()=>+st.va||0;
+// 'none' 아직 덜 적음 · 'over' 기기 합계가 더 큼 · 'fit' 기기 합계가 같거나 작음
+function verdict(){const t=total(),v=va();if(!t||!v)return 'none';return t>v?'over':'fit';}
+
+function drawRows(){const box=$('rows');box.innerHTML='';
+  st.rows.forEach((r,i)=>{const d=document.createElement('div');d.className='row';
+    const n=document.createElement('input');n.className='nm';n.type='text';n.maxLength=30;n.placeholder='기기 '+(i+1)+' 이름';n.value=r.n;n.dataset.i=i;n.dataset.f='n';n.setAttribute('aria-label','기기 '+(i+1)+' 이름');
+    const w=document.createElement('input');w.className='num';w.inputMode='numeric';w.maxLength=6;w.placeholder='W 숫자';w.value=r.w;w.dataset.i=i;w.dataset.f='w';w.setAttribute('aria-label','기기 '+(i+1)+' W');
+    const u=document.createElement('span');u.className='unit';u.textContent='W';
+    const x=document.createElement('button');x.className='del';x.textContent='✕';x.dataset.del=i;x.setAttribute('aria-label','기기 '+(i+1)+' 지우기');
+    d.append(n,w,u,x);box.appendChild(d);});
+  $('add').classList.toggle('hide',st.rows.length>=MAXR);}
+
+let last=null;
+function update(){
+  $('mute').textContent=st.muted?'🔇':'🔊';
+  const t=total(),v=va(),m=Math.max(t,v,1),k=verdict();
+  $('sum').textContent='기기 합계 '+fmt(t)+' W';
+  $('ld').textContent=fmt(t)+' W';$('lv').textContent=fmt(v)+' VA';
+  $('bd').style.height=(t/m*100)+'%';$('bv').style.height=(v/m*100)+'%';
+  $('bd').classList.toggle('over',k==='over');
+  const el=$('verdict');el.className=k==='none'?'':k;
+  el.textContent=k==='over'?'⚠️ 이 변압기로는 모자라요':k==='fit'?'숫자로는 기기 합계가 변압기 이름표보다 작아요':'기기 W와 변압기 VA를 적어 주세요';
+  if(last!==null&&k!==last&&k!=='none'){el.classList.add('pop');const r=el.getBoundingClientRect();
+    if(k==='over'){beep(220,.25,'square');buzz([40,60,40]);}
+    else{beep(660,.12);setTimeout(()=>beep(990,.2),120);buzz(20);sparks(r.left+r.width/2,r.top+r.height/2,18);}}
+  last=k;}
+
+$('rows').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i;if(!st.rows[i])return;
+  if(t.dataset.f==='w'){const c=clean(t.value);if(c!==t.value)t.value=c;st.rows[i].w=c;}else st.rows[i].n=t.value.slice(0,30);
+  save();update();});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=+b.dataset.del;
+  st.rows.splice(i,1);if(!st.rows.length)st.rows.push({n:'',w:''});save();drawRows();update();beep(330,.08,'triangle');});
+$('va').addEventListener('input',e=>{const c=clean(e.target.value);if(c!==e.target.value)e.target.value=c;st.va=c;save();update();});
+$('add').onclick=()=>{if(st.rows.length>=MAXR)return;st.rows.push({n:'',w:''});save();drawRows();update();beep(660,.1);};
+$('reset').onclick=()=>{st.rows=[{n:'',w:''},{n:'',w:''}];st.va='';save();drawRows();$('va').value='';last=null;update();scrollTo(0,0);beep(440,.1);};
+$('mute').onclick=()=>{st.muted=!st.muted;save();update();if(!st.muted)beep(660,.08);};
+
+window.__game={state:()=>JSON.parse(JSON.stringify(st)),total,va,verdict};
+drawRows();$('va').value=st.va;update();
+})();
+</script>
+</body>
+</html>
