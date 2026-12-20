@@ -124,7 +124,17 @@ const c = {
   ending,
 };
 
-for (const [name, spec] of Object.entries({ 'a-phone': a, 'b-qr': b, 'c-card': c })) {
+// D. 인스타 릴스용: 쇼츠 1과 같지만 '채널' 대신 인스타 용어(계정 이름, 프로필 링크)
+const d = {
+  ...a,
+  figure_html: stepCss + `<div class="steps">` +
+    step(1, shortsScreen, '<span class="r">계정 이름</span>', '영상 아래<br>이름을 누르세요') +
+    step(2, channelScreen, '<span class="r">파란 링크</span>', '프로필 소개 밑<br>파란 글씨를 누르세요') +
+    step(3, hubScreen, '<span class="r">게임 고르기</span>', '마음에 드는 걸<br>누르면 바로 시작') +
+    `</div>`,
+};
+
+for (const [name, spec] of Object.entries({ 'a-phone': a, 'b-qr': b, 'c-card': c, 'd-reels': d })) {
   writeFileSync(join(here, `${name}.json`), JSON.stringify(spec, null, 2));
 }
 console.log('specs written');
