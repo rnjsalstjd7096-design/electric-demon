@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>끙차 밀어!: 자재 상자 제자리 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1c1f2b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30364a;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:19px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#aab3c8;text-align:center}
+#cnt{font-size:20px;font-weight:900;text-align:center;margin:2px 0}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{display:grid;gap:2px;width:min(100%,360px,calc(100vh - 340px));aspect-ratio:1;background:#2a3040;border-radius:12px;padding:4px}
+.c{border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:min(6.5vw,28px);background:#cfc6b3;min-width:0;min-height:0;overflow:hidden;line-height:1}
+.c.w{background:#4a5060}
+.c.t{background:#ffe27a;box-shadow:inset 0 0 0 4px #e0a800}
+.c.ok{background:#7dff9b}
+.c.s1{background:#9fd0ff}.c.s2{background:#ffe27a}.c.s3{background:#ffb070}.c.s4{background:#ff6a5a}
+.c.pop{animation:pop .45s}
+.c.ans{outline:4px dashed #ff2a1a;outline-offset:-4px}
+@keyframes pop{0%{transform:scale(1.3);filter:brightness(1.7)}100%{transform:scale(1)}}
+#pad{display:flex;gap:6px;margin-top:4px}
+#pad button{flex:1;height:64px;border:0;border-radius:14px;background:#6aa8ff;color:#111;font-size:30px;font-weight:900;font-family:inherit}
+#row2{display:flex;gap:6px;margin-top:6px}
+#row2 button{flex:1;height:52px;border:0;border-radius:14px;background:#30364a;color:#fff;font-size:18px;font-weight:900;font-family:inherit}
+#row2 button:disabled{color:#6b7286}
+#msg{height:52px;font-size:19px;font-weight:700;text-align:center;line-height:1.3;padding-top:4px}
+#card{display:none;position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:#2a3040;border-top:4px solid #ffd84a;border-radius:16px 16px 0 0;padding:12px 12px 16px;text-align:center;box-shadow:0 -6px 20px rgba(0,0,0,.6)}
+#card p{font-size:20px;margin:4px 0 8px;line-height:1.35}
+#card button{display:block;width:100%;height:60px;margin-top:8px;border:0;border-radius:14px;font-size:22px;font-weight:900;font-family:inherit;color:#111}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2a3040;border-radius:12px;padding:10px;font-size:20px!important}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+</style>
+<meta name="description" content="자재창고에서 화살표로 사람을 움직여 상자를 밀어 노란 자리에 다 넣는 퍼즐. 당길 수는 없고 늘 풀 수 있는 판. 무르기 3번, 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/crate-push/"><meta property="og:title" content="끙차 밀어!: 자재 상자 제자리 퍼즐"><meta property="og:description" content="자재창고에서 화살표로 사람을 움직여 상자를 밀어 노란 자리에 다 넣는 퍼즐. 당길 수는 없고 늘 풀 수 있는 판. 무르기 3번, 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="끙차 밀어!: 자재 상자 제자리 퍼즐",D="자재창고에서 화살표로 사람을 움직여 상자를 밀어 노란 자리에 다 넣는 퍼즐. 당길 수는 없고 늘 풀 수 있는 판. 무르기 3번, 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/crate-push/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp">❤️❤️❤️</span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule"></div>
+  <div id="best"></div>
+  <div id="cnt"></div>
+  <div id="wrap"><div id="board"></div></div>
+  <div id="pad"><button data-d="L" aria-label="왼쪽">⬅️</button><button data-d="U" aria-label="위">⬆️</button><button data-d="D" aria-label="아래">⬇️</button><button data-d="R" aria-label="오른쪽">➡️</button></div>
+  <div id="row2"><button id="undo"></button><button id="reset"></button></div>
+  <div id="msg"></div>
+</div>
+<div id="card"><p id="ct"></p><div id="cb"></div></div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var MODE=1;   // 1 = 상자를 노란 자리에 다 밀어 넣기 · 2 = 신호 따라 상자 밑 새는 곳 밟기
+var KEY=(MODE===2?'crate-leak':'crate-push')+'.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+var TIPS=MODE===2?['누전차단기가 자꾸 떨어지는 건 어딘가 전기가 새고 있다는 신호일 수 있어요.','누전차단기를 일반 차단기로 바꾸면 떨어지는 건 멈춰도, 새는 전기는 그대로일 수 있어요. 신호만 꺼지는 거예요.','자꾸 떨어지는 뿌레카(차단기)는 다시 올려 보지 말고 전기 업체에 점검을 맡기세요.','타는 냄새가 나거나 불꽃·연기가 보이면 그 자리를 피하고 119에 알리세요.']
+ :['전기 일은 손대기 전에 분전반 뿌레카(차단기)부터 내리고, 검전기로 전기가 없는지 한 번 더 확인!','어떤 선이 어디 물렸는지 헷갈리면 풀기 전에 사진부터 찍어 두세요.','스위치만 끈다고 전기가 끊긴 게 아니에요. 열기 전에 분전반 뿌레카(차단기)부터 내리세요.'];
+var DIR={L:-1,R:1,U:0,D:0},G={lv:0,hp:3,score:0,N:7,wall:[],tg:[],box:[],p:0,start:null,left:0,hist:[],undos:3,leak:-1,seen:{},lock:false,over:false,prevBest:0,lastNeed:0,pops:[],timer:0,reveal:false};
+function dv(d){return d==='L'?-1:d==='R'?1:d==='U'?-G.N:G.N;}
+function floor(i){return i>=0&&i<G.N*G.N&&!G.wall[i];}
+function hasBox(i){return G.box.indexOf(i)>=0;}
+function bfs(from,block){var N=G.N,dist={},q=[from];dist[from]=0;while(q.length){var x=q.shift();[-1,1,-N,N].forEach(function(d){var y=x+d;if(Math.abs(d)===1&&Math.floor(y/N)!==Math.floor(x/N))return;if(floor(y)&&dist[y]===undefined&&!(block&&block.indexOf(y)>=0)){dist[y]=dist[x]+1;q.push(y);}});}return dist;}
+function room(){
+  var N=G.N,i,r,c;G.wall=[];for(i=0;i<N*N;i++){r=Math.floor(i/N);c=i%N;G.wall.push(r===0||c===0||r===N-1||c===N-1||Math.random()<.1);}
+  var fl=[];for(i=0;i<N*N;i++)if(!G.wall[i])fl.push(i);if(fl.length<8)return null;
+  var d=bfs(fl[0]);if(Object.keys(d).length!==fl.length)return null;return fl;
+}
+function gen1(){
+  var lv=G.lv,K=lv<1?2:lv<3?3:4,best=null,bs=-1;G.N=lv<2?7:8;
+  for(var tr=0;tr<400&&!(best&&tr>60);tr++){
+    var fl=room();if(!fl)continue;
+    var sh=fl.slice().sort(function(){return Math.random()-.5;});
+    var tg=sh.slice(0,K),box=tg.slice(),p=sh[K],moves=0,S=40+lv*10,k;
+    for(k=0;k<S*4&&moves<S;k++){
+      var ds=['L','R','U','D'][rnd(4)],d=dv(ds),nx=p+d;
+      if((ds==='L'||ds==='R')&&Math.floor(nx/G.N)!==Math.floor(p/G.N))continue;
+      if(!floor(nx)||box.indexOf(nx)>=0)continue;
+      var bi=box.indexOf(p-d);
+      if(bi>=0&&Math.random()<.85)box[bi]=p;
+      p=nx;moves++;
+    }
+    var sc=0,ok=moves>=S;box.forEach(function(b,i){var dd=Math.abs(b%G.N-tg[i]%G.N)+Math.abs(Math.floor(b/G.N)-Math.floor(tg[i]/G.N));if(dd<2||tg.indexOf(b)>=0)ok=false;sc+=dd;});
+    if(!ok)continue;
+    var wall=G.wall.slice();if(sc>bs){bs=sc;best={wall:wall,tg:tg,box:box,p:p,moves:moves};}
+  }
+  G.wall=best.wall;G.tg=best.tg;G.box=best.box;G.p=best.p;G.left=Math.min(best.moves,bs*5+10)+(lv<2?20:lv<4?14:10);
+}
+function gen2(){
+  var lv=G.lv,K=lv<1?3:lv<3?4:5;G.N=lv<2?7:8;
+  for(var tr=0;tr<400;tr++){
+    var fl=room();if(!fl)continue;
+    var sh=fl.slice().sort(function(){return Math.random()-.5;});
+    var box=sh.slice(0,K),p=sh[K];G.box=box;G.tg=[];
+    var dist=bfs(p,box),cs=[];
+    box.forEach(function(b){var bd=99;[[-1,1],[1,-1],[-G.N,G.N],[G.N,-G.N]].forEach(function(pr){var from=b+pr[0],to=b+pr[1];
+      if(Math.abs(pr[0])===1&&(Math.floor(from/G.N)!==Math.floor(b/G.N)||Math.floor(to/G.N)!==Math.floor(b/G.N)))return;
+      if(dist[from]!==undefined&&floor(to)&&box.indexOf(to)<0&&dist[from]+1<bd)bd=dist[from]+1;});if(bd<99)cs.push([b,bd]);});
+    if(!cs.length)continue;
+    var pick=cs[rnd(cs.length)];if(pick[1]<4)continue;
+    G.leak=pick[0];G.p=p;G.left=pick[1]+(lv<2?16:lv<4?12:9);G.seen={};return;
+  }
+}
+function heat(i){var d=Math.abs(i%G.N-G.leak%G.N)+Math.abs(Math.floor(i/G.N)-Math.floor(G.leak/G.N));return d<=1?4:d===2?3:d<=4?2:1;}
+var HN={4:'🔴 바로 옆!',3:'🟠 가까움',2:'🟡 조금 멂',1:'🔵 멂'};
+function deal(){
+  if(MODE===2)gen2();else gen1();
+  G.start={box:G.box.slice(),p:G.p,left:G.left};G.hist=[];G.pops=[];G.undos=3;G.lock=false;
+  if(MODE===2)G.seen[G.p]=heat(G.p);
+  $('card').style.display='none';render();
+  say(G.lv===0&&G.score===0?(MODE===2?'화살표로 걸어 보세요. 발밑 색이 빨갈수록 새는 곳과 가까워요':'화살표로 👷를 움직여 📦를 밀어 노란 자리에!'):(MODE===2?'새는 곳은 상자 밑 어딘가! 신호를 따라가세요':'벽에 붙은 상자는 다시 못 빼요. 천천히!'),'#fff');
+}
+function render(){
+  var bd=$('board'),N=G.N,i;bd.style.gridTemplateColumns='repeat('+N+',1fr)';bd.style.gridTemplateRows='repeat('+N+',1fr)';bd.innerHTML='';
+  for(i=0;i<N*N;i++){var d=document.createElement('div'),cl='c',tx='';
+    if(G.wall[i]){cl+=' w';}
+    else{var b=hasBox(i),t=G.tg.indexOf(i)>=0;
+      if(MODE===2&&G.seen[i])cl+=' s'+G.seen[i];
+      if(t)cl+=b?' ok':' t';
+      tx=i===G.p?'👷':b?(t?'✅':'📦'):'';
+      if(MODE===2&&G.reveal&&i===G.leak){cl+=' ans';if(!tx)tx='⚡';}}
+    if(G.pops.indexOf(i)>=0)cl+=' pop';d.className=cl;d.textContent=tx;
+    (function(i){d.addEventListener('click',function(){var df=i-G.p;if(df===-1)mv('L');else if(df===1)mv('R');else if(df===-N)mv('U');else if(df===N)mv('D');});})(i);
+    bd.appendChild(d);}
+  var hs='';for(i=0;i<3;i++)hs+=i<G.hp?'❤️':'🖤';$('hp').textContent=hs;
+  $('sc').textContent=(G.lv+1)+'단계 · 성공 '+G.score;
+  $('best').textContent='최고 '+save.best+'판 · 모두 '+save.total+'판';
+  $('cnt').textContent=MODE===2?'🦶 걸음 '+G.left+'번 · 발밑 '+HN[heat(G.p)]:'🦶 걸음 '+G.left+'번 · 제자리 '+onT()+' / '+G.tg.length;
+  var u=$('undo');u.disabled=G.lock||!G.hist.length||G.undos<=0;u.textContent='↩️ 무르기 ('+G.undos+')';
+  $('reset').textContent='🔄 처음부터 (❤️-1)';$('reset').disabled=G.lock;
+}
+function onT(){var n=0;G.box.forEach(function(b){if(G.tg.indexOf(b)>=0)n++;});return n;}
+function say(t,c){var m=$('msg');m.style.color=c||'#fff';m.textContent=t;}
+function mv(ds){
+  if(G.lock||G.over)return;
+  var d=dv(ds),nx=G.p+d;
+  if((ds==='L'||ds==='R')&&Math.floor(nx/G.N)!==Math.floor(G.p/G.N))return;
+  if(!floor(nx)){tone(160,.08,0,'square');return;}
+  var bi=G.box.indexOf(nx),before=onT();
+  if(bi>=0){var bn=nx+d;if((ds==='L'||ds==='R')&&Math.floor(bn/G.N)!==Math.floor(nx/G.N)){tone(160,.1,0,'square');say('벽이라 안 밀려요','#ffd84a');return;}
+    if(!floor(bn)||hasBox(bn)){tone(160,.1,0,'square');say(hasBox(bn)?'상자 두 개는 한꺼번에 못 밀어요':'벽이라 안 밀려요','#ffd84a');return;}}
+  G.hist.push({box:G.box.slice(),p:G.p,left:G.left,seen:MODE===2?JSON.stringify(G.seen):null});
+  G.pops=[];
+  if(bi>=0){G.box[bi]=nx+d;tone(220,.09,0,'square');G.pops=[nx+d];}else tone(520,.04);
+  G.p=nx;G.left--;
+  if(MODE===2){
+    G.seen[G.p]=heat(G.p);
+    if(G.p===G.leak){G.lock=true;render();tone(660,.12);tone(990,.18,.1);flash();vib(30);return showCard();}
+    render();
+    if(G.left<=0)return fail('걸음이 다 떨어졌어요 · 새는 곳까지 '+(Math.abs(G.p%G.N-G.leak%G.N)+Math.abs(Math.floor(G.p/G.N)-Math.floor(G.leak/G.N)))+'칸',Math.abs(G.p%G.N-G.leak%G.N)+Math.abs(Math.floor(G.p/G.N)-Math.floor(G.leak/G.N)));
+    if(bi>=0)say('끙차! 상자 밑은 '+HN[heat(nx)]+(heat(nx)===4?' · 다른 상자도 밀어 보세요':''),'#ffb070');
+    else say('발밑 '+HN[heat(G.p)],heat(G.p)>=3?'#ffb070':'#9fd0ff');
+    return;
+  }
+  var now=onT();
+  if(now>before){tone(660,.1);tone(990,.14,.08);flash();vib(20);}
+  if(now===G.tg.length)return win();
+  render();
+  if(G.left<=0)return fail('걸음이 다 떨어졌어요 · 상자 '+(G.tg.length-now)+'개만 더 넣었으면 성공',G.tg.length-now);
+  say(now>before?'⭕ 딱! 제자리 '+now+'개':now<before?'자리에서 빠졌어요':'',now>=before?'#7dff9b':'#ffd84a');
+}
+function undo(){if(G.lock||G.over||!G.hist.length||G.undos<=0)return;G.undos--;var h=G.hist.pop();G.box=h.box;G.p=h.p;G.left=h.left;if(h.seen)G.seen=JSON.parse(h.seen);G.pops=[];tone(440,.08);tone(360,.08,.08);render();say('한 걸음 물렀어요','#fff');}
+function reset(){if(G.lock||G.over)return;G.hp--;if(G.hp<=0){G.lastNeed=MODE===2?0:G.tg.length-onT();render();return end();}
+  G.box=G.start.box.slice();G.p=G.start.p;G.left=G.start.left;G.hist=[];G.undos=3;G.pops=[];if(MODE===2){G.seen={};G.seen[G.p]=heat(G.p);}tone(300,.15);render();say('처음 자리로 돌아왔어요 (❤️ 하나 씀)','#ffd84a');}
+function showCard(){
+  var C=['💧 물기 있는 콘센트','📺 오래된 기기','🧵 상한 전선'],c=C[rnd(3)];
+  $('ct').innerHTML='⚡ 상자 밑에서 신호가 가장 세요!<br>후보: <b>'+c+'</b><br><span style="font-size:17px;color:#aab3c8">진짜 원인인지는 점검해 봐야 알아요</span>';
+  var A=[['🧰 업체에 점검 맡기기','#7dff9b',true],['✂️ 누전차단기 떼어 버리기','#ffb0a0',false]];if(Math.random()<.5)A.reverse();
+  var cb=$('cb');cb.innerHTML='';A.forEach(function(a){var b=document.createElement('button');b.textContent=a[0];b.style.background=a[1];b.addEventListener('click',function(){choose(a[2]);});cb.appendChild(b);});
+  $('card').style.display='block';say('찾았다! 어떻게 할까요?','#ffd84a');
+}
+function choose(ok){if(G.over||$('card').style.display==='none')return;$('card').style.display='none';if(ok)win();else fail('신호만 꺼졌어요, 새는 곳은 그대로예요',0);}
+function win(){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();render();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);flash();vib([40,40,80]);
+  say(MODE===2?'🎉 점검 맡김! 걸음 '+G.left+'번 남기고 찾음':'🎉 다 넣었다! 걸음 '+G.left+'번 남기고 성공','#7dff9b');
+  G.timer=setTimeout(function(){G.lv++;deal();},1700);
+}
+function fail(why,need){
+  G.lock=true;G.hp--;G.lastNeed=need;G.reveal=true;render();G.reveal=false;tone(170,.35,0,'sawtooth');vib([60,40,60]);
+  say('❌ '+why,'#ffb0a0');
+  G.timer=setTimeout(function(){if(G.hp<=0)end();else deal();},2400);
+}
+function end(){
+  G.over=true;store();var d=G.prevBest-G.score;
+  $('oh').textContent=MODE===2?'오늘 점검 끝!':'오늘 정리 끝!';
+  $('o1').textContent='성공 '+G.score+'판'+(G.lastNeed>0?(MODE===2?' · 마지막 판은 '+G.lastNeed+'칸 차이였어요':' · 마지막 판은 상자 '+G.lastNeed+'개 남았어요'):'');
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'판! (전 기록 '+G.prevBest+'판)':'최고 기록까지 '+(d+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];
+  $('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+$('rule').textContent=MODE===2?'상자를 밀며 걸어 신호 센 상자 밑을 밟자':'📦를 밀어 노란 자리에 다 넣어요';
+$('again').addEventListener('click',start);$('undo').addEventListener('click',undo);$('reset').addEventListener('click',reset);
+Array.prototype.forEach.call(document.querySelectorAll('#pad button'),function(b){b.addEventListener('click',function(){mv(b.getAttribute('data-d'));});});
+document.addEventListener('keydown',function(e){var m={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(m){e.preventDefault();mv(m);}});
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,mv:mv,undo:undo,reset:reset,choose:choose,start:start,bfs:bfs,sig:function(){return G.wall.map(Number).join('')+'|'+G.box.join(',')+'|'+G.p;}};
+start();
+})();
+</script>
+</body>
+</html>
