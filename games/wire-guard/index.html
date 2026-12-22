@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>전선부터 지켜!: 차단기 크기 고르기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#17212b;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 12px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#2c3b49;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0;line-height:1.25}
+#best{font-size:16px;color:#a9b8c6;text-align:center}
+#job{flex:1;min-height:0;background:#fff;color:#111;border-radius:16px;padding:8px 12px;margin:6px 0;display:flex;flex-direction:column;justify-content:space-evenly}
+#job.good{box-shadow:0 0 0 6px #4be37a;animation:pop .4s}#job.bad{box-shadow:0 0 0 6px #ff5a4a;animation:sh .35s}
+@keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.02)}100%{transform:none}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.t{font-size:20px;font-weight:800;line-height:1.3}
+.t b{font-size:25px}.w b{color:#0a58c2}.u b{color:#b34700}
+.cut{color:#c21a0a;font-weight:900}
+#dev{display:flex;gap:6px;margin-top:3px}
+#dev span{flex:1;background:#ffe9cf;border-radius:10px;text-align:center;font-size:20px;font-weight:900;padding:3px 0;white-space:nowrap}
+#line{border-radius:9px;background:linear-gradient(#ff9a4a,#c85a00);margin-top:4px}
+#bars{position:relative;height:50px;background:#eef1f5;border-radius:8px;overflow:hidden}
+#bars i{position:absolute;left:0;height:21px;border-radius:0 6px 6px 0;font:900 16px/21px system-ui,"Malgun Gothic",sans-serif;color:#fff;padding-left:6px;white-space:nowrap}
+#bw{top:2px;background:#0a58c2}#bu{bottom:2px;background:#b34700}
+#bb{position:absolute;top:0;bottom:0;width:5px;background:#111}
+#msg{min-height:52px;font-size:20px;font-weight:800;text-align:center;line-height:1.28;display:flex;align-items:center;justify-content:center}
+#ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button.o{height:66px;border:0;border-radius:14px;background:#ffd84a;color:#111;font-size:28px;font-weight:900;font-family:inherit}
+button.o small{display:block;font-size:16px;line-height:1}
+#none{width:100%;height:58px;margin-top:8px;border:0;border-radius:14px;background:#9be7ff;color:#111;font-size:21px;font-weight:900;font-family:inherit}
+#next{display:none;width:100%;height:132px;border:0;border-radius:14px;background:#fff;color:#111;font-size:28px;font-weight:900;font-family:inherit}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,12,18,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#2c3b49;border-radius:12px;padding:10px}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900;font-family:inherit}
+</style>
+<meta name="description" content="집마다 전선이 견디는 한계와 기기가 쓰는 양을 견줘 알맞은 차단기를 고르고, 맞는 게 없으면 기기부터 줄이는 12집짜리 고르기 게임. 칸 수는 놀이 숫자. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-guard/"><meta property="og:title" content="전선부터 지켜!: 차단기 크기 고르기"><meta property="og:description" content="집마다 전선이 견디는 한계와 기기가 쓰는 양을 견줘 알맞은 차단기를 고르고, 맞는 게 없으면 기기부터 줄이는 12집짜리 고르기 게임. 칸 수는 놀이 숫자. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="전선부터 지켜!: 차단기 크기 고르기",D="집마다 전선이 견디는 한계와 기기가 쓰는 양을 견줘 알맞은 차단기를 고르고, 맞는 게 없으면 기기부터 줄이는 12집짜리 고르기 게임. 칸 수는 놀이 숫자. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/wire-guard/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp"></span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">쓰는 양 &lt; 차단기 ≤ 전선 한계</div>
+  <div id="best"></div>
+  <div id="job">
+    <div class="t" id="pl"></div>
+    <div class="t w"><span id="wt"></span><div id="line"></div></div>
+    <div class="t u"><span id="ut"></span><div id="dev"></div></div>
+    <div id="bars"><i id="bw"></i><i id="bu"></i><span id="bb"></span></div>
+  </div>
+  <div id="msg"></div>
+  <div id="act"><div id="ops"></div><button id="none">✋ 맞는 게 없다 · 기기부터 줄이기</button></div>
+  <button id="next">다음 집 ▶</button>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='wire-guard.save.v1',save={best:0,total:0},GOAL=12,MAX=16;
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number'&&typeof t.total==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);},ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.5;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function R(a,b){return a+rnd(b-a+1);}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+var PL=['🏠 거실','🍳 부엌','🛏️ 안방','🧺 다용도실','🏪 가게','🔧 작업장','🏕️ 창고','🏢 사무실'],LOW=['💡','📺','🖥️','🌀'],BIG=['❄️','🍚','🧺','🔥'];
+var TIPS=['차단기는 전선을 지키는 안전장치예요. 전선이 한계를 넘기 전에 먼저 끊어 줍니다.','뿌레카(차단기)가 자꾸 떨어진다고 큰 걸로 바꾸면, 전선이 뜨거워져도 안 떨어질 수 있어요.','전선을 여러 가닥 묶어 두거나 둘레가 더우면 열이 잘 안 빠져 더 쉽게 뜨거워져요.','자꾸 떨어지면 용량을 키우기 전에, 기기를 너무 많이 쓰는지·합선이나 누전은 없는지부터 확인!','전선 굵기와 차단기의 정확한 짝은 설비 기준과 제조사 자료로 확인하고, 자격 있는 기술자에게 맡기세요.'];
+var G={n:0,hp:3,score:0,job:null,lock:false,over:false,prevBest:0,timer:0,miss:''};
+function make(){
+  var n=G.n,none=n>=2&&Math.random()<(n<5?.3:.27),cuts=[],cut=0,W,L,ans=0,k=n<2?1:n<6?2:3,i;
+  if(n>=4&&Math.random()<.65){cuts.push('묶인 전선 −2');cut+=2;}
+  if(n>=7&&Math.random()<.5){cuts.push('한여름 −1');cut+=1;}
+  if(none){var e=R(4,9);W=e+cut;L=e+R(1,3);}
+  else{var gap=n<3?R(3,4):R(2,3);L=R(Math.max(3,k),9);W=L+gap+cut;}
+  W=Math.min(W,MAX-1);var eff=W-cut,set=[];
+  if(!none){ans=R(L+1,eff);set.push(ans);}
+  var hi=[],lo=[];for(i=eff+1;i<=MAX;i++)hi.push(i);for(i=Math.max(1,Math.min(L,eff+1)-4);i<L&&i<=eff;i++)lo.push(i);
+  if(cut&&W>eff&&W!==L)set.push(W);            // 깎이기 전 한계 = 함정
+  hi=shuf(hi.filter(function(x){return x<=eff+5&&set.indexOf(x)<0&&x!==L;}));lo=shuf(lo);
+  while(set.length<4&&(hi.length||lo.length)){var a=(set.length%2&&lo.length)||!hi.length?lo:hi;set.push(a.pop());}
+  set.sort(function(a,b){return a-b;});
+  var ds=[],left=L,lo2=shuf(LOW.slice()),hi2=shuf(BIG.slice());for(i=0;i<k;i++){var v=i===k-1?left:R(1,left-(k-1-i));ds.push([(v<3?lo2:hi2).pop(),v]);left-=v;}
+  return {place:PL[rnd(PL.length)],W:W,eff:eff,L:L,cuts:cuts,dev:ds,ops:set,none:none,ans:ans};
+}
+function bars(b){
+  var j=G.job,s=function(v){return (v/(MAX+1)*100)+'%';};
+  $('bars').style.visibility=(G.n<3||b!==undefined)?'visible':'hidden';
+  $('bw').style.width=s(j.eff);$('bw').textContent='전선 한계 '+j.eff;$('bu').style.width=s(j.L);$('bu').textContent='쓰는 양 '+j.L;
+  $('bb').style.display=b?'block':'none';if(b)$('bb').style.left='calc('+s(b)+' - 3px)';
+}
+function hud(){var h='';for(var i=0;i<3;i++)h+=i<G.hp?'❤️':'🖤';$('hp').textContent=h;$('sc').textContent=Math.min(G.n+1,GOAL)+' / '+GOAL+'집 · 성공 '+G.score;$('best').textContent='최고 '+save.best+'집 · 지금까지 지킨 전선 '+save.total+'개';}
+function say(t,c){$('msg').style.color=c||'#fff';$('msg').textContent=t;}
+function deal(){
+  var j=G.job=make();G.lock=false;$('job').className='';$('act').style.display='block';$('next').style.display='none';
+  $('pl').textContent=j.place+' 차단기 달기';
+  $('wt').innerHTML='🧵 전선이 견디는 한계 <b>'+j.W+'칸</b>'+(j.cuts.length?'<br><span class="cut">'+j.cuts.join(' · ')+'</span>':'');
+  $('line').style.height=(4+j.W*1.1)+'px';
+  $('ut').innerHTML='🔌 쓰는 양'+(j.dev.length>1?' <span style="font-size:17px">(다 더하기)</span>':'');
+  $('dev').innerHTML=j.dev.map(function(d){return '<span>'+d[0]+' '+d[1]+'칸</span>';}).join('');
+  var o=$('ops');o.innerHTML='';j.ops.forEach(function(v){var b=document.createElement('button');b.className='o';b.innerHTML='<small>차단기</small>'+v+'칸';b.addEventListener('click',function(){pick(v);});o.appendChild(b);});
+  bars();hud();say(G.n===0?'갈색보다 크고, 파랑은 안 넘는 차단기를 누르세요':G.n===3?'이제 막대 없이! 숫자로 견줘 보세요':G.n===2?'맞는 게 하나도 없을 때도 있어요':'어느 차단기를 달까요?');
+}
+function pick(v){
+  if(G.lock||G.over)return;G.lock=true;var j=G.job,ok=v?(v>j.L&&v<=j.eff):j.none;
+  bars(v||0);
+  if(ok){G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();$('job').className='good';tone(660,.12);tone(880,.12,.1);tone(1180,.25,.2);flash();vib(30);
+    say(v?'⭕ 딱! 쓰는 양 '+j.L+' < 차단기 '+v+' ≤ 전선 '+j.eff:'⭕ 맞아요! 쓰는 양 '+j.L+'이 전선 한계 '+j.eff+'보다 많아요','#7dff9b');hud();
+    $('act').style.visibility='hidden';G.timer=setTimeout(function(){$('act').style.visibility='';step();},1700);return;}
+  G.hp--;$('job').className='bad';tone(170,.35,0,'sawtooth');vib([60,40,60]);
+  if(!v)G.miss='맞는 게 있었어요: 차단기 '+j.ans+'칸';
+  else if(v>j.eff)G.miss='🔥 차단기 '+v+'이 전선 한계 '+j.eff+'보다 커요. 안 떨어지고 전선이 뜨거워져요';
+  else G.miss='⚡ 딸깍! 쓰는 양 '+j.L+'이 차단기 '+v+'보다 많아 떨어져요';
+  G.off=!v?0:v>j.eff?v-j.eff:j.L-v;
+  hud();say(G.miss,'#ffb0a0');$('act').style.display='none';$('next').style.display='block';
+}
+function step(){if(G.over)return;G.n++;if(G.hp<=0||G.n>=GOAL)end();else deal();}
+function end(){
+  G.over=true;store();var win=G.hp>0;
+  $('oh').textContent=win?'🎉 '+GOAL+'집 다 돌았다!':'오늘은 여기까지!';
+  $('o1').textContent=win?'성공 '+G.score+'집 · 남은 하트 '+G.hp+'개':'성공 '+G.score+'집 · '+(GOAL>G.n?GOAL+'집까지 '+(GOAL-G.n)+'집 남았어요':'마지막 집에서 하트가 떨어졌어요')+(G.off?' · 마지막은 '+G.off+'칸 차이':'');
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'집! (전 기록 '+G.prevBest+'집)':G.prevBest>=GOAL?'최고 기록은 '+GOAL+'집 모두 성공':'새 기록까지 '+(G.prevBest-G.score+1)+'집만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];$('over').style.display='flex';if(win){tone(660,.15);tone(880,.15,.15);tone(1320,.4,.3);}
+}
+function start(){clearTimeout(G.timer);G.n=0;G.hp=3;G.score=0;G.off=0;G.over=false;G.prevBest=save.best;$('act').style.visibility='';$('over').style.display='none';deal();}
+$('none').addEventListener('click',function(){pick(0);});$('next').addEventListener('click',function(){if($('next').style.display==='block'){$('next').style.display='none';step();}});
+$('again').addEventListener('click',start);$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.__game={G:G,save:save,make:make,pick:pick,start:start,sig:function(){var j=G.job;return [j.place,j.W,j.L,j.ops.join('/')].join('|');}};
+start();
+})();
+</script>
+</body>
+</html>
