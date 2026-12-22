@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>딱 그만큼!: 숫자 네모 나누기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1d2330;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:#30384c;border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0}
+#best{font-size:16px;color:#aab3c8;text-align:center}
+#cnt{font-size:20px;font-weight:900;text-align:center;margin:3px 0;min-height:27px}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#board{position:relative;display:grid;gap:3px;background:#0f131c;border-radius:12px;padding:4px;touch-action:none}
+.c{border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#efe8d8;color:#111;font-weight:900;line-height:1.05;pointer-events:none;overflow:hidden}
+.c em{font-style:normal;background:#111;color:#ffd84a;border-radius:9px;padding:2px 9px}
+.c.sel{box-shadow:inset 0 0 0 4px #0a58c2;background:#bcd9ff}.c.selok{box-shadow:inset 0 0 0 4px #0b8a35;background:#a8f5bd}
+.c.pop{animation:pop .4s}
+.c.miss{background:#ff8a7a}
+@keyframes pop{0%{transform:scale(.75);filter:brightness(1.6)}100%{transform:none}}
+.z{position:absolute;border:4px solid #111;border-radius:9px;pointer-events:none}
+.z.ans{border:4px dashed #ff2a1a}
+#msg{height:54px;font-size:20px;font-weight:700;text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center}
+#reset{height:56px;border:0;border-radius:14px;background:#30384c;color:#fff;font-size:20px;font-weight:900;font-family:inherit}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#30384c;border-radius:12px;padding:10px}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900;font-family:inherit}
+</style>
+<meta name="description" content="판에 적힌 숫자마다 그 수만큼의 칸을 네모로 묶어 빈칸 없이 다 채우는 퍼즐. 손가락으로 끌거나 두 모서리를 톡톡. 지우기 횟수 제한, 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/room-split/"><meta property="og:title" content="딱 그만큼!: 숫자 네모 나누기 퍼즐"><meta property="og:description" content="판에 적힌 숫자마다 그 수만큼의 칸을 네모로 묶어 빈칸 없이 다 채우는 퍼즐. 손가락으로 끌거나 두 모서리를 톡톡. 지우기 횟수 제한, 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="딱 그만큼!: 숫자 네모 나누기 퍼즐",D="판에 적힌 숫자마다 그 수만큼의 칸을 네모로 묶어 빈칸 없이 다 채우는 퍼즐. 손가락으로 끌거나 두 모서리를 톡톡. 지우기 횟수 제한, 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/room-split/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp"></span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule"></div>
+  <div id="best"></div>
+  <div id="cnt"></div>
+  <div id="wrap"><div id="board"></div></div>
+  <div id="msg"></div>
+  <button id="reset">🏳️ 이 판 넘기기 (❤️ −1)</button>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var MODE=1;   // 1 = 숫자만큼 칸을 네모로 묶기(room-split) · 2 = 전선 하나씩 든 네모, 쓰는 양은 한계까지(zone-limit)
+var KEY=(MODE===2?'zone-limit':'room-split')+'.save.v1',save={best:0,total:0};
+try{var t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&typeof t.best==='number'&&typeof t.total==='number')save=t;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);},ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.4;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+var TIPS=MODE===2?['전선마다 안전하게 견디는 한계가 있어요. 넘겨 쓰면 뜨거워지고 피복이 녹아 불이 날 수 있어요.','차단기는 전선을 지키는 안전장치! 전선이 한계를 넘기 전에 먼저 끊어 줍니다.','뿌레카(차단기)가 자꾸 떨어지면 큰 걸로 바꾸기 전에, 기기를 너무 많이 쓰는지부터 보세요.','멀티탭도 똑같아요. 가는 선에 전기히터 같은 걸 여러 개 꽂으면 선이 뜨거워질 수 있어요.']
+ :['전선은 굵을수록 전기가 지나갈 길이 넓어요. 굵은 호스에 물이 많이 흐르는 것과 같아요.','작업 전에는 뿌레카(차단기)를 내리고, 검전기로 전기가 없는지 확인!','뿌레카(차단기)가 자꾸 떨어지면 용량을 키우기 전에, 기기를 너무 많이 쓰는지·합선이나 누전은 없는지부터 보세요.'];
+var EM={1:'💡',2:'📺',3:'❄️'},COL=['#ffd58a','#a9e3ff','#c9f29b','#ffc0d6','#d9c7ff','#ffe95c','#9df0d8','#ffb48f','#c8d4e6','#e8c39e','#b7f7ff','#f3b0ff'];
+var G={lv:0,hp:3,score:0,W:5,H:5,num:{},load:[],zones:[],sol:[],wipes:5,lock:false,over:false,prevBest:0,timer:0,lastNeed:0,a:-1,b:-1,pop:[]};
+function cells(r){var o=[],x,y;for(y=r.y;y<r.y+r.h;y++)for(x=r.x;x<r.x+r.w;x++)o.push(y*G.W+x);return o;}
+function mk(a,b){var W=G.W,x1=a%W,y1=Math.floor(a/W),x2=b%W,y2=Math.floor(b/W);return {x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x1-x2)+1,h:Math.abs(y1-y2)+1};}
+function info(r){var cs=cells(r),n=[],s=0;cs.forEach(function(i){if(G.num[i])n.push(G.num[i]);s+=G.load[i]||0;});return {cs:cs,n:n,sum:MODE===2?s:cs.length,ok:cs.length>1&&n.length===1&&(MODE===2?s<=n[0]:cs.length===n[0])};}
+// 남은 칸을 네모로 다 채울 수 있는지(limit개까지 셈). 비어 있는 첫 칸이 늘 네모의 왼쪽 위가 된다
+function solve(occ,limit,out){
+  var W=G.W,H=G.H,cnt=0,steps=0,path=[];
+  (function go(){
+    if(cnt>=limit||++steps>60000)return;
+    var i=0;while(i<W*H&&occ[i])i++;
+    if(i===W*H){cnt++;if(out&&cnt===1)path.forEach(function(p){out.push(p);});return;}
+    var x=i%W,y=Math.floor(i/W),mw=W-x,w,h;
+    for(h=1;y+h<=H&&mw>0;h++){
+      for(w=1;w<=mw;w++)if(occ[(y+h-1)*W+x+w-1]){mw=w-1;break;}
+      for(w=1;w<=mw;w++){var r={x:x,y:y,w:w,h:h},f=info(r);if(!f.ok)continue;f.cs.forEach(function(c){occ[c]=1;});path.push(r);go();path.pop();f.cs.forEach(function(c){occ[c]=0;});if(cnt>=limit)return;}
+    }
+  })();
+  return steps>60000&&!cnt?-1:cnt;
+}
+function part(){
+  var W=G.W,H=G.H,occ=[],rs=[],i,mx=G.lv<2?6:8;
+  for(i=0;i<W*H;i++)occ[i]=0;
+  for(i=0;i<W*H;i++){if(occ[i])continue;var x=i%W,y=Math.floor(i/W),op=[],mw=W-x,w,h;
+    for(h=1;y+h<=H&&h<=4&&mw>0;h++){for(w=1;w<=mw;w++)if(occ[(y+h-1)*W+x+w-1]){mw=w-1;break;}for(w=1;w<=mw&&w<=4;w++)if(w*h>=2&&w*h<=mx)for(var k=0;k<(w>1&&h>1?3:1);k++)op.push([w,h]);}
+    if(!op.length)return null;var o=op[rnd(op.length)],r={x:x,y:y,w:o[0],h:o[1]};cells(r).forEach(function(c){occ[c]=1;});rs.push(r);}
+  return rs;
+}
+function gen(){
+  var lv=G.lv,best=null,want=lv<2?5:lv<4?6:7;G.W=lv<3?5:6;G.H=lv<1?5:lv<3?6:6;
+  for(var tr=0;tr<600;tr++){
+    var rs=part();if(!rs||rs.length<want-(lv<1?1:0)||rs.length>want+3)continue;
+    var num={},load=[],i;for(i=0;i<G.W*G.H;i++)load[i]=0;
+    rs.forEach(function(r){var cs=cells(r),p=cs[rnd(cs.length)];
+      if(MODE===2){var s=0;cs.forEach(function(c){if(c===p)return;var v=Math.random()<.2?0:1+rnd(3);load[c]=v;s+=v;});if(!s){var q=cs.filter(function(c){return c!==p;})[0];load[q]=s=1;}num[p]=s+(lv<2&&Math.random()<.5?1:0);}
+      else num[p]=cs.length;});
+    G.num=num;G.load=load;var n=solve(load.map(function(){return 0;}),MODE===2?12:2);
+    if(n<1)continue;
+    if(!best||n<best.n)best={num:num,load:load,rs:rs,n:n};
+    if(best.n===1||(MODE===2&&tr>60))break;
+  }
+  G.num=best.num;G.load=best.load;G.sol=best.rs;G.nsol=best.n;
+}
+function occNow(){var o=[],i;for(i=0;i<G.W*G.H;i++)o[i]=0;G.zones.forEach(function(z){cells(z).forEach(function(c){o[c]=1;});});return o;}
+function left(){return occNow().filter(function(v){return !v;}).length;}
+function deal(){
+  gen();G.zones=[];G.wipes=G.lv<2?5:G.lv<4?4:3;G.lock=false;G.a=G.b=-1;G.pop=[];build();render();
+  say(G.lv===0?(MODE===2?'🧵 전선 하나를 품게 손가락으로 네모를 그리세요':'숫자 하나를 품게 손가락으로 네모를 그리세요'):(MODE===2?'한 네모에 전선은 하나만! 남는 방이 없게':'구석에 있는 숫자부터 보면 쉬워요'));
+}
+var CS=60;
+function build(){
+  var bd=$('board'),W=G.W,H=G.H,wr=$('wrap');CS=Math.floor(Math.min((Math.min(wr.clientWidth,400)-8-3*(W-1))/W,(wr.clientHeight-8-3*(H-1))/H,72));
+  bd.style.gridTemplateColumns='repeat('+W+','+CS+'px)';bd.style.gridTemplateRows='repeat('+H+','+CS+'px)';bd.innerHTML='';
+  for(var i=0;i<W*H;i++){var d=document.createElement('div');d.className='c';
+    if(G.num[i])d.innerHTML='<em style="font-size:'+Math.floor(CS*(MODE===2?.34:.46))+'px;text-align:center">'+(MODE===2?'🧵<br>':'')+G.num[i]+'</em>';
+    else if(MODE===2&&G.load[i])d.innerHTML='<span style="font-size:'+Math.floor(CS*.36)+'px">'+EM[G.load[i]]+'</span><span style="font-size:'+Math.max(18,Math.floor(CS*.36))+'px">'+G.load[i]+'</span>';
+    bd.appendChild(d);}
+}
+function box(r,cls,col){var d=document.createElement('div');d.className='z'+(cls||'');d.style.left=(4+r.x*(CS+3)-1)+'px';d.style.top=(4+r.y*(CS+3)-1)+'px';d.style.width=(r.w*(CS+3)-1)+'px';d.style.height=(r.h*(CS+3)-1)+'px';if(col)d.style.borderColor=col;$('board').appendChild(d);}
+function render(rev){
+  var bd=$('board'),N=G.W*G.H,i,ch=bd.children,sel=G.a>=0?info(mk(G.a,G.b)):null,occ=occNow();
+  while(bd.children.length>N)bd.removeChild(bd.lastChild);
+  for(i=0;i<N;i++){var cl='c';if(G.pop.indexOf(i)>=0)cl+=' pop';if(sel&&sel.cs.indexOf(i)>=0)cl+=sel.ok&&!sel.cs.some(function(c){return occ[c];})?' selok':' sel';if(rev&&!occ[i])cl+=' miss';ch[i].className=cl;ch[i].style.background='';}
+  G.zones.forEach(function(z){cells(z).forEach(function(c){if(!sel||sel.cs.indexOf(c)<0)ch[c].style.background=COL[z.c];});box(z);});
+  if(rev)G.sol.forEach(function(r){box(r,' ans');});
+  var h='';for(i=0;i<3;i++)h+=i<G.hp?'❤️':'🖤';$('hp').textContent=h;$('sc').textContent=(G.lv+1)+'단계 · 성공 '+G.score;
+  $('best').textContent='최고 '+save.best+'판 · 모두 '+save.total+'판';
+  $('cnt').textContent=sel?(sel.n.length!==1?(sel.n.length?(MODE===2?'전선이 ':'숫자가 ')+sel.n.length+'개나 들었어요':'지금 '+(MODE===2?'쓰는 양 ':'')+sel.sum+(MODE===2?'':'칸')):(MODE===2?'쓰는 양 '+sel.sum+' / 전선 한계 '+sel.n[0]:'지금 '+sel.sum+'칸 / '+sel.n[0]+'칸')+(sel.ok?' ⭕':'')):'남은 칸 '+left()+' · 🧽 지우기 '+G.wipes+'번';
+}
+function say(t,c){$('msg').style.color=c||'#fff';$('msg').textContent=t;}
+function zoneAt(i){for(var k=0;k<G.zones.length;k++)if(cells(G.zones[k]).indexOf(i)>=0)return k;return -1;}
+function draw(r){
+  var f=info(r),occ=occNow();
+  if(f.cs.some(function(c){return occ[c];})){tone(180,.12,0,'square');return say('이미 묶은 네모와 겹쳐요. 그 네모를 누르면 지워져요','#ffd84a');}
+  if(!f.ok){tone(180,.12,0,'square');
+    return say(f.n.length!==1?(MODE===2?'네모 하나에 🧵전선은 꼭 하나!':'네모 하나에 숫자는 꼭 하나!'):MODE===2?'🔥 쓰는 양 '+f.sum+' > 전선 한계 '+f.n[0]+' · '+(f.sum-f.n[0])+' 넘쳐요':f.n[0]+'칸이어야 하는데 '+f.sum+'칸이에요','#ffb0a0');}
+  var used=G.zones.map(function(z){return z.c;}),c=0;while(used.indexOf(c)>=0)c++;r.c=c%COL.length;
+  G.zones.push(r);G.pop=f.cs;tone(560+G.zones.length*50,.1);tone(840+G.zones.length*60,.16,.08);flash();vib(20);
+  var l=left();if(!l)return win();
+  say(MODE===2?'⭕ 딸깍! 쓰는 양 '+f.sum+', 한계 '+f.n[0]+' 안쪽':'⭕ 딱 '+f.n[0]+'칸!','#7dff9b');check();
+}
+function check(){if(!G.wipes&&solve(occNow(),1)===0)fail('지우기를 다 써서 막혔어요');}
+function wipe(k){if(!G.wipes){tone(180,.12,0,'square');return say('지우기를 다 썼어요','#ffd84a');}G.wipes--;G.zones.splice(k,1);G.pop=[];tone(420,.08);tone(320,.1,.07);say('네모 하나를 지웠어요 (🧽 '+G.wipes+'번 남음)');check();}
+function win(){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);vib([40,40,80]);say(MODE===2?'🎉 넘치는 전선 없이 다 나눴다!':'🎉 빈칸 없이 딱 나눴다!','#7dff9b');
+  G.timer=setTimeout(function(){G.lv++;deal();},1700);
+}
+function fail(why){
+  if(G.lock||G.over)return;G.lock=true;G.hp--;G.lastNeed=left();G.a=G.b=-1;tone(170,.35,0,'sawtooth');vib([60,40,60]);render(true);say('❌ '+why+' · '+G.lastNeed+'칸 남음(빨간 점선이 답)','#ffb0a0');
+  G.timer=setTimeout(function(){if(G.hp<=0)end();else deal();},2800);
+}
+function end(){
+  G.over=true;store();$('oh').textContent='오늘 구역 나누기 끝!';
+  $('o1').textContent='성공 '+G.score+'판 · 마지막 판은 '+G.lastNeed+'칸 남았어요';
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+'판! (전 기록 '+G.prevBest+'판)':'새 기록까지 '+(G.prevBest-G.score+1)+'판만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];$('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+// 손가락 끌기 = 네모 · 한 칸 톡 = 시작 모서리, 반대쪽 모서리를 또 톡 해도 됨 · 묶은 네모를 톡 = 지우기
+var down=false,corner=-1,from=-1;
+function at(e){var r=$('board').getBoundingClientRect(),x=Math.floor((e.clientX-r.left-3)/(CS+3)),y=Math.floor((e.clientY-r.top-3)/(CS+3));return Math.max(0,Math.min(G.H-1,y))*G.W+Math.max(0,Math.min(G.W-1,x));}
+$('board').addEventListener('pointerdown',function(e){if(G.lock||G.over||down)return;e.preventDefault();down=true;from=at(e);try{this.setPointerCapture(e.pointerId);}catch(x){}
+  if(corner>=0&&zoneAt(from)<0){G.a=corner;G.b=from;}else{corner=-1;G.a=G.b=from;}G.pop=[];render();});
+$('board').addEventListener('pointermove',function(e){if(!down)return;var i=at(e);if(i!==G.b){if(i!==from)G.a=corner>=0&&G.a===corner?corner:from;G.b=i;tone(480,.03);render();}});
+$('board').addEventListener('pointerup',function(e){
+  if(!down)return;down=false;if(G.lock||G.over)return;var a=G.a,b=G.b;
+  if(a===b&&corner<0){var k=zoneAt(a);G.a=G.b=-1;if(k>=0)wipe(k);else if(info(mk(a,a)).ok)draw(mk(a,a));else{corner=a;G.a=G.b=a;say('이제 반대쪽 모서리 칸을 누르세요');}}
+  else{var same=a===b;corner=-1;G.a=G.b=-1;if(same)say('네모 그리기를 취소했어요');else draw(mk(a,b));}
+  if(!(G.lock&&G.lastNeed&&$('msg').textContent.charAt(0)==='❌'))render();});
+$('board').addEventListener('pointercancel',function(){down=false;corner=-1;G.a=G.b=-1;if(!G.lock)render();});
+$('rule').textContent=MODE===2?'네모마다 🧵 하나, 쓰는 양은 한계까지':'숫자만큼 네모로 묶어 다 채워요';
+$('reset').addEventListener('click',function(){if(!G.lock&&!G.over){corner=-1;fail('이 판은 넘겨요');}});
+$('again').addEventListener('click',start);$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+window.addEventListener('resize',function(){if(!G.lock&&!G.over){build();render();}});
+window.__game={G:G,save:save,start:start,gen:gen,solve:solve,occ:occNow,sig:function(){return G.W+'x'+G.H+JSON.stringify(G.num)+G.load.join('');}};
+start();
+})();
+</script>
+</body>
+</html>
