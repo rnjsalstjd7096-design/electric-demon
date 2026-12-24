@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>하나씩만!: 색깔 방 등 놓기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1d2440;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font-family:inherit}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:rgba(255,255,255,.14);border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0;line-height:1.25}
+#best{font-size:16px;color:#c3cbdc;text-align:center}
+#wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#msg{height:56px;font-size:20px;font-weight:700;text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center}
+#btn{height:58px;flex:none;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-size:21px;font-weight:900}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#30384c;border-radius:12px;padding:10px;max-width:390px}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+@keyframes pop{0%{transform:scale(.7);filter:brightness(1.6)}100%{transform:none}}
+#cnt{font-size:20px;font-weight:900;text-align:center;margin:3px 0 6px}
+#board{display:grid;background:#111;border:4px solid #111;border-radius:10px;overflow:hidden}
+.c{border:0;padding:0;margin:0;color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;border-style:solid;border-color:#111;border-width:0}
+.c.no{color:rgba(0,0,0,.42);box-shadow:inset 0 0 0 99px rgba(40,44,60,.30)}
+.c.on{animation:pop .35s;box-shadow:inset 0 0 0 5px #fff,inset 0 0 22px 6px #ffef5a}
+.c.need{box-shadow:inset 0 0 0 5px #e02a10}
+.c.ans{box-shadow:inset 0 0 0 5px #e02a10,inset 0 0 0 99px rgba(255,255,255,.55)}
+</style>
+<meta name="description" content="가로줄·세로줄·색깔 방마다 등을 딱 하나씩, 서로 붙지 않게 놓는 퍼즐. 못 놓는 칸은 어두워지고 막힌 방은 빨갛게 알려 준다. 등 빼기 횟수 제한, 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/one-lamp/"><meta property="og:title" content="하나씩만!: 색깔 방 등 놓기 퍼즐"><meta property="og:description" content="가로줄·세로줄·색깔 방마다 등을 딱 하나씩, 서로 붙지 않게 놓는 퍼즐. 못 놓는 칸은 어두워지고 막힌 방은 빨갛게 알려 준다. 등 빼기 횟수 제한, 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="하나씩만!: 색깔 방 등 놓기 퍼즐",D="가로줄·세로줄·색깔 방마다 등을 딱 하나씩, 서로 붙지 않게 놓는 퍼즐. 못 놓는 칸은 어두워지고 막힌 방은 빨갛게 알려 준다. 등 빼기 횟수 제한, 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/one-lamp/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp"></span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">가로·세로·색깔마다 등 하나, 붙지 않게</div>
+  <div id="best"></div>
+  <div id="wrap"><div id="cnt"></div><div id="board"></div></div>
+  <div id="msg"></div>
+  <button id="btn">🏳️ 이 판 넘기기 (❤️ −1)</button>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='one-lamp.save.v1',save={best:0,total:0};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv.best==='number'&&typeof sv.total==='number')save=sv;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);},ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.4;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function say(t,c){$('msg').style.color=c||'#fff';$('msg').textContent=t;}
+function no(){tone(180,.12,0,'square');}
+function hud(){var h='',i;for(i=0;i<3;i++)h+=i<G.hp?'❤️':'🖤';$('hp').textContent=h;$('sc').textContent=(G.lv+1)+UNIT+' · 성공 '+G.score;$('best').textContent='최고 '+save.best+UNIT+' · 모두 '+save.total+UNIT;}
+function winCommon(text){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();hud();flash();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);vib([40,40,80]);say(text,'#7dff9b');
+}
+function lose(text){G.lock=true;G.hp--;tone(170,.35,0,'sawtooth');vib([60,40,60]);hud();say('❌ '+text,'#ffb0a0');}
+function end(title,near){
+  G.over=true;store();$('oh').textContent=title;$('o1').textContent=near;
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+UNIT+'! (전 기록 '+G.prevBest+UNIT+')':G.score===G.prevBest&&G.score?'최고 기록 '+G.score+UNIT+'과 똑같아요!':'새 기록까지 '+(G.prevBest-G.score+1)+UNIT+'만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];$('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+var UNIT='판';
+var TIPS=['집의 전등·콘센트는 나란히(병렬) 이어요. 하나를 꺼도 나머지는 그대로예요.','등을 갈기 전엔 뿌레카(차단기)부터 내리고, 검전기로 전기가 죽었는지 확인부터!','검전기는 전기가 살아 있는지 불빛·소리로 알려 줘요. 만지기 전엔 검전부터.','느슨한 접속부는 저항이 커져 열이 나요. 단자 조임 점검이 중요해요.'];
+var COL=['#ffc36b','#8fd3ff','#b6ec7d','#ffaccb','#cdb8ff','#fff08a','#f4f1ea'],NAME=['주황','파랑','풀색','분홍','보라','노랑','하양'];
+var G={lv:0,hp:3,score:0,N:5,reg:[],sol:[],on:[],takes:5,lock:false,over:false,prevBest:0,timer:0,left:0,need:null};
+function count(N,reg,lim){var n=0,p=[],uc=0,ur=0;(function go(y){if(n>=lim)return;if(y===N){n++;return;}for(var x=0;x<N;x++){var r=reg[y*N+x];if(uc>>x&1||ur>>r&1||(y&&Math.abs(p[y-1]-x)<2))continue;p[y]=x;uc|=1<<x;ur|=1<<r;go(y+1);uc&=~(1<<x);ur&=~(1<<r);}})(0);return n;}
+function tryGen(N){
+  var p,i,ok;do{p=[];for(i=0;i<N;i++)p.push(i);shuffle(p);ok=true;for(i=1;i<N;i++)if(Math.abs(p[i]-p[i-1])<2)ok=false;}while(!ok);
+  var reg=[],size=[],w=[],left=N*N-N;for(i=0;i<N*N;i++)reg[i]=-1;for(i=0;i<N;i++){reg[i*N+p[i]]=i;size[i]=1;w[i]=.25+Math.random()*Math.random()*3;}
+  while(left){
+    var f=[];for(i=0;i<N*N;i++)if(reg[i]<0)nb(N,i).forEach(function(j){if(reg[j]>=0)f.push([i,reg[j]]);});
+    var t=0;f.forEach(function(e){t+=w[e[1]];});var u=Math.random()*t,e=f[0];for(i=0;i<f.length;i++){u-=w[f[i][1]];if(u<=0){e=f[i];break;}}
+    reg[e[0]]=e[1];size[e[1]]++;left--;
+  }
+  return {reg:reg,sol:p,min:Math.min.apply(null,size)};
+}
+function nb(N,i){var o=[],x=i%N;if(x)o.push(i-1);if(x<N-1)o.push(i+1);if(i>=N)o.push(i-N);if(i<N*N-N)o.push(i+N);return o;}
+function gen(){
+  var N=G.N=G.lv<2?5:G.lv<5?6:7,g,k;
+  for(k=0;k<6000;k++){g=tryGen(N);if(k<3000&&g.min<2&&G.lv>0)continue;if(count(N,g.reg,2)===1)break;}
+  var c=shuffle([0,1,2,3,4,5,6]);G.reg=g.reg.map(function(r){return c[r];});G.sol=g.sol.map(function(x,y){return y*N+x;});
+}
+function why(i){ // 왜 못 놓는지. 놓을 수 있으면 ''
+  var N=G.N,x=i%N,y=Math.floor(i/N),w='';
+  G.on.forEach(function(j){var a=j%N,b=Math.floor(j/N);if(j===i||w)return;if(b===y)w='그 가로줄엔 이미 등이 있어요';else if(a===x)w='그 세로줄엔 이미 등이 있어요';else if(G.reg[j]===G.reg[i])w=NAME[G.reg[i]]+' 방엔 이미 등이 있어요';else if(Math.abs(a-x)<2&&Math.abs(b-y)<2)w='등끼리 붙으면 안 돼요(대각선도)';});
+  return w;
+}
+function stuck(){ // 놓을 자리가 하나도 없는 줄·방 찾기
+  var N=G.N,i,k,g={};
+  for(i=0;i<N*N;i++)[['가로줄',Math.floor(i/N)],['세로줄',i%N],['방',G.reg[i]]].forEach(function(t){var q=g[t.join()]=g[t.join()]||{t:t,c:[],free:0};q.c.push(i);if(G.on.indexOf(i)>=0||!why(i))q.free++;});
+  for(k in g)if(!g[k].free&&g[k].t[0]==='방')return g[k];for(k in g)if(!g[k].free)return g[k];return null;
+}
+function deal(){gen();G.on=[];G.need=null;G.takes=G.lv<2?5:G.lv<5?4:3;G.lock=false;build();render();say(G.lv===0?'가장 좁은 색깔 방부터 칸을 눌러 💡를 놓으세요':G.lv===2?'6칸 판! 어두운 칸엔 못 놓아요':G.lv===5?'7칸 판! 한 줄씩 천천히 보세요':'가장 좁은 방부터 보면 쉬워요');}
+function build(){
+  var bd=$('board'),N=G.N,wr=$('wrap'),s=Math.floor(Math.min((Math.min(wr.clientWidth,400)-8)/N,(wr.clientHeight-46)/N,72));bd.innerHTML='';bd.style.gridTemplateColumns='repeat('+N+','+s+'px)';bd.style.gridAutoRows=s+'px';
+  for(var i=0;i<N*N;i++)(function(i){var b=document.createElement('button'),r=G.reg[i],x=i%N;b.style.background=COL[r];b.style.fontSize=Math.floor(s*.56)+'px';
+    b.style.borderWidth=[i>=N&&G.reg[i-N]!==r?'2px':'0',x<N-1?(G.reg[i+1]!==r?'2px':'1px'):'0',i<N*N-N?(G.reg[i+N]!==r?'2px':'1px'):'0',x&&G.reg[i-1]!==r?'2px':'0'].join(' ');
+    b.setAttribute('aria-label',(Math.floor(i/N)+1)+'줄 '+(x+1)+'칸');b.addEventListener('click',function(){tap(i);});bd.appendChild(b);})(i);
+}
+function render(rev){
+  var ch=$('board').children,i;for(i=0;i<ch.length;i++){var on=G.on.indexOf(i)>=0,no=!on&&!!why(i),cl='c';if(on)cl+=' on';else if(no)cl+=' no';if(G.need&&G.need.c.indexOf(i)>=0&&!rev)cl+=' need';if(rev&&!on&&G.sol.indexOf(i)>=0)cl+=' ans';
+    if(ch[i].className!==cl)ch[i].className=cl;ch[i].textContent=on||(rev&&G.sol.indexOf(i)>=0)?'💡':no?'·':'';}
+  $('cnt').textContent='💡 '+G.on.length+' / '+G.N+' · 등 빼기 '+G.takes+'번';hud();
+}
+function tap(i){
+  if(G.lock||G.over)return;var k=G.on.indexOf(i);
+  if(k>=0){if(!G.takes){no();return say('등 빼기를 다 썼어요','#ffd84a');}G.takes--;G.on.splice(k,1);G.need=stuck();tone(420,.08);tone(320,.1,.07);render();
+    if(G.need&&!G.takes)return fail('등 빼기를 다 써서 막혔어요');return say(G.need?'아직 막혔어요. 등을 하나 더 빼 보세요':'등 하나를 뺐어요','#fff');}
+  var w=why(i);if(w){no();return say(w,'#ffd84a');}
+  G.on.push(i);tone(520+G.on.length*60,.1);tone(780+G.on.length*80,.16,.08);vib(20);G.need=null;
+  if(G.on.length===G.N){render();winCommon('🎉 방마다 환하다!');G.timer=setTimeout(function(){G.lv++;deal();},1600);return;}
+  G.need=stuck();render();
+  if(G.need){if(!G.takes)return fail('등 빼기를 다 써서 막혔어요');no();return say('🟥 이 '+(G.need.t[0]==='방'?NAME[G.need.t[1]]+' 방':G.need.t[0])+'에 놓을 칸이 없어요. 등 하나를 눌러 빼세요','#ffb0a0');}
+  flash();say('딸깍! '+(G.N-G.on.length)+'개 남았어요','#7dff9b');
+}
+function fail(t){if(G.lock||G.over)return;G.left=G.N-G.on.filter(function(i){return G.sol.indexOf(i)>=0;}).length;lose(t+' · 빨간 칸이 답');render(true);G.timer=setTimeout(function(){if(G.hp<=0)end('오늘 불 켜기 끝!','성공 '+G.score+'판 · 마지막 판은 제자리 등 '+G.left+'개 모자랐어요');else deal();},3000);}
+$('btn').addEventListener('click',function(){fail('이 판은 넘겨요');});
+window.addEventListener('resize',function(){if(!G.lock&&!G.over){build();render();}});
+window.__game={G:G,save:save,start:start,gen:gen,count:count,why:why,sig:function(){return G.N+G.reg.join('')+G.sol;}};
+$('again').addEventListener('click',start);$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+start();
+})();
+</script>
+</body>
+</html>

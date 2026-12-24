@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>딱 예산만큼!: 업체 나눠 맡기기 퍼즐</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#33230d;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font-family:inherit}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:rgba(255,255,255,.14);border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0;line-height:1.25}
+#best{font-size:16px;color:#c3cbdc;text-align:center}
+#wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#msg{height:56px;font-size:20px;font-weight:700;text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center}
+#btn{height:58px;flex:none;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-size:21px;font-weight:900}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#30384c;border-radius:12px;padding:10px;max-width:390px}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+@keyframes pop{0%{transform:scale(.7);filter:brightness(1.6)}100%{transform:none}}
+#cnt{font-size:22px;font-weight:900;text-align:center;margin:2px 0 8px;line-height:1.3}
+#board{display:grid;gap:5px;width:100%}
+.hd,.nm{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;text-align:center;line-height:1.1}
+.hd{background:#5a3b12;border-radius:8px;color:#ffe2a8;font-size:22px}.hd.used{background:#ffd84a;color:#111}
+.c{border:0;border-radius:9px;background:#fffdf3;color:#111;font-size:25px;font-weight:900;padding:0}
+.c.dim{background:#b9b19c}
+.c.x{background:#4b443a;color:#e9ddc8;font-size:18px}
+.c.on{background:#7dff9b;box-shadow:inset 0 0 0 4px #0b8a35;animation:pop .3s}
+.c.ans{box-shadow:inset 0 0 0 5px #e02a10}
+</style>
+<meta name="description" content="견적 표에서 일마다 다른 업체를 하나씩 골라 합계를 예산 안에 맞추는 퍼즐. 싼 칸만 고르면 업체가 겹치고, 견적에서 일이 빠진 업체도 있다. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/quote-split/"><meta property="og:title" content="딱 예산만큼!: 업체 나눠 맡기기 퍼즐"><meta property="og:description" content="견적 표에서 일마다 다른 업체를 하나씩 골라 합계를 예산 안에 맞추는 퍼즐. 싼 칸만 고르면 업체가 겹치고, 견적에서 일이 빠진 업체도 있다. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="딱 예산만큼!: 업체 나눠 맡기기 퍼즐",D="견적 표에서 일마다 다른 업체를 하나씩 골라 합계를 예산 안에 맞추는 퍼즐. 싼 칸만 고르면 업체가 겹치고, 견적에서 일이 빠진 업체도 있다. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/quote-split/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp"></span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">일마다 딴 업체에, 예산 안으로!</div>
+  <div id="best"></div>
+  <div id="wrap"><div id="cnt"></div><div id="board"></div></div>
+  <div id="msg"></div>
+  <button id="btn">🏳️ 이 판 넘기기 (❤️ −1)</button>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='quote-split.save.v1',save={best:0,total:0};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv.best==='number'&&typeof sv.total==='number')save=sv;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);},ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.4;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function say(t,c){$('msg').style.color=c||'#fff';$('msg').textContent=t;}
+function no(){tone(180,.12,0,'square');}
+function hud(){var h='',i;for(i=0;i<3;i++)h+=i<G.hp?'❤️':'🖤';$('hp').textContent=h;$('sc').textContent=(G.lv+1)+UNIT+' · 성공 '+G.score;$('best').textContent='최고 '+save.best+UNIT+' · 모두 '+save.total+UNIT;}
+function winCommon(text){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();hud();flash();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);vib([40,40,80]);say(text,'#7dff9b');
+}
+function lose(text){G.lock=true;G.hp--;tone(170,.35,0,'sawtooth');vib([60,40,60]);hud();say('❌ '+text,'#ffb0a0');}
+function end(title,near){
+  G.over=true;store();$('oh').textContent=title;$('o1').textContent=near;
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+UNIT+'! (전 기록 '+G.prevBest+UNIT+')':G.score===G.prevBest&&G.score?'최고 기록 '+G.score+UNIT+'과 똑같아요!':'새 기록까지 '+(G.prevBest-G.score+1)+UNIT+'만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];$('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+var UNIT='판';
+var TIPS=['견적은 항목별로 적혀 있어야 견주기 쉬워요. 합계만 적힌 견적은 나중에 비교하기 어려워요.','값만 보지 말고 빠진 항목이 없는지부터! 원인 점검이 들어 있는지도 물어보세요.','일하다 문제가 더 나오면 돈을 어떻게 정할지, 시작 전에 미리 물어보세요.','보증 기간과 범위는 문자나 종이로 남겨 두세요.','뿌레카(차단기) 용량은 집 전선 굵기에 맞춰야 해요. 멋대로 키우지 않는지 물어보세요.'];
+var JOBS=['콘센트','스위치','전등','차단기','현관등','욕실등','환풍기','초인종'],CO=['가','나','다','라','마'];
+var G={lv:0,hp:3,score:0,n:3,cost:[],jobs:[],opt:0,budget:0,left:0,sol:[],pick:[],tries:3,lock:false,over:false,prevBest:0,timer:0,gap:0};
+function best(n,c){var b=999,s=[],p=[],cnt=0;(function go(y,u,t){if(t>b)return;if(y===n){if(t<b){b=t;cnt=0;s=p.slice();}cnt++;return;}for(var x=0;x<n;x++)if(!(u>>x&1)&&c[y][x]){p[y]=x;go(y+1,u|1<<x,t+c[y][x]);}})(0,0,0);return {v:b,s:s,cnt:cnt};}
+function gen(){
+  var n=G.n=G.lv<2?3:G.lv<5?4:5,hi=G.lv<2?7:9,k,y,x,c,r;
+  for(k=0;k<3000;k++){
+    c=[];for(y=0;y<n;y++){c[y]=[];for(x=0;x<n;x++)c[y][x]=G.lv>0&&Math.random()<.14?0:1+rnd(hi);}
+    r=best(n,c);if(r.v===999)continue;
+    // 줄마다 가장 싼 곳만 고르면 업체가 겹치는 판만 쓴다(첫 판은 쉬워서 그대로)
+    var low=0,used={},clash=false;c.forEach(function(q){var m=Math.min.apply(null,q.filter(function(v){return v;}));low+=m;var a=q.indexOf(m);if(used[a])clash=true;used[a]=1;});
+    if(G.lv>0&&(!clash||r.v<=low))continue;if(G.lv>1&&r.cnt>2)continue;break;
+  }
+  G.cost=c;G.opt=r.v;G.sol=r.s;G.budget=r.v+(G.lv===0?2:G.lv===1?1:0);G.jobs=shuffle(JOBS.slice()).slice(0,n);
+}
+function deal(){gen();G.pick=G.cost.map(function(){return -1;});G.tries=3;G.lock=false;build();render();say(G.lv===0?'줄마다 하나씩 누르세요. 업체는 겹치면 안 돼요':G.lv===1?'「빠짐」은 그 일이 견적에 없는 업체예요':G.lv===2?'이제 업체 넷! 예산에 딱 맞춰야 해요':'싼 칸만 고르면 업체가 겹쳐요');}
+function build(){
+  var bd=$('board'),n=G.n,wr=$('wrap'),h=Math.max(42,Math.min(66,Math.floor((wr.clientHeight-108-5*n)/n))),x,y;bd.innerHTML='';bd.style.gridTemplateColumns='74px repeat('+n+',1fr)';bd.style.gridTemplateRows='40px repeat('+n+','+h+'px)';
+  function add(tag,cls,t){var e=document.createElement(tag);e.className=cls;e.textContent=t;bd.appendChild(e);return e;}
+  add('div','nm','업체');for(x=0;x<n;x++)add('div','hd',CO[x]);
+  for(y=0;y<n;y++){add('div','nm',G.jobs[y]);for(x=0;x<n;x++)(function(y,x){var b=add('button','c',G.cost[y][x]||'빠짐');b.setAttribute('data-c',y+'-'+x);b.addEventListener('click',function(){tap(y,x);});})(y,x);}
+}
+function total(){return G.pick.reduce(function(s,x,y){return s+(x<0?0:G.cost[y][x]);},0);}
+function render(rev){
+  document.querySelectorAll('.hd').forEach(function(e,x){e.className='hd'+(G.pick.indexOf(x)>=0?' used':'');});
+  document.querySelectorAll('.c').forEach(function(e){var a=e.getAttribute('data-c').split('-'),y=+a[0],x=+a[1],on=G.pick[y]===x,cl='c'+(!G.cost[y][x]?' x':on?' on':G.pick[y]>=0||G.pick.indexOf(x)>=0?' dim':'')+(rev&&G.sol[y]===x?' ans':'');if(e.className!==cl)e.className=cl;});
+  var t=total();$('cnt').innerHTML='합계 <span style="color:'+(t>G.budget?'#ff9d8a':'#7dff9b')+'">'+t+'냥</span> / 예산 '+G.budget+'냥<br><span style="font-size:20px">맡겨 볼 기회 '+'🧾'.repeat(G.tries)+(G.tries?'':'없음')+'</span>';hud();
+}
+function tap(y,x){
+  if(G.lock||G.over)return;if(!G.cost[y][x]){no();return say(CO[x]+' 업체 견적엔 '+G.jobs[y]+' 일이 빠졌어요','#ffd84a');}
+  if(G.pick[y]===x){G.pick[y]=-1;tone(380,.08);render();return say('골랐던 것을 뺐어요');}
+  var o=G.pick.indexOf(x);G.pick[y]=x;if(o>=0)G.pick[o]=-1;
+  var left=G.pick.filter(function(p){return p<0;}).length,t=total();tone(520+(G.n-left)*70,.1);tone(780+(G.n-left)*80,.14,.07);vib(15);
+  if(left){render();return say(o>=0?CO[x]+' 업체를 '+G.jobs[o]+'에서 옮겼어요':left+'줄 남았어요 · 예산은 '+(G.budget-t>=0?(G.budget-t)+'냥 남음':(t-G.budget)+'냥 넘음'));}
+  if(t<=G.budget){render();winCommon(t===G.opt&&G.budget>G.opt?'🎉 가장 싸게 맡겼다! '+t+'냥':'🎉 예산 안에 다 맡겼다! '+t+'냥');G.timer=setTimeout(function(){G.lv++;deal();},1700);return;}
+  G.tries--;G.gap=t-G.budget;if(!G.tries)return fail((G.gap<3?'아깝다! ':'')+G.gap+'냥 넘었어요');render();no();say((G.gap<3?'아깝다! ':'')+G.gap+'냥 넘었어요. 칸을 바꿔 보세요','#ffb0a0');
+}
+function fail(t){if(G.lock||G.over)return;lose(t+' · 빨간 칸이 답');render(true);G.timer=setTimeout(function(){if(G.hp<=0)end('오늘 견적 맞추기 끝!','성공 '+G.score+'판 · '+(G.gap?'마지막엔 딱 '+G.gap+'냥 넘었어요':'마지막 판은 '+G.left+'줄 남기고 넘겼어요'));else deal();},3000);}
+$('btn').addEventListener('click',function(){if(G.lock||G.over)return;G.gap=0;G.left=G.pick.filter(function(p){return p<0;}).length;if(G.pick.indexOf(-1)<0)G.gap=Math.max(0,total()-G.budget);fail('이 판은 넘겨요');});
+window.addEventListener('resize',function(){if(!G.lock&&!G.over){build();render();}});
+window.__game={G:G,save:save,start:start,gen:gen,best:best,sig:function(){return JSON.stringify([G.cost,G.jobs]);}};
+$('again').addEventListener('click',start);$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+start();
+})();
+</script>
+</body>
+</html>
