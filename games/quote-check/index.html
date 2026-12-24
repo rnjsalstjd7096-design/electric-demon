@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>뭐가 빠졌지?: 견적서 이상한 곳 찾기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1b2f27;color:#fff;font-family:system-ui,"Malgun Gothic",sans-serif;overflow:hidden;word-break:keep-all;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font-family:inherit}
+#app{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#mute{background:rgba(255,255,255,.14);border:0;color:#fff;font-size:22px;border-radius:10px;width:48px;height:44px}
+#rule{color:#ffd84a;font-size:20px;font-weight:800;text-align:center;margin:2px 0;line-height:1.25}
+#best{font-size:16px;color:#c3cbdc;text-align:center}
+#wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#msg{height:56px;font-size:20px;font-weight:700;text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center}
+#btn{height:58px;flex:none;border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font-size:21px;font-weight:900}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+#over{position:fixed;inset:0;background:rgba(8,10,16,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+#over h2{font-size:30px;margin:0 0 8px;color:#ffd84a}
+#over p{font-size:21px;margin:6px 0;line-height:1.4}
+#tip{background:#30384c;border-radius:12px;padding:10px;max-width:390px}
+#again{margin-top:14px;width:100%;max-width:330px;height:68px;border:0;border-radius:16px;background:#ffd84a;color:#111;font-size:26px;font-weight:900}
+@keyframes pop{0%{transform:scale(.7);filter:brightness(1.6)}100%{transform:none}}
+.ask{width:100%;background:#2c4a3c;border-radius:12px;padding:7px 8px;margin-bottom:8px}
+.h{font-size:18px;font-weight:800;color:#c9f5d8;margin:0 0 5px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips button{border:2px solid #7ccf9c;background:#173226;color:#fff;border-radius:10px;font-size:20px;font-weight:800;min-height:48px;padding:2px 10px;flex:1 1 auto}
+#sheet{width:100%;background:#fffdf3;color:#111;border-radius:8px;padding:7px 6px;position:relative}
+#sheet .h{color:#444;text-align:center}
+.row{display:flex;width:100%;align-items:center;border:0;border-top:2px solid #c9c2a8;background:transparent;color:#111;font-size:20px;font-weight:700;height:50px;padding:0 6px;text-align:left}
+.row b{flex:1.25}.row i{flex:1;font-style:normal;text-align:center;color:#333}.row u{flex:.62;text-decoration:none;text-align:right;font-weight:900}
+.row.sum{border-top:4px double #111;font-size:22px}
+.hit{outline:5px solid #0b8a35;outline-offset:-3px;background:#a8f5bd!important;color:#111!important;border-radius:8px;animation:pop .35s}
+.bad{outline:5px dashed #e02a10;outline-offset:-3px;background:#ffd0c4!important;color:#111!important;border-radius:8px}
+#btn{background:#2f7dff}
+@media(max-height:719px){.ask{padding:4px 6px;margin-bottom:5px}.h{margin:0 0 2px;font-size:17px}#chips button{padding:2px 4px;font-size:19px}#sheet{padding:3px 6px}.row{height:48px}}
+</style>
+<meta name="description" content="부탁한 일과 견적서를 한 줄씩 견줘 빠진 일·두 번 적힌 줄·틀린 계산·뭔지 모를 「기타」를 찾아 누르는 12장짜리 살펴보기 게임. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음."><meta property="og:type" content="website"><meta property="og:url" content="https://rnjsalstjd7096-design.github.io/electric-demon/games/quote-check/"><meta property="og:title" content="뭐가 빠졌지?: 견적서 이상한 곳 찾기"><meta property="og:description" content="부탁한 일과 견적서를 한 줄씩 견줘 빠진 일·두 번 적힌 줄·틀린 계산·뭔지 모를 「기타」를 찾아 누르는 12장짜리 살펴보기 게임. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음."><meta property="og:image" content="https://rnjsalstjd7096-design.github.io/electric-demon/icon-512.png"><style>#eddm{position:fixed;left:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:2147483646;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,19,32,.72);color:#f2c66d;font:17px/32px system-ui,sans-serif;text-align:center;padding:0;cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}#eddms{position:fixed;inset:0;z-index:2147483647;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.4 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}#eddms.on{display:flex}#eddms>div{width:min(100%,430px);background:#152238;color:#eaf1fb;border-radius:16px 16px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}#eddms b{display:block;margin:0 0 10px;font-size:16px}#eddms a,#eddms button{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:12px;border-radius:10px;border:1px solid #2c415b;background:#0a1320;color:#eaf1fb;font:inherit;text-align:left;text-decoration:none;cursor:pointer}#eddms .cafe{background:#03c75a;border-color:#03c75a;color:#fff;font-weight:700}#eddms small{display:block;color:#a5b7ca;font-size:12px}</style><script>addEventListener("DOMContentLoaded",function(){var T="뭐가 빠졌지?: 견적서 이상한 곳 찾기",D="부탁한 일과 견적서를 한 줄씩 견줘 빠진 일·두 번 적힌 줄·틀린 계산·뭔지 모를 「기타」를 찾아 누르는 12장짜리 살펴보기 게임. 값은 놀이 돈 「냥」. 하트 3개, 시간 제한 없음.",U="https://rnjsalstjd7096-design.github.io/electric-demon/games/quote-check/";var b=document.createElement("button");b.id="eddm";b.type="button";b.setAttribute("aria-label","공유·카페·다른 게임");b.textContent="⚡";var s=document.createElement("div");s.id="eddms";s.innerHTML="<div><b>⚡ "+T+"</b><button type=button data-k=share>📤 친구에게 공유하기<small>카톡·단톡방에 이 게임 보내기</small></button><a class=cafe href=https://cafe.naver.com/eleccommander target=_blank rel=noopener>☕ 전기인 모임 (네이버 카페)<small style=color:#e6ffe9>점수 자랑 · 전기 질문 · 새 게임 소식</small></a><a href=../>🎮 다른 전기 미니게임</a><button type=button data-k=x>닫기</button></div>";function stop(e){e.stopPropagation()}["pointerdown","pointerup","mousedown","mouseup","touchstart","touchend","click","keydown"].forEach(function(t){b.addEventListener(t,stop);s.addEventListener(t,stop)});b.onclick=function(){s.classList.add("on")};s.onclick=function(e){var k=e.target.closest("[data-k]");if(e.target===s||(k&&k.dataset.k==="x"))s.classList.remove("on");else if(k&&k.dataset.k==="share"){if(navigator.share)navigator.share({title:T,text:D,url:U}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText("⚡ "+T+"\n"+U).then(function(){k.firstChild.textContent="✅ 주소 복사됨 — 카톡에 붙여 넣기"},function(){prompt("주소를 복사하세요",U)});else prompt("주소를 복사하세요",U)}};document.body.appendChild(s);document.body.appendChild(b)})</script></head>
+<body>
+<div id="app">
+  <div id="top"><span id="hp"></span><span id="sc"></span><button id="mute" aria-label="소리">🔊</button></div>
+  <div id="rule">견적서에서 이상한 곳 하나를 눌러요</div>
+  <div id="best"></div>
+  <div id="wrap"><div class="ask"><p class="h">🙋 부탁한 일</p><div id="chips"></div></div><div id="sheet"><p class="h">🧾 견적서 (놀이 돈 「냥」)</p><div id="list"></div></div></div>
+  <div id="msg"></div>
+  <button id="btn">👍 이상한 곳 없음</button>
+</div>
+<div id="flash"></div>
+<div id="over"><h2 id="oh"></h2><p id="o1"></p><p id="o2"></p><p id="tip"></p><button id="again">한 번 더</button></div>
+<script>
+(function(){
+var KEY='quote-check.save.v1',save={best:0,total:0};
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&typeof sv.best==='number'&&typeof sv.total==='number')save=sv;}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+var $=function(id){return document.getElementById(id);},ac=null,muted=false;
+function tone(f,d,at,type){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(at||0);o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d);}catch(e){}}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function flash(){var f=$('flash');f.style.opacity=.4;setTimeout(function(){f.style.opacity=0;},90);}
+function rnd(n){return Math.floor(Math.random()*n);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function say(t,c){$('msg').style.color=c||'#fff';$('msg').textContent=t;}
+function no(){tone(180,.12,0,'square');}
+function hud(){var h='',i;for(i=0;i<3;i++)h+=i<G.hp?'❤️':'🖤';$('hp').textContent=h;$('sc').textContent=(G.lv+1)+UNIT+' · 성공 '+G.score;$('best').textContent='최고 '+save.best+UNIT+' · 모두 '+save.total+UNIT;}
+function winCommon(text){
+  G.lock=true;G.score++;save.total++;if(G.score>save.best)save.best=G.score;store();hud();flash();
+  tone(660,.12);tone(880,.12,.12);tone(1100,.12,.24);tone(1320,.3,.36);vib([40,40,80]);say(text,'#7dff9b');
+}
+function lose(text){G.lock=true;G.hp--;tone(170,.35,0,'sawtooth');vib([60,40,60]);hud();say('❌ '+text,'#ffb0a0');}
+function end(title,near){
+  G.over=true;store();$('oh').textContent=title;$('o1').textContent=near;
+  $('o2').textContent=G.score>G.prevBest?'🏆 새 최고 기록 '+G.score+UNIT+'! (전 기록 '+G.prevBest+UNIT+')':G.score===G.prevBest&&G.score?'최고 기록 '+G.score+UNIT+'과 똑같아요!':'새 기록까지 '+(G.prevBest-G.score+1)+UNIT+'만 더';
+  $('tip').textContent='💡 '+TIPS[rnd(TIPS.length)];$('over').style.display='flex';
+}
+function start(){clearTimeout(G.timer);G.lv=0;G.hp=3;G.score=0;G.over=false;G.prevBest=save.best;$('over').style.display='none';deal();}
+var UNIT='장',MAX=12;
+var TIPS=['견적서에는 작업 내용이 항목별로 적혀 있어야 해요. 합계만 적힌 견적은 나중에 비교하기 어려워요.','출장비가 따로 있는지, 일을 맡기면 빠지는지 미리 물어보세요.','뿌레카(차단기) 교체라면 부품 칸에 종류·용량·제조사가 적혀 있는지 보세요.','일하다 문제가 더 나오면 돈을 어떻게 정할지, 시작 전에 미리 물어보세요.','보증 기간과 범위는 문자나 종이로 남겨 두세요.','뿌레카(차단기)가 떨어지는 까닭은 고장이 아니라 누전일 수도 있어요. 원인 점검도 견적에 들어 있는지 물어보세요.'];
+var JOBS=['콘센트','스위치','전등','차단기','현관등','욕실등','환풍기','초인종'];
+var G={lv:0,hp:3,score:0,lock:false,over:false,prevBest:0,timer:0,ask:[],rows:[],sum:0,kind:'',ans:[],why:''};
+// 이상한 곳 종류: miss 빠짐 · mul 곱하기 · sum 합계 · dup 두 번 · extra 부탁 안 함 · cnt 개수 · vague 뭔지 모름 · none 이상 없음
+function josa(w,a,b){return '「'+w+'」'+((w.charCodeAt(w.length-1)-0xAC00)%28?a:b);}
+function gen(){
+  var lv=G.lv,n=lv<2?2:lv<6||innerHeight<720?3:4,names=shuffle(JOBS.slice()),i;
+  G.kind=lv===0?'miss':lv===1?'dup':['miss','mul','sum','dup','extra','cnt','vague','none'][rnd(8)];
+  if(lv>1&&G.kind===G.last)G.kind=['miss','mul','sum','cnt'].filter(function(k){return k!==G.last;})[rnd(3)];
+  G.last=G.kind;
+  G.ask=[];for(i=0;i<n;i++)G.ask.push({t:names[i],c:1+rnd(lv<4?3:4)});
+  var rows=G.ask.map(function(a){var p=2+rnd(lv<4?4:8);return {t:a.t,c:a.c,p:p,m:a.c*p};});
+  var k=rnd(rows.length),r=rows[k];G.ans=[];
+  if(G.kind==='miss'){rows.splice(k,1);G.ans=['a'+k];G.why='부탁한 '+josa(r.t,'이','가')+' 견적서에 빠졌어요';}
+  if(G.kind==='mul'){if(r.c===1){r.c=G.ask[k].c=2;}var w=r.c*r.p,d=1+rnd(3);r.m=w+(Math.random()<.75||w-d<1?d:-d);G.ans=['r'+k];G.why=r.c+'개 × '+r.p+'냥 = '+w+'냥인데 '+r.m+'냥이래요';}
+  if(G.kind==='dup'){var at=lv<2?rows.length:rnd(rows.length+1);rows.splice(at,0,{t:r.t,c:r.c,p:r.p,m:r.m});rows.forEach(function(q,j){if(q.t===r.t)G.ans.push('r'+j);});G.why=josa(r.t,'이','가')+' 두 번 적혔어요';}
+  if(G.kind==='extra'){var p=2+rnd(5),c=1+rnd(2),x=rnd(rows.length+1);rows.splice(x,0,{t:names[n],c:c,p:p,m:c*p});G.ans=['r'+x];G.why=josa(names[n],'은','는')+' 부탁한 적이 없어요';}
+  if(G.kind==='cnt'){r.c+=r.c>1&&Math.random()<.4?-1:1;r.m=r.c*r.p;G.ans=['r'+k,'a'+k];G.why='「'+r.t+'」 '+G.ask[k].c+'개를 부탁했는데 '+r.c+'개래요';}
+  if(G.kind==='vague'){var v=rnd(rows.length+1);rows.splice(v,0,{t:'기타',c:0,p:0,m:3+rnd(9)});G.ans=['r'+v];G.why='「기타」가 무슨 일인지 안 적혀 있어요. 물어봐야죠';}
+  G.sum=rows.reduce(function(s,q){return s+q.m;},0);
+  if(G.kind==='sum'){var real=G.sum;G.sum+=Math.random()<.8?1+rnd(9):-(1+rnd(3));G.ans=['s'];G.why='줄을 다 더하면 '+real+'냥인데 합계가 '+G.sum+'냥이래요';}
+  if(G.kind==='none'){G.ans=['ok'];G.why='이 견적서는 이상한 곳이 없었어요';}
+  G.rows=rows;
+}
+function mkb(cls,html,id,box){var b=document.createElement('button');b.className=cls;b.innerHTML=html;b.setAttribute('data-id',id);b.addEventListener('click',function(){pick(id);});box.appendChild(b);}
+function deal(){
+  gen();G.lock=false;$('chips').innerHTML='';$('list').innerHTML='';
+  G.ask.forEach(function(a,i){mkb('',a.t+' '+a.c+'개','a'+i,$('chips'));});
+  G.rows.forEach(function(r,i){mkb('row','<b>'+r.t+'</b><i>'+(r.c?r.c+'개×'+r.p+'냥':'한 묶음')+'</i><u>'+r.m+'냥</u>','r'+i,$('list'));});
+  mkb('row sum','<b>합계</b><i></i><u>'+G.sum+'냥</u>','s',$('list'));
+  hud();say(G.lv===0?'부탁한 일 중에 견적서에 빠진 게 있어요. 그걸 누르세요':G.lv===1?'이번엔 견적서에 두 번 적힌 줄이 있어요':G.lv===2?'이제 힌트 없이! 빠짐·두 번·계산을 살펴보세요':'부탁한 일과 한 줄씩 견줘 보세요');
+}
+function mark(ids,cls){document.querySelectorAll('[data-id]').forEach(function(b){if(ids.indexOf(b.getAttribute('data-id'))>=0)b.classList.add(cls);});}
+function pick(id){
+  if(G.lock||G.over)return;
+  var ok=G.ans.indexOf(id)>=0;mark(G.ans,ok?'hit':'bad');
+  if(ok)winCommon('⭕ '+G.why);else lose(G.why);
+  G.timer=setTimeout(function(){
+    if(G.hp<=0)return end('여기까지 살폈어요!',G.score+'장 맞힘 · 끝까지 '+(MAX-G.lv)+'장 남았어요');
+    G.lv++;if(G.lv>=MAX){G.lv=MAX-1;return end('견적서 '+MAX+'장 다 봤다! 🎉',MAX+'장 중 '+G.score+'장 맞힘 · 남은 하트 '+G.hp+'개');}
+    deal();},ok?1700:3000);
+}
+$('btn').addEventListener('click',function(){pick('ok');});
+window.__game={G:G,save:save,start:start,gen:gen,sig:function(){return JSON.stringify([G.ask,G.rows,G.sum]);}};
+$('again').addEventListener('click',start);$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊';});
+start();
+})();
+</script>
+</body>
+</html>
